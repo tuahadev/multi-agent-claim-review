@@ -1,0 +1,360 @@
+{
+ "claim_id": "C0138",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 254.6,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 39558,
+  "cached_calls": 0,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0138 involves a multi-vehicle collision resulting in minor damage and one bodily injury, which is a covered incident type under policy rule COV-2. However, under rule LIM-2, the claimed vehicle damage of $55,360 exceeds the vehicle's actual cash value cap of $49,438 by $5,922, which prompted a verdict of concern in the policy report. Under decision policy DEC-1, a claim must be within limits to be approved; because this limit is exceeded, an investigation is required to review and adjust the vehicle valuation before settlement. Documentation is complete with a police report available, damage estimates are within normal historical ranges, and the fraud model evaluated the claim at low risk with a score of 0.068. An adjuster should review the valuation discrepancy to confirm the proposed payable amount of $69,698 after applying the $500 deductible under rule LIM-1.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "field": "property_damage",
+     "reason": "Third-party property damage (DEF-2) is recorded as 'unknown', which reference data indicates is routine and occurs in 36% of multi-vehicle collision claims.",
+     "value": "unknown",
+     "classification": "expected"
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0138 involves a 3-vehicle rear collision in Springfield, NC on 2015-02-01 resulting in minor damage and one third-party bodily injury to an insured 1999 Toyota Camry. The fire service responded and a police report is available. The insured filed a claim for $76,120 ($13,840 injury, $6,920 property, $55,360 vehicle) on 2015-02-13 under a policy active since 2013-07-09."
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "Claimed amounts compared against 89 past claims of Multi-vehicle Collision / Minor Damage; all components fall within the typical 10th-90th percentile range.",
+     "Total claim of $76,120 is within the typical range ($39,504 - $84,604, median $63,300, deviation +20.3%).",
+     "Injury claim of $13,840 is within the typical range ($4,820 - $14,484, median $8,340, deviation +65.9%).",
+     "Property claim of $6,920 is within the typical range ($4,386 - $13,520, median $7,850, deviation -11.8%).",
+     "Vehicle claim of $55,360 is within the typical range ($28,084 - $59,678, median $44,720, deviation +23.8%)."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claim components (injury, property, vehicle, and total) are within the typical 10th-90th percentile range for multi-vehicle minor damage collisions. No inflated components identified.",
+    "inflated_components": []
+   },
+   "fraud": {
+    "key_factors": [
+     "Fraud score of 0.068 in low band",
+     "No intake red flags",
+     "325 months customer tenure",
+     "Police report available with 2 witnesses"
+    ],
+    "evidence": [
+     "Fraud score is 0.068, placing it in the 'low' band (below uncertain band threshold of 0.24).",
+     "No red flags forwarded by Intake.",
+     "Police report is available ('YES') with 2 witnesses present.",
+     "Customer has been with insurer for 325 months with policy bound 572 days prior to incident."
+    ],
+    "verdict": "ok",
+    "notes": "Per policy, band 'low' with no intake red flags allows committing on the score alone. Claim indicates low fraud risk.",
+    "confidence": "high",
+    "fraud_score": 0.068,
+    "risk_level": "low"
+   },
+   "policy": {
+    "payable_amount": 69698,
+    "confidence": "high",
+    "notes": "A policy limit (LIM-2) is exceeded, resulting in $5,922 of the vehicle claim being non-payable alongside the $500 deductible. Required documentation is in order (police report is available).",
+    "evidence": [
+     "Under COV-2, multi-vehicle collision is a covered incident type under collision coverage.",
+     "Under LIM-2, vehicle claim of $55,360 exceeds the vehicle actual cash value cap of $49,438 by $5,922, which is not payable.",
+     "Under LIM-1, policy deductible of $500 is applied.",
+     "Under LIM-3, injury claim of $13,840 is within the $20,000 medical payments sub-limit.",
+     "Under LIM-4/LIM-5, total claim exposure of $76,120 is well within policy CSL limits of 500/1000 ($1,000,000 per accident).",
+     "Payable amount after limits and deductible is $69,698 ($76,120 - $5,922 excess - $500 deductible)."
+    ],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "documentation_required": [],
+    "verdict": "concern"
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Vehicle claim of $55,360 exceeds the actual cash value limit of $49,438 by $5,922 under policy rule LIM-2.",
+    "Policy report flagged a verdict of concern due to the policy limit overage, failing the 'within limits' condition of DEC-1.",
+    "Investigation is required to resolve the excess claim amount and finalize the net payable settlement of $69,698 after the $500 deductible (LIM-1)."
+   ],
+   "decision": "investigate",
+   "confidence": "high",
+   "rework_agent": "none",
+   "explanation": "Claim C0138 involves a multi-vehicle collision resulting in minor damage and one bodily injury, which is a covered incident type under policy rule COV-2. However, under rule LIM-2, the claimed vehicle damage of $55,360 exceeds the vehicle's actual cash value cap of $49,438 by $5,922, which prompted a verdict of concern in the policy report. Under decision policy DEC-1, a claim must be within limits to be approved; because this limit is exceeded, an investigation is required to review and adjust the vehicle valuation before settlement. Documentation is complete with a police report available, damage estimates are within normal historical ranges, and the fraud model evaluated the claim at low risk with a score of 0.068. An adjuster should review the valuation discrepancy to confirm the proposed payable amount of $69,698 after applying the $500 deductible under rule LIM-1.",
+   "recommend_escalation": false,
+   "rework_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795875922.288,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "field": "property_damage",
+      "reason": "Third-party property damage (DEF-2) is recorded as 'unknown', which reference data indicates is routine and occurs in 36% of multi-vehicle collision claims.",
+      "value": "unknown",
+      "classification": "expected"
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0138 involves a 3-vehicle rear collision in Springfield, NC on 2015-02-01 resulting in minor damage and one third-party bodily injury to an insured 1999 Toyota Camry. The fire service responded and a police report is available. The insured filed a claim for $76,120 ($13,840 injury, $6,920 property, $55,360 vehicle) on 2015-02-13 under a policy active since 2013-07-09."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0138"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 6980,
+   "cached_calls": 0,
+   "seconds": 21.33,
+   "error": null
+  },
+  {
+   "t": 1795875922.288,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795875933.688,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claimed amounts compared against 89 past claims of Multi-vehicle Collision / Minor Damage; all components fall within the typical 10th-90th percentile range.",
+     "Total claim of $76,120 is within the typical range ($39,504 - $84,604, median $63,300, deviation +20.3%).",
+     "Injury claim of $13,840 is within the typical range ($4,820 - $14,484, median $8,340, deviation +65.9%).",
+     "Property claim of $6,920 is within the typical range ($4,386 - $13,520, median $7,850, deviation -11.8%).",
+     "Vehicle claim of $55,360 is within the typical range ($28,084 - $59,678, median $44,720, deviation +23.8%)."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claim components (injury, property, vehicle, and total) are within the typical 10th-90th percentile range for multi-vehicle minor damage collisions. No inflated components identified.",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0138"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5294,
+   "cached_calls": 0,
+   "seconds": 11.4,
+   "error": null
+  },
+  {
+   "t": 1795875947.093,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Fraud score of 0.068 in low band",
+     "No intake red flags",
+     "325 months customer tenure",
+     "Police report available with 2 witnesses"
+    ],
+    "evidence": [
+     "Fraud score is 0.068, placing it in the 'low' band (below uncertain band threshold of 0.24).",
+     "No red flags forwarded by Intake.",
+     "Police report is available ('YES') with 2 witnesses present.",
+     "Customer has been with insurer for 325 months with policy bound 572 days prior to incident."
+    ],
+    "verdict": "ok",
+    "notes": "Per policy, band 'low' with no intake red flags allows committing on the score alone. Claim indicates low fraud risk.",
+    "confidence": "high",
+    "fraud_score": 0.068,
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0138"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4583,
+   "cached_calls": 0,
+   "seconds": 24.8,
+   "error": null
+  },
+  {
+   "t": 1795875951.937,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 69698,
+    "confidence": "high",
+    "notes": "A policy limit (LIM-2) is exceeded, resulting in $5,922 of the vehicle claim being non-payable alongside the $500 deductible. Required documentation is in order (police report is available).",
+    "evidence": [
+     "Under COV-2, multi-vehicle collision is a covered incident type under collision coverage.",
+     "Under LIM-2, vehicle claim of $55,360 exceeds the vehicle actual cash value cap of $49,438 by $5,922, which is not payable.",
+     "Under LIM-1, policy deductible of $500 is applied.",
+     "Under LIM-3, injury claim of $13,840 is within the $20,000 medical payments sub-limit.",
+     "Under LIM-4/LIM-5, total claim exposure of $76,120 is well within policy CSL limits of 500/1000 ($1,000,000 per accident).",
+     "Payable amount after limits and deductible is $69,698 ($76,120 - $5,922 excess - $500 deductible)."
+    ],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "documentation_required": [],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0138"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury documentation medical liability"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required multi vehicle collision police report review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11593,
+   "cached_calls": 0,
+   "seconds": 29.64,
+   "error": null
+  },
+  {
+   "t": 1795875951.938,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795876155.503,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Vehicle claim of $55,360 exceeds the actual cash value limit of $49,438 by $5,922 under policy rule LIM-2.",
+     "Policy report flagged a verdict of concern due to the policy limit overage, failing the 'within limits' condition of DEC-1.",
+     "Investigation is required to resolve the excess claim amount and finalize the net payable settlement of $69,698 after the $500 deductible (LIM-1)."
+    ],
+    "decision": "investigate",
+    "confidence": "high",
+    "rework_agent": "none",
+    "explanation": "Claim C0138 involves a multi-vehicle collision resulting in minor damage and one bodily injury, which is a covered incident type under policy rule COV-2. However, under rule LIM-2, the claimed vehicle damage of $55,360 exceeds the vehicle's actual cash value cap of $49,438 by $5,922, which prompted a verdict of concern in the policy report. Under decision policy DEC-1, a claim must be within limits to be approved; because this limit is exceeded, an investigation is required to review and adjust the vehicle valuation before settlement. Documentation is complete with a police report available, damage estimates are within normal historical ranges, and the fraud model evaluated the claim at low risk with a score of 0.068. An adjuster should review the valuation discrepancy to confirm the proposed payable amount of $69,698 after applying the $500 deductible under rule LIM-1.",
+    "recommend_escalation": false,
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 11108,
+   "cached_calls": 0,
+   "seconds": 203.56,
+   "error": null
+  },
+  {
+   "t": 1795876155.503,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876155.505,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

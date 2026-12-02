@@ -1,0 +1,641 @@
+{
+ "claim_id": "C0758",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 158.7,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 72153,
+  "cached_calls": 0,
+  "tool_calls": 14,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0758 involves a single-vehicle front collision with a total claimed amount of $82,060 ($59,680 vehicle, $14,920 injury, and $7,460 property damage). The incident occurred on 13 January 2015 but was reported 38 days later on 20 February 2015, triggering rule DOC-1, which mandates a written explanation from the insured for reporting between 31 and 60 days post-incident before payment can be released. All claimed amounts are within historical expected ranges, and the fraud model scored the claim at a low 0.055 risk, citing the minor damage severity, the insured's age of 60, and the absence of third-party property damage. Under rule DEC-1, claims with outstanding procedural documentation requirements must be placed into investigation rather than approved immediately. We recommend investigating to obtain and evaluate the insured's written explanation for the reporting delay.",
+ "state": {
+  "intake": {
+   "red_flags": [
+    "No police report is available despite ambulance dispatch and a high injury claim of $14,920, just $80 below the $15,000 threshold requiring a mandatory police report under DOC-3."
+   ],
+   "summary": "Claim C0758 reports a single-vehicle front collision in Arlington, VA on 2015-01-13 involving a 2005 Saab 93 rated as minor damage. The insured seeks $82,060 in total ($14,920 injury, $7,460 property, and $59,680 vehicle) under a policy active since 1992-04-14. An ambulance was dispatched, but no police report is available, and the claim was filed 38 days after the incident.",
+   "anomalies": [
+    {
+     "reason": "Policy DOC-3 mandates a police report when injury_claim exceeds $15,000; the injury claim of $14,920 is just $80 below this threshold, yet police_report_available is NO despite ambulance dispatch.",
+     "field": "police_report_available",
+     "value": "NO",
+     "classification": "red_flag"
+    }
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "notes": "Re-checked typical range deviation across all claim components. All amounts remain strictly within the 10th-90th percentile ranges for Single Vehicle Collision / Minor Damage, indicating no inflation from a damage perspective. Held compatible with Policy Agent because their 'concern' verdict pertains to procedural compliance under DOC-1 (filing 38 days post-incident requiring written explanation), whereas the Damage evaluation focuses strictly on amount reasonableness, allowing both conclusions to be valid at once.",
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation confirms all claim components are within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage across 94 reference claims (any_above_range: false).",
+     "Injury claim of $14,920 is within the typical range of $4,178 to $15,624 (median $7,825).",
+     "Property claim of $7,460 is within the typical range of $4,381 to $15,088 (median $7,500, -0.5% deviation from median).",
+     "Vehicle claim of $59,680 is within the typical range of $28,600 to $63,315 (median $46,220).",
+     "Total claim amount of $82,060 is within the typical range of $40,210 to $89,124 (median $63,000).",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so an insured injury claim of $14,920 is not contradictory."
+    ],
+    "challenge_response": "held_compatible"
+   },
+   "fraud": {
+    "challenge_response": "held_compatible",
+    "key_factors": [
+     "incident_severity = Minor Damage",
+     "insured age = 60 (long-term customer)",
+     "fraud score 0.055 (low band)",
+     "property_damage = NO"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.055, placing it well within the low band (uncertainty band [0.24, 0.8], threshold 0.599).",
+     "find_similar_fraud_cases identified 1 of 5 (20%) past similar claims as fraudulent, below the baseline fraud rate of ~25%.",
+     "explain_fraud_score shows top risk-reducing factors: incident_severity = 'Minor Damage' (SHAP -1.059), insured age = 60 (SHAP -0.744), and property_damage = 'NO' (SHAP -0.526).",
+     "Injury claim of $14,920 is strictly under the $15,000 threshold for mandatory police report under DOC-3, and 2 witnesses were recorded at the scene."
+    ],
+    "risk_level": "low",
+    "fraud_score": 0.055,
+    "confidence": "high",
+    "notes": "Re-examined the claim following Policy Agent's report. Policy Agent flagged DOC-1 due to the claim being filed 38 days after the incident, which requires a written explanation before payment can be issued. This represents a procedural policy compliance requirement rather than an indicator of fraudulent intent. Fraud metrics remain solidly favorable (fraud score 0.055 in the low band, 20% fraud rate among similar cases, and strong negative SHAP contributions from incident severity and customer demographics). Therefore, the verdict of 'ok' from a fraud perspective is retained, as both assessments are compatible and address different aspects of the claim.",
+    "verdict": "ok"
+   },
+   "policy": {
+    "payable_amount": 81560,
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "documentation_required": [
+     "Written explanation from the insured for the 38-day delay in reporting the incident (DOC-1)"
+    ],
+    "evidence": [
+     "Claim was filed on 2015-02-20, 38 days after the incident on 2015-01-13; under DOC-1, claims reported between 31 and 60 days require a written explanation for the delay before payment can be released.",
+     "check_limits verifies vehicle claim ($59,680) is within actual cash value limit ($63,159) per LIM-2, injury claim ($14,920) is within Medical Payments sub-limit ($16,000) per LIM-3, and total exposure is within policy limits ($500,000) per LIM-4/LIM-5.",
+     "Deductible of $500 applies per LIM-1, resulting in a payable amount after limits and deductible of $81,560.",
+     "Injury claim of $14,920 is strictly below the $15,000 mandatory police report threshold under DOC-3."
+    ],
+    "notes": "Re-examined findings against Damage and Fraud agent reports. Damage Agent confirmed claim amounts are within historical ranges ('ok'), and Fraud Agent established very low fraud score ('ok'). Under policy rules DOC-1 and DEC-1, late filing (31\u201360 days) specifically triggers a review requirement and delays payment until the written explanation is provided, warranting a verdict of 'concern'. The conclusions are fully compatible as they govern separate facets of claim evaluation (procedural documentation vs. fraud risk and damage estimation).",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEC-1"
+    ],
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "rework_reason": "",
+   "key_reasons": [
+    "Under rule DOC-1, reporting the claim 38 days after the incident (within the 31-60 day window) requires a written explanation from the insured before payment can be released.",
+    "Under rule DEC-1, claims subject to an active documentation requirement or review rule must be routed to investigation rather than approved."
+   ],
+   "explanation": "Claim C0758 involves a single-vehicle front collision with a total claimed amount of $82,060 ($59,680 vehicle, $14,920 injury, and $7,460 property damage). The incident occurred on 13 January 2015 but was reported 38 days later on 20 February 2015, triggering rule DOC-1, which mandates a written explanation from the insured for reporting between 31 and 60 days post-incident before payment can be released. All claimed amounts are within historical expected ranges, and the fraud model scored the claim at a low 0.055 risk, citing the minor damage severity, the insured's age of 60, and the absence of third-party property damage. Under rule DEC-1, claims with outstanding procedural documentation requirements must be placed into investigation rather than approved immediately. We recommend investigating to obtain and evaluate the insured's written explanation for the reporting delay.",
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "escalation_reason": "",
+   "decision": "investigate"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "policy",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866588.514,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [
+     "No police report is available despite ambulance dispatch and a high injury claim of $14,920, just $80 below the $15,000 threshold requiring a mandatory police report under DOC-3."
+    ],
+    "summary": "Claim C0758 reports a single-vehicle front collision in Arlington, VA on 2015-01-13 involving a 2005 Saab 93 rated as minor damage. The insured seeks $82,060 in total ($14,920 injury, $7,460 property, and $59,680 vehicle) under a policy active since 1992-04-14. An ambulance was dispatched, but no police report is available, and the claim was filed 38 days after the incident.",
+    "anomalies": [
+     {
+      "reason": "Policy DOC-3 mandates a police report when injury_claim exceeds $15,000; the injury claim of $14,920 is just $80 below this threshold, yet police_report_available is NO despite ambulance dispatch.",
+      "field": "police_report_available",
+      "value": "NO",
+      "classification": "red_flag"
+     }
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13988,
+   "cached_calls": 0,
+   "seconds": 52.4,
+   "error": null
+  },
+  {
+   "t": 1795866588.514,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866626.5,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "typical_range_deviation confirms all claim components are within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage across 94 reference claims (any_above_range: false).",
+     "Injury claim of $14,920 is within the typical range of $4,178 to $15,624 (median $7,825).",
+     "Property claim of $7,460 is within the typical range of $4,381 to $15,088 (median $7,500, deviation -0.5%).",
+     "Vehicle claim of $59,680 is within the typical range of $28,600 to $63,315 (median $46,220).",
+     "Total claim amount of $82,060 is within the typical range of $40,210 to $89,124 (median $63,000).",
+     "Per policy DEF-2, bodily_injuries = 0 refers to third parties, so a first-party injury claim of $14,920 is not contradictory."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claim components fall within the historical 10th-90th percentile range for Single Vehicle Collision with Minor Damage. Claimed amounts are reasonable and not inflated.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7552,
+   "cached_calls": 0,
+   "seconds": 37.98,
+   "error": null
+  },
+  {
+   "t": 1795866613.194,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "Although Intake noted the absence of a police report and an injury claim ($14,920) approaching the $15,000 DOC-3 threshold, the claim complies with DOC-3 requirements. The statistical fraud score is extremely low (0.055), and past similar claims have a low fraud rate (20%). The overall fraud risk is evaluated as low.",
+    "fraud_score": 0.055,
+    "risk_level": "low",
+    "key_factors": [
+     "incident_severity: Minor Damage (SHAP -1.059)",
+     "age: 60 (SHAP -0.744)",
+     "property_damage: NO (SHAP -0.526)",
+     "months_as_customer: 436 (SHAP +0.549)",
+     "claim_to_premium_ratio: 60.24 (SHAP +0.313)"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.055, falling into the low band (uncertainty band [0.24, 0.8], threshold 0.599).",
+     "find_similar_fraud_cases returned 1 of 5 (20%) fraudulent cases among the closest matches, below the historical claim base rate of ~25%.",
+     "explain_fraud_score shows strong risk-reducing factors: incident_severity = 'Minor Damage' (SHAP -1.059), insured age = 60 (SHAP -0.744), and property_damage = 'NO' (SHAP -0.526).",
+     "Addressing Intake red flag on DOC-3: while injury claim of $14,920 is close to the threshold, it is strictly below the $15,000 mandatory police report requirement under DOC-3, and 2 witnesses were recorded."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8795,
+   "cached_calls": 0,
+   "seconds": 24.66,
+   "error": null
+  },
+  {
+   "t": 1795866610.301,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "documentation_required": [
+     "Written explanation from the insured detailing the reason for the delay in filing (filed 38 days after the incident, per DOC-1)"
+    ],
+    "payable_amount": 81560,
+    "notes": "While the claim amounts fall within policy limits and injury is just under the $15,000 police report threshold under DOC-3, payment cannot be released until the written explanation for late reporting is submitted and approved under DOC-1.",
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DEF-2"
+    ],
+    "evidence": [
+     "Claim filed 38 days after the incident date (incident 2015-01-13, filed 2015-02-20), falling into the 31\u201360 day window under DOC-1 requiring a written explanation before payment.",
+     "Injury claim of $14,920 is below the $15,000 threshold under DOC-3, so lack of a police report does not automatically bar payment, and is within the $16,000 Medical Payments sub-limit for 250/500 CSL under LIM-3.",
+     "Vehicle claim of $59,680 is within the vehicle actual-cash-value cap of $63,159 (LIM-2). Deductible of $500 applies under LIM-1, resulting in a payable amount of $81,560 after deductible."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "claim filing deadline days after incident late filing notice"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-3 police report required injury threshold ambulance"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9437,
+   "cached_calls": 0,
+   "seconds": 21.76,
+   "error": null
+  },
+  {
+   "t": 1795866626.502,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795866648.323,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "payable_amount": 81560,
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "documentation_required": [
+     "Written explanation from the insured for the 38-day delay in reporting the incident (DOC-1)"
+    ],
+    "evidence": [
+     "Claim was filed on 2015-02-20, 38 days after the incident on 2015-01-13; under DOC-1, claims reported between 31 and 60 days require a written explanation for the delay before payment can be released.",
+     "check_limits verifies vehicle claim ($59,680) is within actual cash value limit ($63,159) per LIM-2, injury claim ($14,920) is within Medical Payments sub-limit ($16,000) per LIM-3, and total exposure is within policy limits ($500,000) per LIM-4/LIM-5.",
+     "Deductible of $500 applies per LIM-1, resulting in a payable amount after limits and deductible of $81,560.",
+     "Injury claim of $14,920 is strictly below the $15,000 mandatory police report threshold under DOC-3."
+    ],
+    "notes": "Re-examined findings against Damage and Fraud agent reports. Damage Agent confirmed claim amounts are within historical ranges ('ok'), and Fraud Agent established very low fraud score ('ok'). Under policy rules DOC-1 and DEC-1, late filing (31\u201360 days) specifically triggers a review requirement and delays payment until the written explanation is provided, warranting a verdict of 'concern'. The conclusions are fully compatible as they govern separate facets of claim evaluation (procedural documentation vs. fraud risk and damage estimation).",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEC-1"
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline 30 days explanation DOC-1"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12764,
+   "cached_calls": 0,
+   "seconds": 21.82,
+   "error": null
+  },
+  {
+   "t": 1795866663.272,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "notes": "Re-checked typical range deviation across all claim components. All amounts remain strictly within the 10th-90th percentile ranges for Single Vehicle Collision / Minor Damage, indicating no inflation from a damage perspective. Held compatible with Policy Agent because their 'concern' verdict pertains to procedural compliance under DOC-1 (filing 38 days post-incident requiring written explanation), whereas the Damage evaluation focuses strictly on amount reasonableness, allowing both conclusions to be valid at once.",
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation confirms all claim components are within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage across 94 reference claims (any_above_range: false).",
+     "Injury claim of $14,920 is within the typical range of $4,178 to $15,624 (median $7,825).",
+     "Property claim of $7,460 is within the typical range of $4,381 to $15,088 (median $7,500, -0.5% deviation from median).",
+     "Vehicle claim of $59,680 is within the typical range of $28,600 to $63,315 (median $46,220).",
+     "Total claim amount of $82,060 is within the typical range of $40,210 to $89,124 (median $63,000).",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so an insured injury claim of $14,920 is not contradictory."
+    ],
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7100,
+   "cached_calls": 0,
+   "seconds": 14.94,
+   "error": null
+  },
+  {
+   "t": 1795866680.256,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "key_factors": [
+     "incident_severity = Minor Damage",
+     "insured age = 60 (long-term customer)",
+     "fraud score 0.055 (low band)",
+     "property_damage = NO"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.055, placing it well within the low band (uncertainty band [0.24, 0.8], threshold 0.599).",
+     "find_similar_fraud_cases identified 1 of 5 (20%) past similar claims as fraudulent, below the baseline fraud rate of ~25%.",
+     "explain_fraud_score shows top risk-reducing factors: incident_severity = 'Minor Damage' (SHAP -1.059), insured age = 60 (SHAP -0.744), and property_damage = 'NO' (SHAP -0.526).",
+     "Injury claim of $14,920 is strictly under the $15,000 threshold for mandatory police report under DOC-3, and 2 witnesses were recorded at the scene."
+    ],
+    "risk_level": "low",
+    "fraud_score": 0.055,
+    "confidence": "high",
+    "notes": "Re-examined the claim following Policy Agent's report. Policy Agent flagged DOC-1 due to the claim being filed 38 days after the incident, which requires a written explanation before payment can be issued. This represents a procedural policy compliance requirement rather than an indicator of fraudulent intent. Fraud metrics remain solidly favorable (fraud score 0.055 in the low band, 20% fraud rate among similar cases, and strong negative SHAP contributions from incident severity and customer demographics). Therefore, the verdict of 'ok' from a fraud perspective is retained, as both assessments are compatible and address different aspects of the claim.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0758"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7933,
+   "cached_calls": 0,
+   "seconds": 16.98,
+   "error": null
+  },
+  {
+   "t": 1795866680.257,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866680.259,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866694.798,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "rework_reason": "",
+    "key_reasons": [
+     "Under rule DOC-1, reporting the claim 38 days after the incident (within the 31-60 day window) requires a written explanation from the insured before payment can be released.",
+     "Under rule DEC-1, claims subject to an active documentation requirement or review rule must be routed to investigation rather than approved."
+    ],
+    "explanation": "Claim C0758 involves a single-vehicle front collision with a total claimed amount of $82,060 ($59,680 vehicle, $14,920 injury, and $7,460 property damage). The incident occurred on 13 January 2015 but was reported 38 days later on 20 February 2015, triggering rule DOC-1, which mandates a written explanation from the insured for reporting between 31 and 60 days post-incident before payment can be released. All claimed amounts are within historical expected ranges, and the fraud model scored the claim at a low 0.055 risk, citing the minor damage severity, the insured's age of 60, and the absence of third-party property damage. Under rule DEC-1, claims with outstanding procedural documentation requirements must be placed into investigation rather than approved immediately. We recommend investigating to obtain and evaluate the insured's written explanation for the reporting delay.",
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "escalation_reason": "",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4584,
+   "cached_calls": 0,
+   "seconds": 14.54,
+   "error": null
+  },
+  {
+   "t": 1795866694.799,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866694.801,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

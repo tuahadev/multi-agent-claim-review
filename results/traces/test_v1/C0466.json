@@ -1,0 +1,625 @@
+{
+ "claim_id": "C0466",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 142.2,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 21,
+  "tokens": 73072,
+  "cached_calls": 0,
+  "tool_calls": 14,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0466 involves a total claimed amount of $58,410 resulting from a 3-vehicle collision, with a net payable figure of $56,410 after applying the $2,000 deductible under LIM-1. Coverage requirements and limits (LIM-2 through LIM-5, DOC-1, and DOC-3) are satisfied, and the vehicle, property, and injury estimates fall within expected historical cost ranges. However, the fraud screening assessed the claim at medium risk, generating a fraud score of 0.492 that falls squarely within the uncertain review band, driven largely by the major damage severity. Additionally, 40% (2 of 5) of the most similar past claims were fraudulent, which is elevated compared to the baseline rate of roughly 25%. Under policy DEC-1, claims presenting medium fraud risk cannot be approved automatically and must be referred for claims investigation.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "summary": "Claim C0466 is a multi-vehicle side collision involving 3 vehicles that occurred on 23 February 2015 at 02:00 in Northbend, SC, resulting in major damage. Total claimed damages are $58,410 ($42,480 vehicle, $10,620 injury, $5,310 property), which sum correctly. The policy has been active since 14 November 2007 (2,658 days prior to incident), the fire department was contacted, a police report is available, and there is one witness.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "verdict": "ok",
+    "evidence": [
+     "Injury claim of $10,620 is within typical range ($4,754 to $14,452, median $7,460) for Multi-vehicle Collision / Major Damage across 105 reference claims.",
+     "Property claim of $5,310 is within typical range ($5,014 to $14,596, median $7,760).",
+     "Vehicle claim of $42,480 is within typical range ($31,260 to $54,654, median $46,000).",
+     "Total claim amount of $58,410 is within typical range ($43,500 to $78,562, median $64,100)."
+    ],
+    "notes": "Re-checked damage figures and typical range deviations. All claimed components are well within the 10th-90th percentile bounds for a major damage multi-vehicle collision. The Fraud Agent's concern pertains to ML fraud probability and peer fraud frequency, which evaluates fraud likelihood rather than damage amount reasonableness. Thus, both conclusions are compatible and the damage assessment remains 'ok'."
+   },
+   "fraud": {
+    "risk_level": "medium",
+    "verdict": "concern",
+    "fraud_score": 0.492,
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.492, situated in the uncertain band [0.24, 0.8] with a decision threshold of 0.599.",
+     "SHAP explanation shows incident_severity = 'Major Damage' is the dominant positive risk driver (+2.547), partially mitigated by insured_hobbies = 'camping' (-0.871), property_damage = 'NO' (-0.526), collision_type = 'Side Collision' (-0.373), and number_of_vehicles_involved = 3 (-0.322).",
+     "find_similar_fraud_cases identified 2 of 5 (40%) most similar past claims as fraudulent (C0643 and C0328), which is elevated compared to the baseline fraud rate of ~25%.",
+     "Per DEF-2, bodily_injuries = 0 and property_damage = 'NO' denote third parties and are consistent with the insured's own injury claim ($10,620) and vehicle claim ($42,480)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "insured_hobbies = camping (SHAP -0.871)",
+     "property_damage = NO (SHAP -0.526)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ],
+    "confidence": "medium",
+    "notes": "Re-evaluated the claim following feedback from Policy and Damage agents. Policy confirmed coverage compliance and limits, while Damage confirmed that claimed figures fall within typical percentile ranges for major damage multi-vehicle collisions. However, typical repair costs and valid policy terms do not negate the statistical fraud signals: the classifier score of 0.492 remains in the uncertain band, and peer case similarity reveals an elevated 40% fraud rate (2 of 5). The conclusions concern distinct dimensions of the claim and are compatible. Maintained verdict of 'concern' (medium risk) to warrant standard review."
+   },
+   "policy": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Vehicle claim of $42,480 is within the actual cash value limit of $68,532 (LIM-2), and does not require an independent appraisal.",
+     "Injury claim of $10,620 is within the $12,000 Medical Payments sub-limit for 100/300 CSL policies (LIM-3).",
+     "Total exposure of $58,410 is within the $300,000 policy liability limit (LIM-4/LIM-5).",
+     "Deductible of $2,000 applies (LIM-1), leaving a payable amount of $56,410.",
+     "Claim filed within 14 days of the incident (satisfying filing deadline DOC-1), police report is available, and injury claim is under $15,000 (DOC-3)."
+    ],
+    "verdict": "ok",
+    "documentation_required": [],
+    "notes": "Re-checked policy limits, coverage, and documentation requirements. From a policy perspective, the claim is fully covered, properly documented, and within all policy sub-limits with payable amount $56,410. The Fraud Agent's concern is based on statistical modeling (uncertain fraud score 0.492) and peer fraud rates, which addresses fraud risk rather than policy compliance. Both conclusions are compatible as they evaluate distinct aspects of the claim.",
+    "payable_amount": 56410
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "decision": "investigate",
+   "rework_reason": "",
+   "key_reasons": [
+    "Policy rule DEC-1 requires claims assessed with medium fraud risk to undergo investigation prior to settlement.",
+    "The automated fraud score of 0.492 falls within the uncertain range, driven primarily by the reported major damage severity.",
+    "Peer case matching identified a 40% fraud rate (2 of 5 similar claims), elevated above the 25% historical baseline."
+   ],
+   "explanation": "Claim C0466 involves a total claimed amount of $58,410 resulting from a 3-vehicle collision, with a net payable figure of $56,410 after applying the $2,000 deductible under LIM-1. Coverage requirements and limits (LIM-2 through LIM-5, DOC-1, and DOC-3) are satisfied, and the vehicle, property, and injury estimates fall within expected historical cost ranges. However, the fraud screening assessed the claim at medium risk, generating a fraud score of 0.492 that falls squarely within the uncertain review band, driven largely by the major damage severity. Additionally, 40% (2 of 5) of the most similar past claims were fraudulent, which is elevated compared to the baseline rate of roughly 25%. Under policy DEC-1, claims presenting medium fraud risk cannot be approved automatically and must be referred for claims investigation.",
+   "rework_agent": "none"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866031.551,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "summary": "Claim C0466 is a multi-vehicle side collision involving 3 vehicles that occurred on 23 February 2015 at 02:00 in Northbend, SC, resulting in major damage. Total claimed damages are $58,410 ($42,480 vehicle, $10,620 injury, $5,310 property), which sum correctly. The policy has been active since 14 November 2007 (2,658 days prior to incident), the fire department was contacted, a police report is available, and there is one witness.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10421,
+   "cached_calls": 0,
+   "seconds": 36.52,
+   "error": null
+  },
+  {
+   "t": 1795866031.551,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866042.373,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are well within standard percentiles (10th to 90th) for major damage multi-vehicle collisions. No components appear inflated.",
+    "evidence": [
+     "Injury claim of $10,620 falls within the typical range ($4,754 to $14,452, median $7,460) for Multi-vehicle Collision with Major Damage (105 reference claims).",
+     "Property claim of $5,310 falls within the typical range ($5,014 to $14,596, median $7,760).",
+     "Vehicle claim of $42,480 falls within the typical range ($31,260 to $54,654, median $46,000).",
+     "Total claim amount of $58,410 is within the typical range ($43,500 to $78,562, median $64,100)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4610,
+   "cached_calls": 0,
+   "seconds": 10.82,
+   "error": null
+  },
+  {
+   "t": 1795866051.405,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "notes": "The claim lands in the uncertain band (0.492) with a 40% fraud rate among similar cases. While customer tenure is long (126 months, policy bound 2,658 days prior) and a police report is available with 1 witness, the uncertain model output and elevated peer fraud rate warrant standard investigative review.",
+    "risk_level": "medium",
+    "fraud_score": 0.492,
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = camping (-0.871 SHAP)",
+     "property_damage = NO (-0.526 SHAP)",
+     "collision_type = Side Collision (-0.373 SHAP)",
+     "number_of_vehicles_involved = 3 (-0.322 SHAP)",
+     "40% fraud rate (2 of 5) among most similar past claims"
+    ],
+    "evidence": [
+     "Fraud score is 0.492, situated in the uncertain band [0.24, 0.8] with decision threshold 0.599.",
+     "SHAP explanation identifies incident_severity = 'Major Damage' as the primary risk driver (SHAP +2.547), partially mitigated by insured_hobbies = 'camping' (-0.871), property_damage = 'NO' (-0.526), collision_type = 'Side Collision' (-0.373), and number_of_vehicles_involved = 3 (-0.322).",
+     "Historical similarity search indicates 2 of 5 (40%) most similar past cases were fraudulent, above the baseline fraud rate of ~25%.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = 'NO' reflect third parties, consistent with the claimed insured injury ($10,620) and vehicle damage ($42,480)."
+    ],
+    "confidence": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "k": 5,
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8263,
+   "cached_calls": 0,
+   "seconds": 19.84,
+   "error": null
+  },
+  {
+   "t": 1795866049.673,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "Vehicle claim of $42,480 is within the actual cash value limit of $68,532 (LIM-2), and does not require an independent appraisal.",
+     "Injury claim of $10,620 is within the $12,000 Medical Payments sub-limit for 100/300 CSL policies (LIM-3).",
+     "Total exposure of $58,410 is within the $300,000 policy liability limit (LIM-4/LIM-5).",
+     "Injury claim is below $15,000 and a police report is available (DOC-3). Claim was filed within 14 days of the incident.",
+     "Deductible of $2,000 applies (LIM-1), leaving a payable amount of $56,410."
+    ],
+    "payable_amount": 56410,
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "documentation_required": [],
+    "notes": "Claim is covered, all sub-claims are within policy limits, and required documentation is satisfied."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical payments injury documentation requirements proof of loss",
+      "k": 3
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "k": 3,
+      "query": "documentation multi-vehicle collision driver statement police report property claim"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11428,
+   "cached_calls": 0,
+   "seconds": 18.11,
+   "error": null
+  },
+  {
+   "t": 1795866051.406,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795866068.096,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Vehicle claim of $42,480 is within the actual cash value limit of $68,532 (LIM-2), and does not require an independent appraisal.",
+     "Injury claim of $10,620 is within the $12,000 Medical Payments sub-limit for 100/300 CSL policies (LIM-3).",
+     "Total exposure of $58,410 is within the $300,000 policy liability limit (LIM-4/LIM-5).",
+     "Deductible of $2,000 applies (LIM-1), leaving a payable amount of $56,410.",
+     "Claim filed within 14 days of the incident (satisfying filing deadline DOC-1), police report is available, and injury claim is under $15,000 (DOC-3)."
+    ],
+    "verdict": "ok",
+    "documentation_required": [],
+    "notes": "Re-checked policy limits, coverage, and documentation requirements. From a policy perspective, the claim is fully covered, properly documented, and within all policy sub-limits with payable amount $56,410. The Fraud Agent's concern is based on statistical modeling (uncertain fraud score 0.492) and peer fraud rates, which addresses fraud risk rather than policy compliance. Both conclusions are compatible as they evaluate distinct aspects of the claim.",
+    "payable_amount": 56410
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7500,
+   "cached_calls": 0,
+   "seconds": 16.69,
+   "error": null
+  },
+  {
+   "t": 1795866106.18,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "risk_level": "medium",
+    "verdict": "concern",
+    "fraud_score": 0.492,
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.492, situated in the uncertain band [0.24, 0.8] with a decision threshold of 0.599.",
+     "SHAP explanation shows incident_severity = 'Major Damage' is the dominant positive risk driver (+2.547), partially mitigated by insured_hobbies = 'camping' (-0.871), property_damage = 'NO' (-0.526), collision_type = 'Side Collision' (-0.373), and number_of_vehicles_involved = 3 (-0.322).",
+     "find_similar_fraud_cases identified 2 of 5 (40%) most similar past claims as fraudulent (C0643 and C0328), which is elevated compared to the baseline fraud rate of ~25%.",
+     "Per DEF-2, bodily_injuries = 0 and property_damage = 'NO' denote third parties and are consistent with the insured's own injury claim ($10,620) and vehicle claim ($42,480)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "insured_hobbies = camping (SHAP -0.871)",
+     "property_damage = NO (SHAP -0.526)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ],
+    "confidence": "medium",
+    "notes": "Re-evaluated the claim following feedback from Policy and Damage agents. Policy confirmed coverage compliance and limits, while Damage confirmed that claimed figures fall within typical percentile ranges for major damage multi-vehicle collisions. However, typical repair costs and valid policy terms do not negate the statistical fraud signals: the classifier score of 0.492 remains in the uncertain band, and peer case similarity reveals an elevated 40% fraud rate (2 of 5). The conclusions concern distinct dimensions of the claim and are compatible. Maintained verdict of 'concern' (medium risk) to warrant standard review."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0466",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0466",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 19663,
+   "cached_calls": 0,
+   "seconds": 38.08,
+   "error": null
+  },
+  {
+   "t": 1795866121.042,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "verdict": "ok",
+    "evidence": [
+     "Injury claim of $10,620 is within typical range ($4,754 to $14,452, median $7,460) for Multi-vehicle Collision / Major Damage across 105 reference claims.",
+     "Property claim of $5,310 is within typical range ($5,014 to $14,596, median $7,760).",
+     "Vehicle claim of $42,480 is within typical range ($31,260 to $54,654, median $46,000).",
+     "Total claim amount of $58,410 is within typical range ($43,500 to $78,562, median $64,100)."
+    ],
+    "notes": "Re-checked damage figures and typical range deviations. All claimed components are well within the 10th-90th percentile bounds for a major damage multi-vehicle collision. The Fraud Agent's concern pertains to ML fraud probability and peer fraud frequency, which evaluates fraud likelihood rather than damage amount reasonableness. Thus, both conclusions are compatible and the damage assessment remains 'ok'."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 6823,
+   "cached_calls": 0,
+   "seconds": 14.86,
+   "error": null
+  },
+  {
+   "t": 1795866121.042,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866121.044,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866137.22,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "decision": "investigate",
+    "rework_reason": "",
+    "key_reasons": [
+     "Policy rule DEC-1 requires claims assessed with medium fraud risk to undergo investigation prior to settlement.",
+     "The automated fraud score of 0.492 falls within the uncertain range, driven primarily by the reported major damage severity.",
+     "Peer case matching identified a 40% fraud rate (2 of 5 similar claims), elevated above the 25% historical baseline."
+    ],
+    "explanation": "Claim C0466 involves a total claimed amount of $58,410 resulting from a 3-vehicle collision, with a net payable figure of $56,410 after applying the $2,000 deductible under LIM-1. Coverage requirements and limits (LIM-2 through LIM-5, DOC-1, and DOC-3) are satisfied, and the vehicle, property, and injury estimates fall within expected historical cost ranges. However, the fraud screening assessed the claim at medium risk, generating a fraud score of 0.492 that falls squarely within the uncertain review band, driven largely by the major damage severity. Additionally, 40% (2 of 5) of the most similar past claims were fraudulent, which is elevated compared to the baseline rate of roughly 25%. Under policy DEC-1, claims presenting medium fraud risk cannot be approved automatically and must be referred for claims investigation.",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4364,
+   "cached_calls": 0,
+   "seconds": 16.17,
+   "error": null
+  },
+  {
+   "t": 1795866137.221,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866137.222,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

@@ -1,0 +1,423 @@
+{
+ "claim_id": "C0521",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 39.8,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 19143,
+  "cached_calls": 9,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0521 requires a full adjuster investigation because both the Damage and Fraud evaluations flagged significant concerns under policy decision rule DEC-1. The Damage specialist identified multiple inflated components, noting that the injury claim of $16,020 (+119.8% above median) and property claim of $16,020 (+127.6% above median) both exceed typical 90th-percentile benchmarks for a single-vehicle total loss collision. Additionally, the Fraud specialist returned a verdict of concern, driven by a high claim-to-premium ratio of 77.49 and claimant age, corroborated by the lack of a mandatory police report under rule DOC-3 for an injury claim exceeding $15,000. On the policy side, rule LIM-3 caps payable medical expenses at $16,000, leaving $20 non-payable, while a $2,000 policy deductible applies under rule LIM-1. An adjuster must inspect the claim to resolve the inflated injury and property figures, verify the vehicle manufacturing year discrepancy, and obtain proper incident documentation.",
+ "state": {
+  "intake": {
+   "red_flags": [
+    "Under policy rule DOC-3, a police report is mandatory for injury claims exceeding $15,000, yet the injury claim is $16,020 and police report availability is recorded as unknown with only Ambulance contacted."
+   ],
+   "status": "complete",
+   "summary": "Claim C0521 was filed on February 2, 2015, following a single-vehicle rear collision on January 25, 2015, in Springfield, WV, involving a 2003 Audi A5 resulting in a total loss. The claim totals $88,110, comprising $16,020 for injury, $16,020 for property damage, and $56,070 for vehicle damage, with one third-party bodily injury and third-party property damage reported. Only an ambulance was contacted, and police report availability is recorded as unknown.",
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "classification": "red_flag",
+     "reason": "Per policy rule DOC-3, a police report is required when injury_claim exceeds $15,000. Here, the injury claim is $16,020, only Ambulance is listed under authorities contacted, and police report availability is unknown.",
+     "value": "unknown"
+    },
+    {
+     "reason": "The Audi A5 was not manufactured in 2003 (production began in 2007). Under policy rule DEF-4, implausible make/model/year combinations are classified as data errors.",
+     "value": "2003",
+     "classification": "data_error",
+     "field": "auto_year"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [
+     "injury_claim",
+     "property_claim",
+     "total_claim_amount"
+    ],
+    "confidence": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Typical range deviation for Single Vehicle Collision / Total Loss shows injury_claim ($16,020) is above the typical range (p10 $4,716 - p90 $14,988; median $7,290, +119.8% deviation).",
+     "property_claim ($16,020) is above the typical range (p10 $4,741 - p90 $14,082; median $7,040, +127.6% deviation).",
+     "total_claim_amount ($88,110) is above the typical range (p10 $45,010 - p90 $81,232; median $60,520, +45.6% deviation).",
+     "Comparison with 5 similar claims (median total $55,600, median injury $6,780, median property $9,880) shows claimed amounts exceed all comparable benchmarks (max injury $11,180, max property $13,560, max total $81,360).",
+     "vehicle_claim ($56,070) is within the typical range ($32,774 - $56,952; median $45,295)."
+    ],
+    "notes": "Injury and property claims are significantly higher than expected for a single-vehicle total loss incident. In addition, the injury claim of $16,020 triggers policy rule DOC-3 requiring a mandatory police report for claims exceeding $15,000, yet police report status is unknown and only Ambulance was contacted."
+   },
+   "fraud": {
+    "risk_level": "medium",
+    "key_factors": [
+     "claim_to_premium_ratio: 77.49 (raises risk, SHAP +0.664)",
+     "age: 26 (raises risk, SHAP +0.424)",
+     "incident_severity: Total Loss (lowers risk, SHAP -0.619)",
+     "months_as_customer: 5 (lowers risk, SHAP -0.408)",
+     "Missing police report on injury claim exceeding $15,000 (DOC-3)"
+    ],
+    "fraud_score": 0.408,
+    "verdict": "concern",
+    "notes": "Claim flagged for concern due to uncertain fraud score corroborated by the Intake red flag regarding mandatory police reporting for large injury claims (DOC-3).",
+    "confidence": "medium",
+    "evidence": [
+     "Fraud score is 0.408, falling in the uncertain band [0.24, 0.8] below the decision threshold of 0.599.",
+     "Intake forwarded a red flag under rule DOC-3: injury claim is $16,020 (exceeding $15,000 threshold) with police report unknown and only Ambulance contacted.",
+     "Verdict rule applied: the score is in the uncertain band below the threshold AND there is independent corroboration via an Intake red flag that points to fraud (no police report on a large injury claim under DOC-3), warranting a verdict of concern.",
+     "SHAP analysis shows claim_to_premium_ratio of 77.49 (+0.664) and age 26 (+0.424) raised risk, while Total Loss (-0.619) and months_as_customer 5 (-0.408) lowered risk.",
+     "Past similar claims analysis found 1 of 5 cases were fraud (below baseline of ~25%)."
+    ]
+   },
+   "policy": {
+    "notes": "Covered claim, but a medical sub-limit was exceeded and mandatory injury documentation is missing. Injury payment should be held pending police report or medical documentation per DOC-3.",
+    "confidence": "high",
+    "verdict": "concern",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "payable_amount": 86090,
+    "evidence": [
+     "LIM-3: Injury claim of $16,020 exceeds the $16,000 medical payments sub-limit by $20, which is non-payable.",
+     "LIM-1: Policy deductible of $2,000 is applied.",
+     "LIM-2: Vehicle claim of $56,070 is within the vehicle actual cash value limit of $58,207; no appraisal required.",
+     "LIM-4/LIM-5: Total claim of $88,110 is within the 250k/500k liability limits.",
+     "DOC-3: Injury claim exceeds $15,000 but police_report_available is unknown (only ambulance was contacted), requiring payment of the injury component ($16,000 payable) to be withheld until a police report or equivalent medical documentation is submitted.",
+     "Payable amount after limits and deductible is $86,090 ($88,110 claimed minus $2,000 deductible and $20 excess over medical sub-limit)."
+    ],
+    "documentation_required": [
+     "Police report or equivalent medical documentation for injury claim exceeding $15,000 (DOC-3)"
+    ]
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0521 requires a full adjuster investigation because both the Damage and Fraud evaluations flagged significant concerns under policy decision rule DEC-1. The Damage specialist identified multiple inflated components, noting that the injury claim of $16,020 (+119.8% above median) and property claim of $16,020 (+127.6% above median) both exceed typical 90th-percentile benchmarks for a single-vehicle total loss collision. Additionally, the Fraud specialist returned a verdict of concern, driven by a high claim-to-premium ratio of 77.49 and claimant age, corroborated by the lack of a mandatory police report under rule DOC-3 for an injury claim exceeding $15,000. On the policy side, rule LIM-3 caps payable medical expenses at $16,000, leaving $20 non-payable, while a $2,000 policy deductible applies under rule LIM-1. An adjuster must inspect the claim to resolve the inflated injury and property figures, verify the vehicle manufacturing year discrepancy, and obtain proper incident documentation.",
+   "decision": "investigate",
+   "documents_requested": [],
+   "key_reasons": [
+    "The Damage agent flagged inflated components, with injury and property claims of $16,020 each exceeding the 90th-percentile benchmarks by over 119% and 127% respectively for a single-vehicle total loss collision.",
+    "The Fraud agent issued a verdict of concern due to an elevated claim-to-premium ratio (77.49) corroborated by the absence of a mandatory police report under rule DOC-3.",
+    "Under rule DOC-3, a police report is mandatory for injury claims exceeding $15,000, but only an ambulance was contacted and the police report status remains unknown.",
+    "The injury claim exceeds the $16,000 medical payments sub-limit by $20 under rule LIM-3, and a $2,000 deductible applies under rule LIM-1."
+   ],
+   "recommend_escalation": false,
+   "escalation_reason": "",
+   "confidence": "high",
+   "rework_reason": "",
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879100.081,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [
+     "Under policy rule DOC-3, a police report is mandatory for injury claims exceeding $15,000, yet the injury claim is $16,020 and police report availability is recorded as unknown with only Ambulance contacted."
+    ],
+    "status": "complete",
+    "summary": "Claim C0521 was filed on February 2, 2015, following a single-vehicle rear collision on January 25, 2015, in Springfield, WV, involving a 2003 Audi A5 resulting in a total loss. The claim totals $88,110, comprising $16,020 for injury, $16,020 for property damage, and $56,070 for vehicle damage, with one third-party bodily injury and third-party property damage reported. Only an ambulance was contacted, and police report availability is recorded as unknown.",
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "classification": "red_flag",
+      "reason": "Per policy rule DOC-3, a police report is required when injury_claim exceeds $15,000. Here, the injury claim is $16,020, only Ambulance is listed under authorities contacted, and police report availability is unknown.",
+      "value": "unknown"
+     },
+     {
+      "reason": "The Audi A5 was not manufactured in 2003 (production began in 2007). Under policy rule DEF-4, implausible make/model/year combinations are classified as data errors.",
+      "value": "2003",
+      "classification": "data_error",
+      "field": "auto_year"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_model"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.23,
+   "error": null
+  },
+  {
+   "t": 1795879100.081,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879100.596,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [
+     "injury_claim",
+     "property_claim",
+     "total_claim_amount"
+    ],
+    "confidence": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Typical range deviation for Single Vehicle Collision / Total Loss shows injury_claim ($16,020) is above the typical range (p10 $4,716 - p90 $14,988; median $7,290, +119.8% deviation).",
+     "property_claim ($16,020) is above the typical range (p10 $4,741 - p90 $14,082; median $7,040, +127.6% deviation).",
+     "total_claim_amount ($88,110) is above the typical range (p10 $45,010 - p90 $81,232; median $60,520, +45.6% deviation).",
+     "Comparison with 5 similar claims (median total $55,600, median injury $6,780, median property $9,880) shows claimed amounts exceed all comparable benchmarks (max injury $11,180, max property $13,560, max total $81,360).",
+     "vehicle_claim ($56,070) is within the typical range ($32,774 - $56,952; median $45,295)."
+    ],
+    "notes": "Injury and property claims are significantly higher than expected for a single-vehicle total loss incident. In addition, the injury claim of $16,020 triggers policy rule DOC-3 requiring a mandatory police report for claims exceeding $15,000, yet police report status is unknown and only Ambulance was contacted."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.49,
+   "error": null
+  },
+  {
+   "t": 1795879119.979,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "medium",
+    "key_factors": [
+     "claim_to_premium_ratio: 77.49 (raises risk, SHAP +0.664)",
+     "age: 26 (raises risk, SHAP +0.424)",
+     "incident_severity: Total Loss (lowers risk, SHAP -0.619)",
+     "months_as_customer: 5 (lowers risk, SHAP -0.408)",
+     "Missing police report on injury claim exceeding $15,000 (DOC-3)"
+    ],
+    "fraud_score": 0.408,
+    "verdict": "concern",
+    "notes": "Claim flagged for concern due to uncertain fraud score corroborated by the Intake red flag regarding mandatory police reporting for large injury claims (DOC-3).",
+    "confidence": "medium",
+    "evidence": [
+     "Fraud score is 0.408, falling in the uncertain band [0.24, 0.8] below the decision threshold of 0.599.",
+     "Intake forwarded a red flag under rule DOC-3: injury claim is $16,020 (exceeding $15,000 threshold) with police report unknown and only Ambulance contacted.",
+     "Verdict rule applied: the score is in the uncertain band below the threshold AND there is independent corroboration via an Intake red flag that points to fraud (no police report on a large injury claim under DOC-3), warranting a verdict of concern.",
+     "SHAP analysis shows claim_to_premium_ratio of 77.49 (+0.664) and age 26 (+0.424) raised risk, while Total Loss (-0.619) and months_as_customer 5 (-0.408) lowered risk.",
+     "Past similar claims analysis found 1 of 5 cases were fraud (below baseline of ~25%)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9135,
+   "cached_calls": 0,
+   "seconds": 19.81,
+   "error": null
+  },
+  {
+   "t": 1795879114.961,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Covered claim, but a medical sub-limit was exceeded and mandatory injury documentation is missing. Injury payment should be held pending police report or medical documentation per DOC-3.",
+    "confidence": "high",
+    "verdict": "concern",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "payable_amount": 86090,
+    "evidence": [
+     "LIM-3: Injury claim of $16,020 exceeds the $16,000 medical payments sub-limit by $20, which is non-payable.",
+     "LIM-1: Policy deductible of $2,000 is applied.",
+     "LIM-2: Vehicle claim of $56,070 is within the vehicle actual cash value limit of $58,207; no appraisal required.",
+     "LIM-4/LIM-5: Total claim of $88,110 is within the 250k/500k liability limits.",
+     "DOC-3: Injury claim exceeds $15,000 but police_report_available is unknown (only ambulance was contacted), requiring payment of the injury component ($16,000 payable) to be withheld until a police report or equivalent medical documentation is submitted.",
+     "Payable amount after limits and deductible is $86,090 ($88,110 claimed minus $2,000 deductible and $20 excess over medical sub-limit)."
+    ],
+    "documentation_required": [
+     "Police report or equivalent medical documentation for injury claim exceeding $15,000 (DOC-3)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0521"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-3 police report injury documentation third party"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 4526,
+   "cached_calls": 2,
+   "seconds": 14.64,
+   "error": null
+  },
+  {
+   "t": 1795879119.981,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879139.643,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0521 requires a full adjuster investigation because both the Damage and Fraud evaluations flagged significant concerns under policy decision rule DEC-1. The Damage specialist identified multiple inflated components, noting that the injury claim of $16,020 (+119.8% above median) and property claim of $16,020 (+127.6% above median) both exceed typical 90th-percentile benchmarks for a single-vehicle total loss collision. Additionally, the Fraud specialist returned a verdict of concern, driven by a high claim-to-premium ratio of 77.49 and claimant age, corroborated by the lack of a mandatory police report under rule DOC-3 for an injury claim exceeding $15,000. On the policy side, rule LIM-3 caps payable medical expenses at $16,000, leaving $20 non-payable, while a $2,000 policy deductible applies under rule LIM-1. An adjuster must inspect the claim to resolve the inflated injury and property figures, verify the vehicle manufacturing year discrepancy, and obtain proper incident documentation.",
+    "decision": "investigate",
+    "documents_requested": [],
+    "key_reasons": [
+     "The Damage agent flagged inflated components, with injury and property claims of $16,020 each exceeding the 90th-percentile benchmarks by over 119% and 127% respectively for a single-vehicle total loss collision.",
+     "The Fraud agent issued a verdict of concern due to an elevated claim-to-premium ratio (77.49) corroborated by the absence of a mandatory police report under rule DOC-3.",
+     "Under rule DOC-3, a police report is mandatory for injury claims exceeding $15,000, but only an ambulance was contacted and the police report status remains unknown.",
+     "The injury claim exceeds the $16,000 medical payments sub-limit by $20 under rule LIM-3, and a $2,000 deductible applies under rule LIM-1."
+    ],
+    "recommend_escalation": false,
+    "escalation_reason": "",
+    "confidence": "high",
+    "rework_reason": "",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5482,
+   "cached_calls": 0,
+   "seconds": 19.66,
+   "error": null
+  },
+  {
+   "t": 1795879139.644,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879139.646,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

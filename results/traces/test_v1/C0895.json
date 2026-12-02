@@ -1,0 +1,654 @@
+{
+ "claim_id": "C0895",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 178.6,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 71345,
+  "cached_calls": 0,
+  "tool_calls": 12,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0895 involves a reported multi-vehicle collision with claimed damages totaling $55,200 ($11,040 for injuries, $5,520 for property, and $38,640 for vehicle damage). Under policy rule DEC-1, claims presenting high fraud risk must be referred for investigation rather than immediate approval. The fraud screening model assigned a score of 0.81, placing the claim in the high-risk tier with key drivers including the major incident severity, the presence of three witnesses, and unrecorded third-party property damage. Additionally, intake identified an implausible vehicle combination classified as a data error under DEF-4, as the Saab 92x was not produced in the claimed 1998 model year. While the claim satisfies coverage provisions under COV-2 and limits under LIM-1 through LIM-5, Special Investigation Unit review is warranted to verify the loss circumstances before finalizing the $54,700 net payable settlement.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "Per DEF-2, property_damage captures third-party property damage. In past claims for Multi-vehicle Collision, 'unknown' occurs in 36.0% of cases, representing a routine absence of third-party property damage recording.",
+     "field": "property_damage",
+     "classification": "expected"
+    },
+    {
+     "classification": "expected",
+     "field": "police_report_available",
+     "value": "unknown",
+     "reason": "A police report is only mandatory for theft claims (DOC-2) or injury claims exceeding $15,000 (DOC-3). With an injury claim of $11,040 (below $15,000) and Multi-vehicle Collision type, 'unknown' police report availability is common (35.7% of past claims) and compliant with documentation rules."
+    },
+    {
+     "value": "1998",
+     "field": "auto_year",
+     "classification": "data_error",
+     "reason": "The Saab 92x was not produced in 1998 (production ran for model years 2005\u20132006). Per DEF-4, an implausible make, model, and year combination is classified as a data error."
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0895 involves a 3-vehicle front collision on 17 February 2015 in Northbend, WV, resulting in major damage and a total claim of $55,200 ($11,040 injury, $5,520 property, $38,640 vehicle) under a policy bound on 16 September 2009. Data validation identified unknown status for third-party property damage and police report availability, both of which are common in historical data (36.0% and 35.7%, respectively) and compliant with policy rules DOC-2, DOC-3, and DEF-2. The 1998 model year for a Saab 92x represents an implausible vehicle combination classified as a data error per DEF-4, but all essential claim values are present and the claim is fully assessable."
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "notes": "Re-checked damage assessment following Fraud Agent's concern verdict. The Fraud Agent's concern is based on statistical fraud classifier scoring (score 0.81, driven primarily by incident_severity = 'Major Damage'), whereas the Damage Agent evaluates whether claimed damage amounts are plausible and consistent with incident severity. Because all claimed amounts ($11,040 injury, $5,520 property, $38,640 vehicle, $55,200 total) fall comfortably within historical 10th-90th percentile ranges for a Multi-vehicle Collision with Major Damage, there is no indication of inflated damages. Both conclusions evaluate different dimensions of the claim and are compatible (held_compatible).",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation benchmark against 105 Multi-vehicle Collision / Major Damage claims confirms all claimed amounts fall within the typical 10th-90th percentile ranges.",
+     "Injury claim of $11,040 is within the typical range ($4,754 - $14,452; median $7,460).",
+     "Property claim of $5,520 is within the typical range ($5,014 - $14,596; median $7,760).",
+     "Vehicle claim of $38,640 is within the typical range ($31,260 - $54,654; median $46,000).",
+     "Total claim amount of $55,200 is within the typical range ($43,500 - $78,562; median $64,100)."
+    ],
+    "challenge_response": "held_compatible",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud classifier score is 0.81, placing the claim in the 'high' risk band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Top factor driving elevated fraud risk is incident_severity = 'Major Damage' (+2.547 SHAP).",
+     "Additional factors increasing risk include witnesses = 3 (+0.343 SHAP) and property_damage = 'unknown' (+0.270 SHAP).",
+     "Mitigating factors reducing score include insured_relationship = 'own-child' (-0.329 SHAP) and number_of_vehicles_involved = 3 (-0.322 SHAP).",
+     "Intake forwarded no red flags, and claim data complies with DOC-2, DOC-3, and DEF-2. As roughly 1 in 5 flagged claims is non-fraudulent and evidence does not establish definitive fabrication, verdict remains concern rather than reject."
+    ],
+    "risk_level": "high",
+    "fraud_score": 0.81,
+    "challenge_response": "held_compatible",
+    "notes": "Re-examined conclusion against Policy Agent and Damage Agent findings. Policy Agent confirmed coverage, timely reporting within 30 days (DOC-1), and compliance with financial limits (LIM-1 through LIM-5). Damage Agent confirmed that all claimed amounts ($11,040 injury, $5,520 property, $38,640 vehicle, $55,200 total) fall within typical 10th-90th percentile ranges for Major Damage multi-vehicle collisions. However, policy validity and normal repair amounts do not negate statistical fraud indicators; fraudulent or staged claims routinely comply with policy terms and claim typical amounts. The fraud classifier score remains 0.81 (high risk band), warranting SIU review. Both conclusions are compatible as they evaluate distinct dimensions of the claim.",
+    "confidence": "high",
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "property_damage = unknown (+0.270 SHAP)",
+     "insured_relationship = own-child (-0.329 SHAP)",
+     "number_of_vehicles_involved = 3 (-0.322 SHAP)"
+    ]
+   },
+   "policy": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 24 days after the incident, satisfying the 30-day reporting window under DOC-1.",
+     "Injury claim of $11,040 does not exceed the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $38,640 is within the ACV limit of $47,461 and does not require an independent appraisal (LIM-2).",
+     "Injury claim of $11,040 is within the $12,000 medical payments sub-limit (LIM-3).",
+     "Total claim exposure of $55,200 is within the policy liability limits of 100/300 ($300,000 per accident) (LIM-4/LIM-5).",
+     "Policy deductible of $500 is applied, resulting in a net payable amount of $54,700 (LIM-1)."
+    ],
+    "payable_amount": 54700,
+    "verdict": "ok",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DEF-4"
+    ],
+    "documentation_required": [],
+    "notes": "Re-checked policy terms, limits, and documentation rules following Fraud Agent's report. From a policy compliance perspective, the claim is covered, timely filed, within all applicable limits, and requires no additional mandatory documentation. The Fraud Agent's concern is based entirely on statistical ML risk scoring (score 0.81 driven by major incident severity). These two findings concern different aspects of the claim and are compatible: the claim satisfies all policy criteria (ok), while the elevated statistical risk score warrants SIU review per fraud protocols.",
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Fraud screening score of 0.81 places the claim in the high-risk band, triggering investigation under DEC-1.",
+    "The fraud model's primary drivers were major incident severity, 3 witnesses, and unrecorded third-party property damage.",
+    "Vehicle year/model mismatch (1998 Saab 92x) identified as a data error per DEF-4, as production began in 2005."
+   ],
+   "decision": "investigate",
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "confidence": "high",
+   "explanation": "Claim C0895 involves a reported multi-vehicle collision with claimed damages totaling $55,200 ($11,040 for injuries, $5,520 for property, and $38,640 for vehicle damage). Under policy rule DEC-1, claims presenting high fraud risk must be referred for investigation rather than immediate approval. The fraud screening model assigned a score of 0.81, placing the claim in the high-risk tier with key drivers including the major incident severity, the presence of three witnesses, and unrecorded third-party property damage. Additionally, intake identified an implausible vehicle combination classified as a data error under DEF-4, as the Saab 92x was not produced in the claimed 1998 model year. While the claim satisfies coverage provisions under COV-2 and limits under LIM-1 through LIM-5, Special Investigation Unit review is warranted to verify the loss circumstances before finalizing the $54,700 net payable settlement.",
+   "rework_agent": "none"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795871344.77,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "Per DEF-2, property_damage captures third-party property damage. In past claims for Multi-vehicle Collision, 'unknown' occurs in 36.0% of cases, representing a routine absence of third-party property damage recording.",
+      "field": "property_damage",
+      "classification": "expected"
+     },
+     {
+      "classification": "expected",
+      "field": "police_report_available",
+      "value": "unknown",
+      "reason": "A police report is only mandatory for theft claims (DOC-2) or injury claims exceeding $15,000 (DOC-3). With an injury claim of $11,040 (below $15,000) and Multi-vehicle Collision type, 'unknown' police report availability is common (35.7% of past claims) and compliant with documentation rules."
+     },
+     {
+      "value": "1998",
+      "field": "auto_year",
+      "classification": "data_error",
+      "reason": "The Saab 92x was not produced in 1998 (production ran for model years 2005\u20132006). Per DEF-4, an implausible make, model, and year combination is classified as a data error."
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0895 involves a 3-vehicle front collision on 17 February 2015 in Northbend, WV, resulting in major damage and a total claim of $55,200 ($11,040 injury, $5,520 property, $38,640 vehicle) under a policy bound on 16 September 2009. Data validation identified unknown status for third-party property damage and police report availability, both of which are common in historical data (36.0% and 35.7%, respectively) and compliant with policy rules DOC-2, DOC-3, and DEF-2. The 1998 model year for a Saab 92x represents an implausible vehicle combination classified as a data error per DEF-4, but all essential claim values are present and the claim is fully assessable."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13730,
+   "cached_calls": 0,
+   "seconds": 50.62,
+   "error": null
+  },
+  {
+   "t": 1795871344.77,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871355.085,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation benchmark against 105 Multi-vehicle Collision / Major Damage claims confirms all claimed amounts fall within the typical 10th-90th percentile ranges.",
+     "Injury claim of $11,040 is within the typical range ($4,754 - $14,452; median $7,460).",
+     "Property claim of $5,520 is within the typical range ($5,014 - $14,596; median $7,760).",
+     "Vehicle claim of $38,640 is within the typical range ($31,260 - $54,654; median $46,000).",
+     "Total claim amount of $55,200 is within the typical range ($43,500 - $78,562; median $64,100)."
+    ],
+    "notes": "All claimed amounts are reasonable and well within historical parameters for a Multi-vehicle Collision with Major Damage.",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4714,
+   "cached_calls": 0,
+   "seconds": 10.31,
+   "error": null
+  },
+  {
+   "t": 1795871365.959,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.81,
+    "notes": "Claim C0895 presents a high statistical fraud risk (score 0.81) primarily driven by major incident severity. Special investigation review is recommended before payment.",
+    "risk_level": "high",
+    "verdict": "concern",
+    "confidence": "high",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "witnesses: 3 (+0.343 SHAP)",
+     "property_damage: unknown (+0.270 SHAP)",
+     "insured_relationship: own-child (-0.329 SHAP)",
+     "number_of_vehicles_involved: 3 (-0.322 SHAP)"
+    ],
+    "evidence": [
+     "Fraud classifier score is 0.81, placing the claim in the 'high' risk band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Top factor driving elevated fraud risk is incident_severity = 'Major Damage' (+2.547 SHAP).",
+     "Additional factors increasing risk include witnesses = 3 (+0.343 SHAP) and property_damage = 'unknown' (+0.270 SHAP).",
+     "Mitigating factors reducing score include insured_relationship = 'own-child' (-0.329 SHAP) and number_of_vehicles_involved = 3 (-0.322 SHAP).",
+     "Intake forwarded no red flags, and data fields comply with DOC-2, DOC-3, and DEF-2. As roughly 1 in 5 flagged claims is non-fraudulent and evidence does not definitively establish fabrication, verdict is concern rather than outright rejection."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8194,
+   "cached_calls": 0,
+   "seconds": 21.18,
+   "error": null
+  },
+  {
+   "t": 1795871363.168,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 54700,
+    "notes": "All limits and documentation requirements are satisfied. Per DEF-4, the vehicle year/model data discrepancy does not impact claim validity.",
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 24 days after the incident, satisfying the 30-day reporting window under DOC-1.",
+     "Injury claim of $11,040 does not exceed the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $38,640 is within the ACV limit of $47,461 and does not require an independent appraisal (LIM-2).",
+     "Injury claim of $11,040 is within the $12,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $55,200 is within the policy liability limits of 100/300 ($300,000 per accident) (LIM-4/LIM-5).",
+     "Policy deductible of $500 is applied, resulting in a net payable amount of $54,700 (LIM-1)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required multi-vehicle collision documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline proof of loss injury documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10936,
+   "cached_calls": 0,
+   "seconds": 18.38,
+   "error": null
+  },
+  {
+   "t": 1795871365.964,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795871400.118,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 24 days after the incident, satisfying the 30-day reporting window under DOC-1.",
+     "Injury claim of $11,040 does not exceed the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $38,640 is within the ACV limit of $47,461 and does not require an independent appraisal (LIM-2).",
+     "Injury claim of $11,040 is within the $12,000 medical payments sub-limit (LIM-3).",
+     "Total claim exposure of $55,200 is within the policy liability limits of 100/300 ($300,000 per accident) (LIM-4/LIM-5).",
+     "Policy deductible of $500 is applied, resulting in a net payable amount of $54,700 (LIM-1)."
+    ],
+    "payable_amount": 54700,
+    "verdict": "ok",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DEF-4"
+    ],
+    "documentation_required": [],
+    "notes": "Re-checked policy terms, limits, and documentation rules following Fraud Agent's report. From a policy compliance perspective, the claim is covered, timely filed, within all applicable limits, and requires no additional mandatory documentation. The Fraud Agent's concern is based entirely on statistical ML risk scoring (score 0.81 driven by major incident severity). These two findings concern different aspects of the claim and are compatible: the claim satisfies all policy criteria (ok), while the elevated statistical risk score warrants SIU review per fraud protocols.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "fraud investigation review referral SIU"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0895"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-2 DOC-3 DOC-4 police report documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 17043,
+   "cached_calls": 0,
+   "seconds": 34.15,
+   "error": null
+  },
+  {
+   "t": 1795871435.389,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud classifier score is 0.81, placing the claim in the 'high' risk band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Top factor driving elevated fraud risk is incident_severity = 'Major Damage' (+2.547 SHAP).",
+     "Additional factors increasing risk include witnesses = 3 (+0.343 SHAP) and property_damage = 'unknown' (+0.270 SHAP).",
+     "Mitigating factors reducing score include insured_relationship = 'own-child' (-0.329 SHAP) and number_of_vehicles_involved = 3 (-0.322 SHAP).",
+     "Intake forwarded no red flags, and claim data complies with DOC-2, DOC-3, and DEF-2. As roughly 1 in 5 flagged claims is non-fraudulent and evidence does not establish definitive fabrication, verdict remains concern rather than reject."
+    ],
+    "risk_level": "high",
+    "fraud_score": 0.81,
+    "challenge_response": "held_compatible",
+    "notes": "Re-examined conclusion against Policy Agent and Damage Agent findings. Policy Agent confirmed coverage, timely reporting within 30 days (DOC-1), and compliance with financial limits (LIM-1 through LIM-5). Damage Agent confirmed that all claimed amounts ($11,040 injury, $5,520 property, $38,640 vehicle, $55,200 total) fall within typical 10th-90th percentile ranges for Major Damage multi-vehicle collisions. However, policy validity and normal repair amounts do not negate statistical fraud indicators; fraudulent or staged claims routinely comply with policy terms and claim typical amounts. The fraud classifier score remains 0.81 (high risk band), warranting SIU review. Both conclusions are compatible as they evaluate distinct dimensions of the claim.",
+    "confidence": "high",
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "property_damage = unknown (+0.270 SHAP)",
+     "insured_relationship = own-child (-0.329 SHAP)",
+     "number_of_vehicles_involved = 3 (-0.322 SHAP)"
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 6732,
+   "cached_calls": 0,
+   "seconds": 35.27,
+   "error": null
+  },
+  {
+   "t": 1795871454.422,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "notes": "Re-checked damage assessment following Fraud Agent's concern verdict. The Fraud Agent's concern is based on statistical fraud classifier scoring (score 0.81, driven primarily by incident_severity = 'Major Damage'), whereas the Damage Agent evaluates whether claimed damage amounts are plausible and consistent with incident severity. Because all claimed amounts ($11,040 injury, $5,520 property, $38,640 vehicle, $55,200 total) fall comfortably within historical 10th-90th percentile ranges for a Multi-vehicle Collision with Major Damage, there is no indication of inflated damages. Both conclusions evaluate different dimensions of the claim and are compatible (held_compatible).",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation benchmark against 105 Multi-vehicle Collision / Major Damage claims confirms all claimed amounts fall within the typical 10th-90th percentile ranges.",
+     "Injury claim of $11,040 is within the typical range ($4,754 - $14,452; median $7,460).",
+     "Property claim of $5,520 is within the typical range ($5,014 - $14,596; median $7,760).",
+     "Vehicle claim of $38,640 is within the typical range ($31,260 - $54,654; median $46,000).",
+     "Total claim amount of $55,200 is within the typical range ($43,500 - $78,562; median $64,100)."
+    ],
+    "challenge_response": "held_compatible",
+    "verdict": "ok"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4590,
+   "cached_calls": 0,
+   "seconds": 19.03,
+   "error": null
+  },
+  {
+   "t": 1795871454.422,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795871454.426,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871472.698,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Fraud screening score of 0.81 places the claim in the high-risk band, triggering investigation under DEC-1.",
+     "The fraud model's primary drivers were major incident severity, 3 witnesses, and unrecorded third-party property damage.",
+     "Vehicle year/model mismatch (1998 Saab 92x) identified as a data error per DEF-4, as production began in 2005."
+    ],
+    "decision": "investigate",
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "confidence": "high",
+    "explanation": "Claim C0895 involves a reported multi-vehicle collision with claimed damages totaling $55,200 ($11,040 for injuries, $5,520 for property, and $38,640 for vehicle damage). Under policy rule DEC-1, claims presenting high fraud risk must be referred for investigation rather than immediate approval. The fraud screening model assigned a score of 0.81, placing the claim in the high-risk tier with key drivers including the major incident severity, the presence of three witnesses, and unrecorded third-party property damage. Additionally, intake identified an implausible vehicle combination classified as a data error under DEF-4, as the Saab 92x was not produced in the claimed 1998 model year. While the claim satisfies coverage provisions under COV-2 and limits under LIM-1 through LIM-5, Special Investigation Unit review is warranted to verify the loss circumstances before finalizing the $54,700 net payable settlement.",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5406,
+   "cached_calls": 0,
+   "seconds": 18.26,
+   "error": null
+  },
+  {
+   "t": 1795871472.7,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871472.702,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

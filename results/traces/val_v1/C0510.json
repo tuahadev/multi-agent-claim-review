@@ -1,0 +1,372 @@
+{
+ "claim_id": "C0510",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 66.6,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 33255,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0510 involves a single-vehicle rear collision resulting in a total loss claim of $80,100, which requires an investigation prior to any settlement. Under policy rule DOC-1, because the incident was reported 32 days after occurrence, a written explanation from the insured detailing the delay is required before funds can be released. Furthermore, the vehicle damage component of $62,300 appears significantly inflated, exceeding the 90th percentile of $56,952 for comparable total loss incidents and exceeding the similar benchmark median of $42,840 by 45.4%. Although the fraud assessment indicates low risk with a score of 0.062 and the claim is within policy limits, the missing late-filing documentation and valuation concerns must be resolved. A claims examiner should obtain the late-reporting explanation and conduct a detailed physical appraisal review of the vehicle loss.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0510 reports a single-vehicle rear collision involving a 2015 Audi A3 on January 31, 2015 in Arlington, WV, rated as a total loss. The claim was filed on March 4, 2015 for a total of $80,100, comprising $62,300 in vehicle damages, $8,900 in injuries, and $8,900 in property damage. Authorities were contacted, though police report availability is unknown, and two third-party bodily injuries were recorded with zero witnesses.",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "Police report availability is unknown, which occurs in 35.0% of single-vehicle collision claims. A police report is not mandatory under DOC-2 (theft only) or DOC-3 (injury claims over $15,000, whereas this claim has $8,900 in injury claims).",
+     "field": "police_report_available",
+     "classification": "expected"
+    }
+   ],
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [
+     "vehicle_claim"
+    ],
+    "notes": "Vehicle claim is significantly elevated compared to both the general category typical range and matched similar incidents. Recommend vehicle damage assessment and repair/replacement appraisal review.",
+    "verdict": "concern",
+    "evidence": [
+     "Vehicle claim of $62,300 exceeds the 90th percentile ($56,952) for Single Vehicle Collision / Total Loss incidents (n=92, median $45,295), showing a +37.5% deviation from the median.",
+     "Benchmark of 5 similar incidents shows a median vehicle claim of $42,840 (range: $35,000 to $44,400); the claimed $62,300 is approximately 45.4% higher than the similar claims median.",
+     "Injury claim ($8,900) and property claim ($8,900) are within their typical ranges (p10-p90 of $4,716-$14,988 and $4,741-$14,082 respectively).",
+     "Total claim amount ($80,100) is close to the 90th percentile ($81,232) of typical total claims, inflated primarily by the vehicle claim component."
+    ],
+    "confidence": "high"
+   },
+   "fraud": {
+    "key_factors": [
+     "Low fraud score (0.062) well below uncertain threshold (0.24)",
+     "No red flags forwarded by Intake",
+     "Long-standing customer history (209 months)"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "notes": "Claim C0510 shows very low risk of fraud based on classifier scoring and absence of intake red flags. Approved as ok without further tool investigation per policy rule 2.",
+    "fraud_score": 0.062,
+    "evidence": [
+     "score_fraud returned fraud_score = 0.062, placing the claim in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded zero red flags.",
+     "Per Evidence Policy rule 2, claims with band 'low' and no Intake red flags may be committed on the score alone.",
+     "Customer tenure is 209 months (policy bound 2010-01-28, 1,829 days prior to the incident)."
+    ],
+    "confidence": "high"
+   },
+   "policy": {
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": [
+     "Written explanation from insured for filing delay (32 days after incident)"
+    ],
+    "confidence": "high",
+    "notes": "Claim is covered and within limits, but payment should be held pending receipt of written explanation for reporting delay per DOC-1.",
+    "verdict": "concern",
+    "evidence": [
+     "Claim was filed 32 days after incident (incident 2015-01-31, filed 2015-03-04); under DOC-1, claims reported 31\u201360 days after incident require a written explanation for delay before payment.",
+     "Vehicle claim ($62,300) is within actual cash value cap ($95,000) under LIM-2.",
+     "Injury claim ($8,900) is within medical payments sub-limit ($16,000) under LIM-3.",
+     "Total exposure ($80,100) is within liability limits ($500,000) under LIM-4/LIM-5.",
+     "$500 deductible applied under LIM-1, leaving payable amount of $79,600."
+    ],
+    "payable_amount": 79600
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "key_reasons": [
+    "Claim reported 32 days post-incident, requiring a written delay explanation under rule DOC-1 prior to payment",
+    "Vehicle damage claim of $62,300 exceeds the 90th percentile ($56,952) and benchmark median ($42,840) by 45.4%, indicating potential inflation",
+    "Detailed vehicle valuation review and appraisal required before adjusting the payable total"
+   ],
+   "confidence": "high",
+   "escalation_reason": "",
+   "explanation": "Claim C0510 involves a single-vehicle rear collision resulting in a total loss claim of $80,100, which requires an investigation prior to any settlement. Under policy rule DOC-1, because the incident was reported 32 days after occurrence, a written explanation from the insured detailing the delay is required before funds can be released. Furthermore, the vehicle damage component of $62,300 appears significantly inflated, exceeding the 90th percentile of $56,952 for comparable total loss incidents and exceeding the similar benchmark median of $42,840 by 45.4%. Although the fraud assessment indicates low risk with a score of 0.062 and the claim is within policy limits, the missing late-filing documentation and valuation concerns must be resolved. A claims examiner should obtain the late-reporting explanation and conduct a detailed physical appraisal review of the vehicle loss.",
+   "rework_reason": "",
+   "decision": "investigate"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876492.484,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0510 reports a single-vehicle rear collision involving a 2015 Audi A3 on January 31, 2015 in Arlington, WV, rated as a total loss. The claim was filed on March 4, 2015 for a total of $80,100, comprising $62,300 in vehicle damages, $8,900 in injuries, and $8,900 in property damage. Authorities were contacted, though police report availability is unknown, and two third-party bodily injuries were recorded with zero witnesses.",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "Police report availability is unknown, which occurs in 35.0% of single-vehicle collision claims. A police report is not mandatory under DOC-2 (theft only) or DOC-3 (injury claims over $15,000, whereas this claim has $8,900 in injury claims).",
+      "field": "police_report_available",
+      "classification": "expected"
+     }
+    ],
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0510"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "collision_type",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10779,
+   "cached_calls": 0,
+   "seconds": 30.07,
+   "error": null
+  },
+  {
+   "t": 1795876492.484,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876512.288,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [
+     "vehicle_claim"
+    ],
+    "notes": "Vehicle claim is significantly elevated compared to both the general category typical range and matched similar incidents. Recommend vehicle damage assessment and repair/replacement appraisal review.",
+    "verdict": "concern",
+    "evidence": [
+     "Vehicle claim of $62,300 exceeds the 90th percentile ($56,952) for Single Vehicle Collision / Total Loss incidents (n=92, median $45,295), showing a +37.5% deviation from the median.",
+     "Benchmark of 5 similar incidents shows a median vehicle claim of $42,840 (range: $35,000 to $44,400); the claimed $62,300 is approximately 45.4% higher than the similar claims median.",
+     "Injury claim ($8,900) and property claim ($8,900) are within their typical ranges (p10-p90 of $4,716-$14,988 and $4,741-$14,082 respectively).",
+     "Total claim amount ($80,100) is close to the 90th percentile ($81,232) of typical total claims, inflated primarily by the vehicle claim component."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0510"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0510"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7932,
+   "cached_calls": 0,
+   "seconds": 19.8,
+   "error": null
+  },
+  {
+   "t": 1795876504.298,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Low fraud score (0.062) well below uncertain threshold (0.24)",
+     "No red flags forwarded by Intake",
+     "Long-standing customer history (209 months)"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "notes": "Claim C0510 shows very low risk of fraud based on classifier scoring and absence of intake red flags. Approved as ok without further tool investigation per policy rule 2.",
+    "fraud_score": 0.062,
+    "evidence": [
+     "score_fraud returned fraud_score = 0.062, placing the claim in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded zero red flags.",
+     "Per Evidence Policy rule 2, claims with band 'low' and no Intake red flags may be committed on the score alone.",
+     "Customer tenure is 209 months (policy bound 2010-01-28, 1,829 days prior to the incident)."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0510"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4764,
+   "cached_calls": 0,
+   "seconds": 11.8,
+   "error": null
+  },
+  {
+   "t": 1795876507.634,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": [
+     "Written explanation from insured for filing delay (32 days after incident)"
+    ],
+    "confidence": "high",
+    "notes": "Claim is covered and within limits, but payment should be held pending receipt of written explanation for reporting delay per DOC-1.",
+    "verdict": "concern",
+    "evidence": [
+     "Claim was filed 32 days after incident (incident 2015-01-31, filed 2015-03-04); under DOC-1, claims reported 31\u201360 days after incident require a written explanation for delay before payment.",
+     "Vehicle claim ($62,300) is within actual cash value cap ($95,000) under LIM-2.",
+     "Injury claim ($8,900) is within medical payments sub-limit ($16,000) under LIM-3.",
+     "Total exposure ($80,100) is within liability limits ($500,000) under LIM-4/LIM-5.",
+     "$500 deductible applied under LIM-1, leaving payable amount of $79,600."
+    ],
+    "payable_amount": 79600
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0510"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "claim filing deadline 30 days timely reporting third party bodily injury"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5747,
+   "cached_calls": 0,
+   "seconds": 15.13,
+   "error": null
+  },
+  {
+   "t": 1795876512.291,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876529.033,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "key_reasons": [
+     "Claim reported 32 days post-incident, requiring a written delay explanation under rule DOC-1 prior to payment",
+     "Vehicle damage claim of $62,300 exceeds the 90th percentile ($56,952) and benchmark median ($42,840) by 45.4%, indicating potential inflation",
+     "Detailed vehicle valuation review and appraisal required before adjusting the payable total"
+    ],
+    "confidence": "high",
+    "escalation_reason": "",
+    "explanation": "Claim C0510 involves a single-vehicle rear collision resulting in a total loss claim of $80,100, which requires an investigation prior to any settlement. Under policy rule DOC-1, because the incident was reported 32 days after occurrence, a written explanation from the insured detailing the delay is required before funds can be released. Furthermore, the vehicle damage component of $62,300 appears significantly inflated, exceeding the 90th percentile of $56,952 for comparable total loss incidents and exceeding the similar benchmark median of $42,840 by 45.4%. Although the fraud assessment indicates low risk with a score of 0.062 and the claim is within policy limits, the missing late-filing documentation and valuation concerns must be resolved. A claims examiner should obtain the late-reporting explanation and conduct a detailed physical appraisal review of the vehicle loss.",
+    "rework_reason": "",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4033,
+   "cached_calls": 0,
+   "seconds": 16.74,
+   "error": null
+  },
+  {
+   "t": 1795876529.034,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876529.036,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

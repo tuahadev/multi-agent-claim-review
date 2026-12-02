@@ -1,0 +1,374 @@
+{
+ "claim_id": "C0886",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 34.6,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 4174,
+  "cached_calls": 12,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0886 is recommended for approval with a net payable amount of $60,740 after applying the $1,000 policy deductible under rule LIM-1 to the $61,740 total claimed amount. All claimed components are fully covered and remain well within established limits, including the $48,020 vehicle claim against the $55,879 actual cash value limit (LIM-2) and the $6,860 bodily injury claim under the $16,000 medical payments sub-limit (LIM-3). All necessary documentation is verified, including prompt reporting and an available police report in compliance with rules DOC-1 and DOC-3. Cost benchmark analyses confirm all damages align closely with typical historical amounts for a single-vehicle total loss collision. Additionally, the fraud screening model placed this claim in the low-risk category with a score of 0.108 and no red flags identified.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "reason": "Per policy DEF-4, implausible make/model/year combinations are classified as data errors; the Audi A3 was not commercially available in the US market for model year 2002.",
+     "classification": "data_error",
+     "field": "auto_year",
+     "value": "2002 Audi A3"
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0886 is a single-vehicle front collision occurring on 09 February 2015 in Riverwood, SC, resulting in a total loss to a 2002 Audi A3. The claim was promptly filed 2 days post-incident for a total of $61,740 ($48,020 vehicle, $6,860 injury, and $6,860 property) under a policy bound on 15 July 2000. Fire authorities were contacted, a police report is available, and one third-party bodily injury was reported.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "All claimed amounts are well within the typical range (10th-90th percentile) for Single Vehicle Collision / Total Loss claims (n=92 reference claims).",
+     "Injury claim of $6,860 is within typical range [$4,716 - $14,988] (median $7,290, -5.9% deviation).",
+     "Property claim of $6,860 is within typical range [$4,741 - $14,082] (median $7,040, -2.6% deviation).",
+     "Vehicle claim of $48,020 is within typical range [$32,774 - $56,952] (median $45,295, +6.0% deviation).",
+     "Total claim amount of $61,740 is within typical range [$45,010 - $81,232] (median $60,520, +2.0% deviation)."
+    ],
+    "notes": "All components are close to their medians and fall comfortably within benchmark percentiles for a total loss single-vehicle collision. No indications of inflation.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "notes": "Claim C0886 exhibits a very low fraud risk with strong tenure and clean intake. Approved with verdict 'ok'.",
+    "risk_level": "low",
+    "evidence": [
+     "Fraud classifier returned score 0.108 in band 'low' (below uncertain band [0.24, 0.80] and decision threshold 0.599). Per Evidence Policy Rule 2, claims in band 'low' with no Intake red flags may be committed on the score alone.",
+     "No red flags were identified or forwarded by Intake.",
+     "Customer has a long tenure of 141 months (policy bound 2000-07-15, 5,322 days prior to incident on 2015-02-09) and filed promptly 2 days post-incident on 2015-02-11 with a police report available."
+    ],
+    "verdict": "ok",
+    "key_factors": [
+     "Fraud score 0.108 in low band",
+     "No red flags from Intake",
+     "Long policy tenure of 141 months",
+     "Prompt filing within 2 days with police report available"
+    ],
+    "fraud_score": 0.108,
+    "confidence": "high"
+   },
+   "policy": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "payable_amount": 60740,
+    "notes": "Claim is fully covered, properly documented, and within all policy limits. Approved for payment after deductible.",
+    "evidence": [
+     "Vehicle claim of $48,020 is within the actual cash value limit of $55,879 (LIM-2). No independent appraisal required.",
+     "Injury claim of $6,860 is within the $16,000 medical payments sub-limit (LIM-3) and under the $15,000 threshold requiring special proof; police report is available (DOC-3).",
+     "Total exposure of $61,740 is well within policy liability limits of 250k/500k (LIM-4, LIM-5).",
+     "Policy deductible of $1,000 applied (LIM-1), resulting in a net payable amount of $60,740.",
+     "Claim was filed 2 days after the incident, well within the 30-day reporting requirement (DOC-1).",
+     "Third-party bodily injury count of 1 and personal property claim of $6,860 are consistent with policy definitions (DEF-2)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "explanation": "Claim C0886 is recommended for approval with a net payable amount of $60,740 after applying the $1,000 policy deductible under rule LIM-1 to the $61,740 total claimed amount. All claimed components are fully covered and remain well within established limits, including the $48,020 vehicle claim against the $55,879 actual cash value limit (LIM-2) and the $6,860 bodily injury claim under the $16,000 medical payments sub-limit (LIM-3). All necessary documentation is verified, including prompt reporting and an available police report in compliance with rules DOC-1 and DOC-3. Cost benchmark analyses confirm all damages align closely with typical historical amounts for a single-vehicle total loss collision. Additionally, the fraud screening model placed this claim in the low-risk category with a score of 0.108 and no red flags identified.",
+   "key_reasons": [
+    "Claim is fully covered and within all policy limits (LIM-2, LIM-3, LIM-4, LIM-5), yielding a net payable amount of $60,740 after the $1,000 deductible (LIM-1).",
+    "Required documentation is complete and verified with an official police report on file (DOC-1, DOC-3).",
+    "Damage amounts are consistent with benchmarks for a single-vehicle total loss with no evidence of inflation.",
+    "Fraud screening evaluated the claim as low risk (score of 0.108) with zero intake red flags."
+   ],
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "decision": "approve",
+   "confidence": "high",
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795871203.162,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "reason": "Per policy DEF-4, implausible make/model/year combinations are classified as data errors; the Audi A3 was not commercially available in the US market for model year 2002.",
+      "classification": "data_error",
+      "field": "auto_year",
+      "value": "2002 Audi A3"
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0886 is a single-vehicle front collision occurring on 09 February 2015 in Riverwood, SC, resulting in a total loss to a 2002 Audi A3. The claim was promptly filed 2 days post-incident for a total of $61,740 ($48,020 vehicle, $6,860 injury, and $6,860 property) under a policy bound on 15 July 2000. Fire authorities were contacted, a police report is available, and one third-party bodily injury was reported.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0886"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_model"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.13,
+   "error": null
+  },
+  {
+   "t": 1795871203.162,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871203.372,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "All claimed amounts are well within the typical range (10th-90th percentile) for Single Vehicle Collision / Total Loss claims (n=92 reference claims).",
+     "Injury claim of $6,860 is within typical range [$4,716 - $14,988] (median $7,290, -5.9% deviation).",
+     "Property claim of $6,860 is within typical range [$4,741 - $14,082] (median $7,040, -2.6% deviation).",
+     "Vehicle claim of $48,020 is within typical range [$32,774 - $56,952] (median $45,295, +6.0% deviation).",
+     "Total claim amount of $61,740 is within typical range [$45,010 - $81,232] (median $60,520, +2.0% deviation)."
+    ],
+    "notes": "All components are close to their medians and fall comfortably within benchmark percentiles for a total loss single-vehicle collision. No indications of inflation.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0886"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.18,
+   "error": null
+  },
+  {
+   "t": 1795871204.084,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0886 exhibits a very low fraud risk with strong tenure and clean intake. Approved with verdict 'ok'.",
+    "risk_level": "low",
+    "evidence": [
+     "Fraud classifier returned score 0.108 in band 'low' (below uncertain band [0.24, 0.80] and decision threshold 0.599). Per Evidence Policy Rule 2, claims in band 'low' with no Intake red flags may be committed on the score alone.",
+     "No red flags were identified or forwarded by Intake.",
+     "Customer has a long tenure of 141 months (policy bound 2000-07-15, 5,322 days prior to incident on 2015-02-09) and filed promptly 2 days post-incident on 2015-02-11 with a police report available."
+    ],
+    "verdict": "ok",
+    "key_factors": [
+     "Fraud score 0.108 in low band",
+     "No red flags from Intake",
+     "Long policy tenure of 141 months",
+     "Prompt filing within 2 days with police report available"
+    ],
+    "fraud_score": 0.108,
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0886"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.88,
+   "error": null
+  },
+  {
+   "t": 1795871220.925,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "payable_amount": 60740,
+    "notes": "Claim is fully covered, properly documented, and within all policy limits. Approved for payment after deductible.",
+    "evidence": [
+     "Vehicle claim of $48,020 is within the actual cash value limit of $55,879 (LIM-2). No independent appraisal required.",
+     "Injury claim of $6,860 is within the $16,000 medical payments sub-limit (LIM-3) and under the $15,000 threshold requiring special proof; police report is available (DOC-3).",
+     "Total exposure of $61,740 is well within policy liability limits of 250k/500k (LIM-4, LIM-5).",
+     "Policy deductible of $1,000 applied (LIM-1), resulting in a net payable amount of $60,740.",
+     "Claim was filed 2 days after the incident, well within the 30-day reporting requirement (DOC-1).",
+     "Third-party bodily injury count of 1 and personal property claim of $6,860 are consistent with policy definitions (DEF-2)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0886"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "bodily injury documentation medical records third-party proof"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "total loss documentation filing deadline collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 17.68,
+   "error": null
+  },
+  {
+   "t": 1795871220.928,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871237.53,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "explanation": "Claim C0886 is recommended for approval with a net payable amount of $60,740 after applying the $1,000 policy deductible under rule LIM-1 to the $61,740 total claimed amount. All claimed components are fully covered and remain well within established limits, including the $48,020 vehicle claim against the $55,879 actual cash value limit (LIM-2) and the $6,860 bodily injury claim under the $16,000 medical payments sub-limit (LIM-3). All necessary documentation is verified, including prompt reporting and an available police report in compliance with rules DOC-1 and DOC-3. Cost benchmark analyses confirm all damages align closely with typical historical amounts for a single-vehicle total loss collision. Additionally, the fraud screening model placed this claim in the low-risk category with a score of 0.108 and no red flags identified.",
+    "key_reasons": [
+     "Claim is fully covered and within all policy limits (LIM-2, LIM-3, LIM-4, LIM-5), yielding a net payable amount of $60,740 after the $1,000 deductible (LIM-1).",
+     "Required documentation is complete and verified with an official police report on file (DOC-1, DOC-3).",
+     "Damage amounts are consistent with benchmarks for a single-vehicle total loss with no evidence of inflation.",
+     "Fraud screening evaluated the claim as low risk (score of 0.108) with zero intake red flags."
+    ],
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "decision": "approve",
+    "confidence": "high",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4174,
+   "cached_calls": 0,
+   "seconds": 16.6,
+   "error": null
+  },
+  {
+   "t": 1795871237.53,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871237.531,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

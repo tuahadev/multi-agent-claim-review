@@ -1,0 +1,332 @@
+{
+ "claim_id": "C0944",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 19.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 11,
+  "tokens": 8213,
+  "cached_calls": 8,
+  "tool_calls": 6,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0944 is recommended for approval in the net payable amount of $69,830 after applying the $1,000 policy deductible (LIM-1). All claimed components are fully covered, with the vehicle claim of $55,090 falling well within the actual cash value of $63,159 (LIM-2) and the bodily injury claim of $7,870 well below the medical sub-limit of $20,000 (LIM-3). The Damage specialist confirmed that all damage and injury figures align with typical historical ranges for single-vehicle total loss incidents. Furthermore, fraud risk is exceptionally low with a score of 0.06, substantiated by a 22-year policyholder tenure, an available police report satisfying DOC-3, and three independent witnesses.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "summary": "Claim C0944 was filed on 07 February 2015 for a single-vehicle side collision that occurred on 04 February 2015 in Northbrook, SC, resulting in a total loss of the insured's 2005 Jeep Grand Cherokee. The claim totals $70,830, comprising $55,090 in vehicle damage, $7,870 in property damage, and $7,870 in bodily injury claims. Police were contacted at the scene, a police report is available, and three witnesses were present.",
+   "anomalies": [],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "notes": "No components were found to be above typical ranges; claimed amounts are consistent and reasonable for a total loss single-vehicle collision.",
+    "verdict": "ok",
+    "evidence": [
+     "All claimed amounts fall within typical ranges for Single Vehicle Collision / Total Loss incidents based on 92 reference claims (typical_range_deviation).",
+     "Vehicle claim of $55,090 is within the typical range ($32,774 to $56,952; median $45,295, deviation +21.6%).",
+     "Injury claim of $7,870 is within the typical range ($4,716 to $14,988; median $7,290, deviation +8.0%).",
+     "Property claim of $7,870 is within the typical range ($4,741 to $14,082; median $7,040, deviation +11.8%).",
+     "Total claim amount of $70,830 is within the typical range ($45,010 to $81,232; median $60,520, deviation +17.0%)."
+    ],
+    "inflated_components": []
+   },
+   "fraud": {
+    "key_factors": [
+     "Low fraud score (0.06)",
+     "Long-standing policyholder (266 months, policy bound 1998-07-16)",
+     "Police report available and 3 witnesses present"
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0944 exhibits very low fraud risk. No further fraud investigation needed.",
+    "fraud_score": 0.06,
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.06, categorized in the low band (threshold 0.599, uncertain band [0.24, 0.8]).",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule: 'ok: every other case. A score below the threshold with no corroboration is ok' applies directly."
+    ],
+    "verdict": "ok"
+   },
+   "policy": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "evidence": [
+     "Vehicle claim of $55,090 is within the actual cash value limit of $63,159 (LIM-2).",
+     "Injury claim of $7,870 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $70,830 is well within the 500/1000 liability limits (LIM-4/LIM-5).",
+     "Police report is available (police_report_available: YES), satisfying DOC-3 (injury claim of $7,870 is also below the $15,000 threshold).",
+     "Policy deductible of $1,000 applied under LIM-1, leaving $69,830 payable.",
+     "Claim was filed timely, 3 days after the incident."
+    ],
+    "payable_amount": 69830,
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3"
+    ]
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "recommend_escalation": false,
+   "explanation": "Claim C0944 is recommended for approval in the net payable amount of $69,830 after applying the $1,000 policy deductible (LIM-1). All claimed components are fully covered, with the vehicle claim of $55,090 falling well within the actual cash value of $63,159 (LIM-2) and the bodily injury claim of $7,870 well below the medical sub-limit of $20,000 (LIM-3). The Damage specialist confirmed that all damage and injury figures align with typical historical ranges for single-vehicle total loss incidents. Furthermore, fraud risk is exceptionally low with a score of 0.06, substantiated by a 22-year policyholder tenure, an available police report satisfying DOC-3, and three independent witnesses.",
+   "rework_reason": "",
+   "decision": "approve",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Claim is fully covered under policy limits, with vehicle and injury claims within ACV (LIM-2) and medical sub-limits (LIM-3).",
+    "Net payable amount is $69,830 following standard application of the $1,000 deductible under LIM-1.",
+    "Damage specialist confirmed all costs are within typical ranges with no signs of inflation.",
+    "Fraud risk is low (score 0.06) with DOC-3 satisfied by an on-scene police report and three witnesses."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880949.492,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "summary": "Claim C0944 was filed on 07 February 2015 for a single-vehicle side collision that occurred on 04 February 2015 in Northbrook, SC, resulting in a total loss of the insured's 2005 Jeep Grand Cherokee. The claim totals $70,830, comprising $55,090 in vehicle damage, $7,870 in property damage, and $7,870 in bodily injury claims. Police were contacted at the scene, a police report is available, and three witnesses were present.",
+    "anomalies": [],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0944"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.09,
+   "error": null
+  },
+  {
+   "t": 1795880949.492,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880949.78,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "notes": "No components were found to be above typical ranges; claimed amounts are consistent and reasonable for a total loss single-vehicle collision.",
+    "verdict": "ok",
+    "evidence": [
+     "All claimed amounts fall within typical ranges for Single Vehicle Collision / Total Loss incidents based on 92 reference claims (typical_range_deviation).",
+     "Vehicle claim of $55,090 is within the typical range ($32,774 to $56,952; median $45,295, deviation +21.6%).",
+     "Injury claim of $7,870 is within the typical range ($4,716 to $14,988; median $7,290, deviation +8.0%).",
+     "Property claim of $7,870 is within the typical range ($4,741 to $14,082; median $7,040, deviation +11.8%).",
+     "Total claim amount of $70,830 is within the typical range ($45,010 to $81,232; median $60,520, deviation +17.0%)."
+    ],
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0944"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.28,
+   "error": null
+  },
+  {
+   "t": 1795880958.611,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Low fraud score (0.06)",
+     "Long-standing policyholder (266 months, policy bound 1998-07-16)",
+     "Police report available and 3 witnesses present"
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0944 exhibits very low fraud risk. No further fraud investigation needed.",
+    "fraud_score": 0.06,
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.06, categorized in the low band (threshold 0.599, uncertain band [0.24, 0.8]).",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule: 'ok: every other case. A score below the threshold with no corroboration is ok' applies directly."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0944"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4736,
+   "cached_calls": 0,
+   "seconds": 9.09,
+   "error": null
+  },
+  {
+   "t": 1795880950.397,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "evidence": [
+     "Vehicle claim of $55,090 is within the actual cash value limit of $63,159 (LIM-2).",
+     "Injury claim of $7,870 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $70,830 is well within the 500/1000 liability limits (LIM-4/LIM-5).",
+     "Police report is available (police_report_available: YES), satisfying DOC-3 (injury claim of $7,870 is also below the $15,000 threshold).",
+     "Policy deductible of $1,000 applied under LIM-1, leaving $69,830 payable.",
+     "Claim was filed timely, 3 days after the incident."
+    ],
+    "payable_amount": 69830,
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0944"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party bodily injury property damage documentation liability"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required property damage total loss claim"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.85,
+   "error": null
+  },
+  {
+   "t": 1795880958.614,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880968.676,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "recommend_escalation": false,
+    "explanation": "Claim C0944 is recommended for approval in the net payable amount of $69,830 after applying the $1,000 policy deductible (LIM-1). All claimed components are fully covered, with the vehicle claim of $55,090 falling well within the actual cash value of $63,159 (LIM-2) and the bodily injury claim of $7,870 well below the medical sub-limit of $20,000 (LIM-3). The Damage specialist confirmed that all damage and injury figures align with typical historical ranges for single-vehicle total loss incidents. Furthermore, fraud risk is exceptionally low with a score of 0.06, substantiated by a 22-year policyholder tenure, an available police report satisfying DOC-3, and three independent witnesses.",
+    "rework_reason": "",
+    "decision": "approve",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Claim is fully covered under policy limits, with vehicle and injury claims within ACV (LIM-2) and medical sub-limits (LIM-3).",
+     "Net payable amount is $69,830 following standard application of the $1,000 deductible under LIM-1.",
+     "Damage specialist confirmed all costs are within typical ranges with no signs of inflation.",
+     "Fraud risk is low (score 0.06) with DOC-3 satisfied by an on-scene police report and three witnesses."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3477,
+   "cached_calls": 0,
+   "seconds": 10.05,
+   "error": null
+  },
+  {
+   "t": 1795880968.677,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880968.681,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

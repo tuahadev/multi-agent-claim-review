@@ -1,0 +1,382 @@
+{
+ "claim_id": "C0350",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 17.6,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12320,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0350 is approved for a net payable amount of $63,900 after applying the $1,000 policy deductible (LIM-1). The claim was reported within four days of the incident, meeting the 30-day reporting standard under DOC-1, and no police report is required under DOC-3 because the injury claim of $12,980 is below the $15,000 threshold. The injury claim does not exceed the $20,000 medical sub-limit (LIM-3), and the vehicle claim of $38,940 is fully within limits (LIM-2). Damage assessment verified all claimed amounts are consistent with peer benchmarks for minor single-vehicle collisions, and the fraud model evaluated the claim as low risk with a score of 0.078.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "classification": "expected",
+     "reason": "A police report is not available ('NO'), which is common in 34.3% of single-vehicle collisions per reference data. Under policy DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (here $12,980), and DOC-2 applies strictly to vehicle theft.",
+     "value": "NO"
+    },
+    {
+     "field": "authorities_contacted",
+     "reason": "Authorities contacted is listed as 'Other', which reference data indicates is routine, occurring in 27.4% of single-vehicle collisions.",
+     "value": "Other",
+     "classification": "expected"
+    }
+   ],
+   "summary": "Claim C0350 involves a single-vehicle side collision that occurred on 30 January 2015 at 22:00 in Columbus, VA, involving a 2011 Volkswagen Jetta. The claim total of $64,900 comprises $38,940 vehicle damage, $12,980 injury claim, and $12,980 property claim, with one third-party bodily injury, third-party property damage, and three witnesses. The claim was filed on 03 February 2015, four days post-incident, under a policy bound on 07 July 2013. Field validation passed with zero errors or warnings, and all claim data is intact and usable for downstream assessment.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claim components are within typical ranges for the incident type and severity; amounts are plausible.",
+    "evidence": [
+     "Typical range benchmark against 94 past 'Single Vehicle Collision / Minor Damage' claims shows all components fall within the 10th to 90th percentiles.",
+     "Injury claim of $12,980 is within the typical range of $4,178 to $15,624 (median $7,825).",
+     "Property claim of $12,980 is within the typical range of $4,381 to $15,088 (median $7,500).",
+     "Vehicle claim of $38,940 is within the typical range of $28,600 to $63,315 (median $46,220, -15.8% deviation).",
+     "Total claim amount of $64,900 is within the typical range of $40,210 to $89,124 (median $63,000, +3.0% deviation)."
+    ],
+    "inflated_components": []
+   },
+   "fraud": {
+    "notes": "Claim C0350 demonstrates low fraud risk based on the model score and absence of red flags.",
+    "risk_level": "low",
+    "fraud_score": 0.078,
+    "confidence": "high",
+    "key_factors": [
+     "Low fraud score (0.078) well below decision threshold of 0.599",
+     "Band classified as 'low'",
+     "Zero red flags forwarded by Intake"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.078, which falls into the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.8]).",
+     "Intake reported no red flags.",
+     "Per Evidence Policy rule 2, for band 'low' with no red flags from Intake, commitment on score alone is authorized.",
+     "Per Verdict Rule, the score (0.078) is below the decision threshold (0.599) without corroboration, dictating a verdict of 'ok'."
+    ]
+   },
+   "policy": {
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 63900,
+    "notes": "All policy limits and documentation requirements are satisfied.",
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Claim was reported 4 days after the incident, satisfying the 30-day reporting window under DOC-1.",
+     "Injury claim of $12,980 does not exceed the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $38,940 is within the ACV limit of $80,688, and no appraisal is required under LIM-2.",
+     "Injury claim of $12,980 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $64,900 is within the 500k/1000k policy liability limits (LIM-4/LIM-5).",
+     "Deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $63,900."
+    ]
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "explanation": "Claim C0350 is approved for a net payable amount of $63,900 after applying the $1,000 policy deductible (LIM-1). The claim was reported within four days of the incident, meeting the 30-day reporting standard under DOC-1, and no police report is required under DOC-3 because the injury claim of $12,980 is below the $15,000 threshold. The injury claim does not exceed the $20,000 medical sub-limit (LIM-3), and the vehicle claim of $38,940 is fully within limits (LIM-2). Damage assessment verified all claimed amounts are consistent with peer benchmarks for minor single-vehicle collisions, and the fraud model evaluated the claim as low risk with a score of 0.078.",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "All claim amounts are consistent with peer damage benchmarks and policy limits (LIM-1, LIM-2, LIM-3).",
+    "Reporting timeline (4 days) satisfies DOC-1, and the bodily injury amount ($12,980) does not trigger a police report requirement under DOC-3.",
+    "Fraud risk is low (score 0.078) with no red flags or anomalies identified."
+   ],
+   "rework_agent": "none",
+   "rework_reason": "",
+   "decision": "approve"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879962.38,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "classification": "expected",
+      "reason": "A police report is not available ('NO'), which is common in 34.3% of single-vehicle collisions per reference data. Under policy DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (here $12,980), and DOC-2 applies strictly to vehicle theft.",
+      "value": "NO"
+     },
+     {
+      "field": "authorities_contacted",
+      "reason": "Authorities contacted is listed as 'Other', which reference data indicates is routine, occurring in 27.4% of single-vehicle collisions.",
+      "value": "Other",
+      "classification": "expected"
+     }
+    ],
+    "summary": "Claim C0350 involves a single-vehicle side collision that occurred on 30 January 2015 at 22:00 in Columbus, VA, involving a 2011 Volkswagen Jetta. The claim total of $64,900 comprises $38,940 vehicle damage, $12,980 injury claim, and $12,980 property claim, with one third-party bodily injury, third-party property damage, and three witnesses. The claim was filed on 03 February 2015, four days post-incident, under a policy bound on 07 July 2013. Field validation passed with zero errors or warnings, and all claim data is intact and usable for downstream assessment.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0350"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.26,
+   "error": null
+  },
+  {
+   "t": 1795879962.38,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879962.621,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claim components are within typical ranges for the incident type and severity; amounts are plausible.",
+    "evidence": [
+     "Typical range benchmark against 94 past 'Single Vehicle Collision / Minor Damage' claims shows all components fall within the 10th to 90th percentiles.",
+     "Injury claim of $12,980 is within the typical range of $4,178 to $15,624 (median $7,825).",
+     "Property claim of $12,980 is within the typical range of $4,381 to $15,088 (median $7,500).",
+     "Vehicle claim of $38,940 is within the typical range of $28,600 to $63,315 (median $46,220, -15.8% deviation).",
+     "Total claim amount of $64,900 is within the typical range of $40,210 to $89,124 (median $63,000, +3.0% deviation)."
+    ],
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0350"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.16,
+   "error": null
+  },
+  {
+   "t": 1795879972.851,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0350 demonstrates low fraud risk based on the model score and absence of red flags.",
+    "risk_level": "low",
+    "fraud_score": 0.078,
+    "confidence": "high",
+    "key_factors": [
+     "Low fraud score (0.078) well below decision threshold of 0.599",
+     "Band classified as 'low'",
+     "Zero red flags forwarded by Intake"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.078, which falls into the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.8]).",
+     "Intake reported no red flags.",
+     "Per Evidence Policy rule 2, for band 'low' with no red flags from Intake, commitment on score alone is authorized.",
+     "Per Verdict Rule, the score (0.078) is below the decision threshold (0.599) without corroboration, dictating a verdict of 'ok'."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0350"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4820,
+   "cached_calls": 0,
+   "seconds": 10.32,
+   "error": null
+  },
+  {
+   "t": 1795879971.809,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 63900,
+    "notes": "All policy limits and documentation requirements are satisfied.",
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Claim was reported 4 days after the incident, satisfying the 30-day reporting window under DOC-1.",
+     "Injury claim of $12,980 does not exceed the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $38,940 is within the ACV limit of $80,688, and no appraisal is required under LIM-2.",
+     "Injury claim of $12,980 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $64,900 is within the 500k/1000k policy liability limits (LIM-4/LIM-5).",
+     "Deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $63,900."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0350"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report requirement bodily injury property damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation property claim single vehicle review rules filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4170,
+   "cached_calls": 3,
+   "seconds": 9.24,
+   "error": null
+  },
+  {
+   "t": 1795879972.853,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879979.667,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "explanation": "Claim C0350 is approved for a net payable amount of $63,900 after applying the $1,000 policy deductible (LIM-1). The claim was reported within four days of the incident, meeting the 30-day reporting standard under DOC-1, and no police report is required under DOC-3 because the injury claim of $12,980 is below the $15,000 threshold. The injury claim does not exceed the $20,000 medical sub-limit (LIM-3), and the vehicle claim of $38,940 is fully within limits (LIM-2). Damage assessment verified all claimed amounts are consistent with peer benchmarks for minor single-vehicle collisions, and the fraud model evaluated the claim as low risk with a score of 0.078.",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "All claim amounts are consistent with peer damage benchmarks and policy limits (LIM-1, LIM-2, LIM-3).",
+     "Reporting timeline (4 days) satisfies DOC-1, and the bodily injury amount ($12,980) does not trigger a police report requirement under DOC-3.",
+     "Fraud risk is low (score 0.078) with no red flags or anomalies identified."
+    ],
+    "rework_agent": "none",
+    "rework_reason": "",
+    "decision": "approve"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3330,
+   "cached_calls": 0,
+   "seconds": 6.81,
+   "error": null
+  },
+  {
+   "t": 1795879979.668,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879979.67,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

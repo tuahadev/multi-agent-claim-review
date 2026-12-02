@@ -1,0 +1,623 @@
+{
+ "claim_id": "C0520",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 228.5,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 75257,
+  "cached_calls": 0,
+  "tool_calls": 12,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0520 is recommended for investigation under rule DEC-1 due to inflated claimed amounts and a policy sub-limit breach. While the fraud model indicates a low risk score of 0.107 supported by the insured's 280-month customer tenure, the claimed damages deviate substantially from typical benchmarks. Specifically, the $14,000 injury claim exceeds the peer median of $5,820 by 140.5% and breaches the $12,000 medical payments sub-limit under LIM-3 by $2,000. Furthermore, the $56,000 vehicle claim exceeds peer medians by 25.6%, placing both vehicle and injury damages near the 90th percentile for comparable single-vehicle total loss incidents. An adjuster should examine detailed medical bills and vehicle valuation records to adjust and substantiate the payable amounts prior to settlement.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected",
+     "reason": "Police reports are only mandatory under DOC-2 for theft and DOC-3 for injury claims exceeding $15,000; for this single-vehicle collision with a $14,000 injury claim, a police report is not required, and an unknown report status is routine (found in 35.0% of past single-vehicle collisions)."
+    }
+   ],
+   "summary": "Claim C0520 involves a single-vehicle front collision on 17 February 2015 in Riverwood, NY, resulting in a total loss of a 2004 Accura RSX, with the fire service responding. The insured filed the claim 21 days later on 10 March 2015 for a total of $77,000 ($14,000 injury, $7,000 property, and $56,000 vehicle), matching the sub-claim sums. The policy was bound on 24 July 2012 (938 days before the incident) with 100/300 coverage limits and a $1,000 deductible."
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "Per typical_range_deviation for Single Vehicle Collision / Total Loss (n=92), claimed amounts are technically within 10th-90th percentiles but sit directly at the upper 90th percentile boundary: injury_claim is $14,000 vs p90 $14,988 (typical median $7,290, +92.0% deviation) and vehicle_claim is $56,000 vs p90 $56,952 (typical median $45,295, +23.6% deviation).",
+     "Per find_similar_claims benchmarked on incident characteristics and vehicle age, claimed amounts notably exceed peer medians: injury_claim is $14,000 vs peer median $5,820 (+140.5%), vehicle_claim is $56,000 vs peer median $44,590 (+25.6%), and total_claim_amount is $77,000 vs peer median $57,330 (+34.3%).",
+     "In 4 of 5 similar claims, injury claims ranged between $4,200 and $6,370, marking the $14,000 injury claim as an outlier among peer incidents.",
+     "Property claim of $7,000 is consistent with the typical range median ($7,040, -0.6% deviation).",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = NO describe third parties; while a first-party injury claim is permissible, the claimed injury and vehicle amounts appear inflated."
+    ],
+    "confidence": "medium",
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked damage metrics against the Fraud Agent's report. The Fraud Agent assessed behavioral and profile fraud risk (fraud score 0.107, customer tenure 280 months), concluding 'ok'. The Damage Agent specifically evaluates amount reasonableness. A claim can have low overall fraud risk while still presenting inflated or padded injury and vehicle damage figures. Because the verdicts address distinct aspects of the claim (fraud risk vs. damage amount plausibility), both conclusions can coexist, so I hold my verdict as compatible (held_compatible).",
+    "inflated_components": [
+     "injury_claim",
+     "vehicle_claim",
+     "total_claim_amount"
+    ],
+    "verdict": "concern"
+   },
+   "fraud": {
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.107, placing it firmly in the 'low' band (threshold for uncertain is 0.24, decision threshold is 0.599).",
+     "Intake forwarded 0 red flags for claim C0520.",
+     "Customer tenure is 280 months with policy bound 938 days prior to the incident date.",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so an insured first-party injury claim of $14,000 is not a structural contradiction."
+    ],
+    "fraud_score": 0.107,
+    "key_factors": [
+     "Fraud score 0.107 firmly in low risk band",
+     "Long customer tenure (280 months)",
+     "Zero Intake red flags",
+     "Coverage sub-limit and damage valuation issues address separate aspects of the claim"
+    ],
+    "notes": "Re-examined the fraud assessment in light of Policy and Damage agent findings. Policy Agent flagged a $2,000 excess over the LIM-3 medical payments sub-limit ($12,000 cap), which is a standard coverage adjustment rather than fraud. Damage Agent noted that injury ($14,000) and vehicle ($56,000) amounts are elevated relative to peer medians, though still within the 10th-90th percentile bounds. These findings concern policy limits and valuation rather than fraud indicators. Fraud score remains 0.107 (low), so verdict 'ok' is held as compatible.",
+    "verdict": "ok",
+    "confidence": "high",
+    "challenge_response": "held_compatible"
+   },
+   "policy": {
+    "confidence": "high",
+    "documentation_required": [],
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "evidence": [
+     "Injury claim of $14,000 exceeds the medical payments sub-limit of $12,000 under CSL 100/300, resulting in $2,000 excess not payable (LIM-3).",
+     "Vehicle claim of $56,000 is within the actual cash value cap of $60,633 and does not require an independent appraisal (LIM-2).",
+     "Policy deductible of $1,000 applies to the total claim (LIM-1).",
+     "Total exposure of $77,000 is within policy liability limits of $100,000/$300,000 (LIM-4/LIM-5).",
+     "Total payable amount after deductible and limit reduction is $74,000 (claimed $77,000 minus $2,000 medical excess and $1,000 deductible)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "notes": "Re-checked policy limits via check_limits. The verdict remains 'concern' because the injury claim exceeds the medical payments sub-limit under LIM-3, which triggers a limit-exceeded concern per policy guidelines. This is fully compatible with the Fraud Agent's 'ok' verdict, which assessed low fraud risk rather than coverage sub-limits.",
+    "payable_amount": 74000
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "explanation": "Claim C0520 is recommended for investigation under rule DEC-1 due to inflated claimed amounts and a policy sub-limit breach. While the fraud model indicates a low risk score of 0.107 supported by the insured's 280-month customer tenure, the claimed damages deviate substantially from typical benchmarks. Specifically, the $14,000 injury claim exceeds the peer median of $5,820 by 140.5% and breaches the $12,000 medical payments sub-limit under LIM-3 by $2,000. Furthermore, the $56,000 vehicle claim exceeds peer medians by 25.6%, placing both vehicle and injury damages near the 90th percentile for comparable single-vehicle total loss incidents. An adjuster should examine detailed medical bills and vehicle valuation records to adjust and substantiate the payable amounts prior to settlement.",
+   "recommend_escalation": false,
+   "decision": "investigate",
+   "key_reasons": [
+    "The $14,000 injury claim exceeds the $12,000 medical payments sub-limit under rule LIM-3 by $2,000.",
+    "Claimed amounts appear inflated, with the injury claim exceeding peer medians by 140.5% ($14,000 vs. $5,820) and the vehicle claim exceeding peer medians by 25.6% ($56,000 vs. $44,590).",
+    "Total claim amount of $77,000 sits near the 90th percentile boundary for single-vehicle total loss collisions."
+   ],
+   "confidence": "high",
+   "rework_reason": "",
+   "escalation_reason": ""
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866031.984,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected",
+      "reason": "Police reports are only mandatory under DOC-2 for theft and DOC-3 for injury claims exceeding $15,000; for this single-vehicle collision with a $14,000 injury claim, a police report is not required, and an unknown report status is routine (found in 35.0% of past single-vehicle collisions)."
+     }
+    ],
+    "summary": "Claim C0520 involves a single-vehicle front collision on 17 February 2015 in Riverwood, NY, resulting in a total loss of a 2004 Accura RSX, with the fire service responding. The insured filed the claim 21 days later on 10 March 2015 for a total of $77,000 ($14,000 injury, $7,000 property, and $56,000 vehicle), matching the sub-claim sums. The policy was bound on 24 July 2012 (938 days before the incident) with 100/300 coverage limits and a $1,000 deductible."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12145,
+   "cached_calls": 0,
+   "seconds": 36.93,
+   "error": null
+  },
+  {
+   "t": 1795866031.984,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866121.018,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [
+     "injury_claim",
+     "vehicle_claim",
+     "total_claim_amount"
+    ],
+    "evidence": [
+     "Per typical_range_deviation for Single Vehicle Collision / Total Loss (n=92), all components fall within the 10th-90th percentiles, but injury_claim ($14,000 vs p90 $14,988, median $7,290) and vehicle_claim ($56,000 vs p90 $56,952, median $45,295) sit near the upper threshold.",
+     "Per find_similar_claims (k=5 matched on vehicle age, collision type, severity, etc.), the claimed amounts significantly exceed the median of similar claims: injury_claim is $14,000 vs median $5,820 (+140.5%), vehicle_claim is $56,000 vs median $44,590 (+25.6%), and total_claim_amount is $77,000 vs median $57,330 (+34.3%).",
+     "In 4 of the 5 similar claims, injury claims were between $4,200 and $6,370, making the $14,000 claim an outlier among peers.",
+     "Property claim of $7,000 is reasonable and aligns closely with the typical median ($7,040) and similar claims median ($6,370).",
+     "Per policy DEF-2, bodily_injuries = 0 refers to third parties, so an insured first-party injury claim is structurally permissible, though the amount claimed appears inflated."
+    ],
+    "verdict": "concern",
+    "notes": "Claim C0520 exhibits substantially elevated injury and vehicle amounts compared to similar single-vehicle total loss incidents involving vehicles of similar age. While within the broad 10th-90th percentile bounds, comparison against closely matched incidents indicates potential inflation.",
+    "confidence": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 16820,
+   "cached_calls": 0,
+   "seconds": 89.03,
+   "error": null
+  },
+  {
+   "t": 1795866041.769,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "verdict": "ok",
+    "fraud_score": 0.107,
+    "evidence": [
+     "score_fraud returned a fraud score of 0.107, placing it firmly in the 'low' band (below uncertain threshold 0.24 and decision threshold 0.599).",
+     "Intake forwarded no red flags for claim C0520.",
+     "Customer has a long tenure of 280 months with policy bound 938 days prior to incident.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = NO describe third parties, so injury_claim of $14,000 and vehicle/property claims are not contradictory."
+    ],
+    "notes": "Fraud score is well below the uncertain threshold and Intake reported no red flags. Claim is assessed as low risk.",
+    "key_factors": [
+     "Fraud score 0.107 in low band",
+     "No red flags forwarded by Intake",
+     "Long policy tenure (280 months)"
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4630,
+   "cached_calls": 0,
+   "seconds": 9.77,
+   "error": null
+  },
+  {
+   "t": 1795866063.419,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 74000,
+    "confidence": "high",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "notes": "Claim is covered, but flagged as concern due to the injury claim exceeding the medical payments sub-limit by $2,000.",
+    "evidence": [
+     "Under policy CSL 100/300, the medical payments sub-limit is $12,000 per accident (LIM-3). The injury claim of $14,000 exceeds this sub-limit by $2,000, which is not payable.",
+     "Vehicle claim of $56,000 is within the actual cash value limit of $60,633 and does not require an independent appraisal (LIM-2).",
+     "A policy deductible of $1,000 applies (LIM-1).",
+     "Claim was filed 21 days post-incident, meeting the 30-day reporting requirement (DOC-1).",
+     "Injury claim of $14,000 does not exceed the $15,000 threshold requiring a police report (DOC-3).",
+     "Total payable amount is $74,000 ($77,000 claimed less $2,000 medical excess and $1,000 deductible)."
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical payments documentation proof of loss total loss"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation requirements police report medical bills proof loss DOC"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11947,
+   "cached_calls": 0,
+   "seconds": 31.41,
+   "error": null
+  },
+  {
+   "t": 1795866121.022,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795866143.153,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "documentation_required": [],
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "evidence": [
+     "Injury claim of $14,000 exceeds the medical payments sub-limit of $12,000 under CSL 100/300, resulting in $2,000 excess not payable (LIM-3).",
+     "Vehicle claim of $56,000 is within the actual cash value cap of $60,633 and does not require an independent appraisal (LIM-2).",
+     "Policy deductible of $1,000 applies to the total claim (LIM-1).",
+     "Total exposure of $77,000 is within policy liability limits of $100,000/$300,000 (LIM-4/LIM-5).",
+     "Total payable amount after deductible and limit reduction is $74,000 (claimed $77,000 minus $2,000 medical excess and $1,000 deductible)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "notes": "Re-checked policy limits via check_limits. The verdict remains 'concern' because the injury claim exceeds the medical payments sub-limit under LIM-3, which triggers a limit-exceeded concern per policy guidelines. This is fully compatible with the Fraud Agent's 'ok' verdict, which assessed low fraud risk rather than coverage sub-limits.",
+    "payable_amount": 74000
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7113,
+   "cached_calls": 0,
+   "seconds": 22.12,
+   "error": null
+  },
+  {
+   "t": 1795866175.401,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.107, placing it firmly in the 'low' band (threshold for uncertain is 0.24, decision threshold is 0.599).",
+     "Intake forwarded 0 red flags for claim C0520.",
+     "Customer tenure is 280 months with policy bound 938 days prior to the incident date.",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so an insured first-party injury claim of $14,000 is not a structural contradiction."
+    ],
+    "fraud_score": 0.107,
+    "key_factors": [
+     "Fraud score 0.107 firmly in low risk band",
+     "Long customer tenure (280 months)",
+     "Zero Intake red flags",
+     "Coverage sub-limit and damage valuation issues address separate aspects of the claim"
+    ],
+    "notes": "Re-examined the fraud assessment in light of Policy and Damage agent findings. Policy Agent flagged a $2,000 excess over the LIM-3 medical payments sub-limit ($12,000 cap), which is a standard coverage adjustment rather than fraud. Damage Agent noted that injury ($14,000) and vehicle ($56,000) amounts are elevated relative to peer medians, though still within the 10th-90th percentile bounds. These findings concern policy limits and valuation rather than fraud indicators. Fraud score remains 0.107 (low), so verdict 'ok' is held as compatible.",
+    "verdict": "ok",
+    "confidence": "high",
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 8364,
+   "cached_calls": 0,
+   "seconds": 32.25,
+   "error": null
+  },
+  {
+   "t": 1795866201.781,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Per typical_range_deviation for Single Vehicle Collision / Total Loss (n=92), claimed amounts are technically within 10th-90th percentiles but sit directly at the upper 90th percentile boundary: injury_claim is $14,000 vs p90 $14,988 (typical median $7,290, +92.0% deviation) and vehicle_claim is $56,000 vs p90 $56,952 (typical median $45,295, +23.6% deviation).",
+     "Per find_similar_claims benchmarked on incident characteristics and vehicle age, claimed amounts notably exceed peer medians: injury_claim is $14,000 vs peer median $5,820 (+140.5%), vehicle_claim is $56,000 vs peer median $44,590 (+25.6%), and total_claim_amount is $77,000 vs peer median $57,330 (+34.3%).",
+     "In 4 of 5 similar claims, injury claims ranged between $4,200 and $6,370, marking the $14,000 injury claim as an outlier among peer incidents.",
+     "Property claim of $7,000 is consistent with the typical range median ($7,040, -0.6% deviation).",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = NO describe third parties; while a first-party injury claim is permissible, the claimed injury and vehicle amounts appear inflated."
+    ],
+    "confidence": "medium",
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked damage metrics against the Fraud Agent's report. The Fraud Agent assessed behavioral and profile fraud risk (fraud score 0.107, customer tenure 280 months), concluding 'ok'. The Damage Agent specifically evaluates amount reasonableness. A claim can have low overall fraud risk while still presenting inflated or padded injury and vehicle damage figures. Because the verdicts address distinct aspects of the claim (fraud risk vs. damage amount plausibility), both conclusions can coexist, so I hold my verdict as compatible (held_compatible).",
+    "inflated_components": [
+     "injury_claim",
+     "vehicle_claim",
+     "total_claim_amount"
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0520"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 8709,
+   "cached_calls": 0,
+   "seconds": 26.38,
+   "error": null
+  },
+  {
+   "t": 1795866201.781,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866201.785,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866223.556,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "explanation": "Claim C0520 is recommended for investigation under rule DEC-1 due to inflated claimed amounts and a policy sub-limit breach. While the fraud model indicates a low risk score of 0.107 supported by the insured's 280-month customer tenure, the claimed damages deviate substantially from typical benchmarks. Specifically, the $14,000 injury claim exceeds the peer median of $5,820 by 140.5% and breaches the $12,000 medical payments sub-limit under LIM-3 by $2,000. Furthermore, the $56,000 vehicle claim exceeds peer medians by 25.6%, placing both vehicle and injury damages near the 90th percentile for comparable single-vehicle total loss incidents. An adjuster should examine detailed medical bills and vehicle valuation records to adjust and substantiate the payable amounts prior to settlement.",
+    "recommend_escalation": false,
+    "decision": "investigate",
+    "key_reasons": [
+     "The $14,000 injury claim exceeds the $12,000 medical payments sub-limit under rule LIM-3 by $2,000.",
+     "Claimed amounts appear inflated, with the injury claim exceeding peer medians by 140.5% ($14,000 vs. $5,820) and the vehicle claim exceeding peer medians by 25.6% ($56,000 vs. $44,590).",
+     "Total claim amount of $77,000 sits near the 90th percentile boundary for single-vehicle total loss collisions."
+    ],
+    "confidence": "high",
+    "rework_reason": "",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5529,
+   "cached_calls": 0,
+   "seconds": 21.77,
+   "error": null
+  },
+  {
+   "t": 1795866223.557,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866223.558,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

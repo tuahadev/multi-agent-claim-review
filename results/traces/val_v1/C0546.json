@@ -1,0 +1,492 @@
+{
+ "claim_id": "C0546",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [
+  {
+   "agent": "intake",
+   "reason": "The intake report failed to generate and is unavailable. Intake must run the initial assessment to verify filing timeliness, documentation completeness (especially medical documentation for the $13,720 injury claim and police report status), and any initial red flags.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  }
+ ],
+ "seconds": 1392.9,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 7,
+  "llm_calls": 17,
+  "tokens": 52818,
+  "cached_calls": 0,
+  "tool_calls": 11,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 1
+ },
+ "explanation": "The claim arises from a single-vehicle total loss collision covered under policy rule COV-2, with the fraud model indicating low risk at a score of 0.219. However, the claim cannot be approved as filed because the $13,720 injury claim exceeds the policy's $12,000 medical payments sub-limit by $1,720 pursuant to rule LIM-3. Furthermore, claims handling must verify supporting medical records to substantiate the injury claim and clarify the vehicle's registration data due to an implausible model year entry (a 2002 Audi A5). Once documentation is confirmed, the maximum payable amount must be adjusted to $71,740 after capping the injury claim at $12,000 and applying the $2,000 policy deductible under rule LIM-1. In accordance with policy DEC-1, this claim is referred for investigation to obtain the required documentation and settle the adjusted claim amount.",
+ "state": {
+  "intake": {
+   "red_flags": [
+    "Police report availability is unknown and only an ambulance was contacted for a single-vehicle total loss claim totaling $75,460 with a substantial injury claim of $13,720.",
+    "Supporting medical documentation should be verified to substantiate the $13,720 first-party injury claim in the absence of independent police documentation."
+   ],
+   "status": "complete",
+   "anomalies": [
+    {
+     "reason": "Police report status is unknown and authorities contacted was listed only as Ambulance for a single-vehicle total loss collision with a $75,460 total claim and $13,720 injury claim; while just under the $15,000 threshold strictly mandating a police report under policy DOC-3, the absence of independent police verification requires further review.",
+     "value": "unknown",
+     "field": "police_report_available",
+     "classification": "red_flag"
+    },
+    {
+     "field": "property_damage",
+     "reason": "Third-party property damage under policy DEF-2 is recorded as unknown, which is standard and expected in single-vehicle collisions where no third-party property involvement is identified.",
+     "classification": "expected",
+     "value": "unknown"
+    },
+    {
+     "reason": "The vehicle is listed as a 2002 Audi A5, but production of the Audi A5 model did not begin until 2007; per policy DEF-4, an implausible make/model/year combination is classified as a data recording error.",
+     "value": "2002",
+     "classification": "data_error",
+     "field": "auto_year"
+    }
+   ],
+   "summary": "Claim C0546 was filed on 17 January 2015, 10 days after a single-vehicle side collision on 07 January 2015 in Hillsdale, VA resulting in a total loss. The total claim is $75,460 ($48,020 vehicle, $13,720 injury, $13,720 property) under a policy bound on 30 June 2002 with 100/300 limits and a $2,000 deductible. Filing was timely at 10 days post-incident, but police report status is unknown and the vehicle is recorded with an implausible model year (2002 Audi A5)."
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Total Loss incidents (n=92 reference claims).",
+     "Injury claim of $13,720 is within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $13,720 is within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $48,020 is within typical range ($32,774 to $56,952; median $45,295; +6.0% deviation).",
+     "Total claim amount of $75,460 is within typical range ($45,010 to $81,232; median $60,520)."
+    ],
+    "confidence": "high",
+    "notes": "All claim components are plausible and within typical historical ranges for single vehicle total loss collisions."
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud classifier returned score of 0.219, placing it in the 'low' band (below uncertain threshold 0.24, threshold 0.599).",
+     "No red flags forwarded from Intake.",
+     "Customer has a long tenure of 230 months and 4,574 days between policy bind date and incident date."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "Low fraud risk; score is reliable and below uncertain band. No further fraud investigation needed.",
+    "fraud_score": 0.219,
+    "key_factors": [
+     "Fraud score 0.219 in low band",
+     "Long customer tenure (230 months)"
+    ],
+    "risk_level": "low"
+   },
+   "policy": {
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "concern",
+    "payable_amount": 71740,
+    "confidence": "high",
+    "notes": "Claim is covered, but the injury claim exceeds the medical payments sub-limit by $1,720. Payable amount adjusted to $71,740 after applying LIM-3 limit and $2,000 deductible (LIM-1).",
+    "documentation_required": [],
+    "evidence": [
+     "Single Vehicle Collision is a covered incident type under Collision coverage (COV-2).",
+     "Vehicle claim of $48,020 is within the actual cash value cap of $55,879 (LIM-2).",
+     "Injury claim of $13,720 exceeds the 100/300 policy medical payments sub-limit of $12,000 by $1,720, which is not payable (LIM-3).",
+     "Policy deductible of $2,000 applies to the claim (LIM-1).",
+     "Total exposure of $75,460 is within liability limits of $100k/$300k (LIM-4/LIM-5). Total payable after limits and deductible is $71,740."
+    ]
+   }
+  },
+  "supervisor": {
+   "decision": "investigate",
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "rework_reason": "",
+   "key_reasons": [
+    "Injury claim of $13,720 exceeds the medical payments sub-limit of $12,000 by $1,720 under rule LIM-3.",
+    "Medical documentation must be collected and verified to substantiate the injury claim in the absence of a confirmed police report.",
+    "Vehicle identification requires administrative clarification due to an implausible model year (2002 Audi A5).",
+    "Total payable amount requires adjustment to $71,740 under rules LIM-1 and LIM-3 upon completion of document review."
+   ],
+   "confidence": "high",
+   "escalation_reason": "",
+   "explanation": "The claim arises from a single-vehicle total loss collision covered under policy rule COV-2, with the fraud model indicating low risk at a score of 0.219. However, the claim cannot be approved as filed because the $13,720 injury claim exceeds the policy's $12,000 medical payments sub-limit by $1,720 pursuant to rule LIM-3. Furthermore, claims handling must verify supporting medical records to substantiate the injury claim and clarify the vehicle's registration data due to an implausible model year entry (a 2002 Audi A5). Once documentation is confirmed, the maximum payable amount must be adjusted to $71,740 after capping the injury claim at $12,000 and applying the $2,000 policy deductible under rule LIM-1. In accordance with policy DEC-1, this claim is referred for investigation to obtain the required documentation and settle the adjusted claim amount."
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878153.558,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": false,
+   "output": null,
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 6465,
+   "cached_calls": 0,
+   "seconds": 1259.42,
+   "error": "LLM call failed: ReadTimeout: The read operation timed out"
+  },
+  {
+   "t": 1795878153.558,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake failed; continuing without it"
+   ]
+  },
+  {
+   "t": 1795878168.96,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Total Loss incidents (n=92 reference claims).",
+     "Injury claim of $13,720 is within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $13,720 is within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $48,020 is within typical range ($32,774 to $56,952; median $45,295; +6.0% deviation).",
+     "Total claim amount of $75,460 is within typical range ($45,010 to $81,232; median $60,520)."
+    ],
+    "confidence": "high",
+    "notes": "All claim components are plausible and within typical historical ranges for single vehicle total loss collisions."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4863,
+   "cached_calls": 0,
+   "seconds": 15.4,
+   "error": null
+  },
+  {
+   "t": 1795878162.825,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud classifier returned score of 0.219, placing it in the 'low' band (below uncertain threshold 0.24, threshold 0.599).",
+     "No red flags forwarded from Intake.",
+     "Customer has a long tenure of 230 months and 4,574 days between policy bind date and incident date."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "Low fraud risk; score is reliable and below uncertain band. No further fraud investigation needed.",
+    "fraud_score": 0.219,
+    "key_factors": [
+     "Fraud score 0.219 in low band",
+     "Long customer tenure (230 months)"
+    ],
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4181,
+   "cached_calls": 0,
+   "seconds": 9.25,
+   "error": null
+  },
+  {
+   "t": 1795878171.491,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "concern",
+    "payable_amount": 71740,
+    "confidence": "high",
+    "notes": "Claim is covered, but the injury claim exceeds the medical payments sub-limit by $1,720. Payable amount adjusted to $71,740 after applying LIM-3 limit and $2,000 deductible (LIM-1).",
+    "documentation_required": [],
+    "evidence": [
+     "Single Vehicle Collision is a covered incident type under Collision coverage (COV-2).",
+     "Vehicle claim of $48,020 is within the actual cash value cap of $55,879 (LIM-2).",
+     "Injury claim of $13,720 exceeds the 100/300 policy medical payments sub-limit of $12,000 by $1,720, which is not payable (LIM-3).",
+     "Policy deductible of $2,000 applies to the claim (LIM-1).",
+     "Total exposure of $75,460 is within liability limits of $100k/$300k (LIM-4/LIM-5). Total payable after limits and deductible is $71,740."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "injury documentation medical total loss police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property claim single vehicle collision property damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10664,
+   "cached_calls": 0,
+   "seconds": 17.9,
+   "error": null
+  },
+  {
+   "t": 1795878171.494,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795878196.819,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Intake report is unavailable due to an error, leaving intake verification incomplete.",
+     "Injury claim of $13,720 was filed despite zero recorded bodily injuries.",
+     "Injury claim exceeds the policy medical payments sub-limit of $12,000 by $1,720 under rule LIM-3.",
+     "Police report availability and property damage status are recorded as unknown."
+    ],
+    "recommend_escalation": false,
+    "explanation": "The Intake report encountered an error and is completely unavailable, leaving required intake documentation and initial claim verification unperformed. In addition, the insured is claiming $13,720 for injuries despite the incident record listing zero bodily injuries, and police report availability is currently unknown. According to policy rule LIM-3, the medical payments sub-limit is $12,000, so $1,720 of the injury claim is not payable even if substantiated. While the damage assessment is plausible and the fraud model's risk score is low at 0.219, missing intake verification requires further investigation. The claim is referred for investigation, and the Intake agent is requested to complete the intake report and verify required documentation.",
+    "rework_agent": "intake",
+    "confidence": "low",
+    "escalation_reason": "",
+    "rework_reason": "The intake report failed to generate and is unavailable. Intake must run the initial assessment to verify filing timeliness, documentation completeness (especially medical documentation for the $13,720 injury claim and police report status), and any initial red flags.",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5013,
+   "cached_calls": 0,
+   "seconds": 25.32,
+   "error": null
+  },
+  {
+   "t": 1795878196.82,
+   "type": "route",
+   "from": "supervisor",
+   "to": "rework",
+   "reasons": [
+    "supervisor asked intake to re-check: The intake report failed to generate and is unavailable. Intake must run the initial assessment to verify filing timeliness, documentation completeness (especially medical documentation for the $13,720 injury claim and police report status), and any initial red flags."
+   ]
+  },
+  {
+   "t": 1795878261.179,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "rework",
+   "valid": true,
+   "output": {
+    "red_flags": [
+     "Police report availability is unknown and only an ambulance was contacted for a single-vehicle total loss claim totaling $75,460 with a substantial injury claim of $13,720.",
+     "Supporting medical documentation should be verified to substantiate the $13,720 first-party injury claim in the absence of independent police documentation."
+    ],
+    "status": "complete",
+    "anomalies": [
+     {
+      "reason": "Police report status is unknown and authorities contacted was listed only as Ambulance for a single-vehicle total loss collision with a $75,460 total claim and $13,720 injury claim; while just under the $15,000 threshold strictly mandating a police report under policy DOC-3, the absence of independent police verification requires further review.",
+      "value": "unknown",
+      "field": "police_report_available",
+      "classification": "red_flag"
+     },
+     {
+      "field": "property_damage",
+      "reason": "Third-party property damage under policy DEF-2 is recorded as unknown, which is standard and expected in single-vehicle collisions where no third-party property involvement is identified.",
+      "classification": "expected",
+      "value": "unknown"
+     },
+     {
+      "reason": "The vehicle is listed as a 2002 Audi A5, but production of the Audi A5 model did not begin until 2007; per policy DEF-4, an implausible make/model/year combination is classified as a data recording error.",
+      "value": "2002",
+      "classification": "data_error",
+      "field": "auto_year"
+     }
+    ],
+    "summary": "Claim C0546 was filed on 17 January 2015, 10 days after a single-vehicle side collision on 07 January 2015 in Hillsdale, VA resulting in a total loss. The total claim is $75,460 ($48,020 vehicle, $13,720 injury, $13,720 property) under a policy bound on 30 June 2002 with 100/300 limits and a $2,000 deductible. Filing was timely at 10 days post-incident, but police report status is unknown and the vehicle is recorded with an implausible model year (2002 Audi A5)."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 15920,
+   "cached_calls": 0,
+   "seconds": 64.36,
+   "error": null
+  },
+  {
+   "t": 1795878261.179,
+   "type": "rework",
+   "agent": "intake",
+   "reason": "The intake report failed to generate and is unavailable. Intake must run the initial assessment to verify filing timeliness, documentation completeness (especially medical documentation for the $13,720 injury claim and police report status), and any initial red flags.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  },
+  {
+   "t": 1795878287.037,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "investigate",
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "rework_reason": "",
+    "key_reasons": [
+     "Injury claim of $13,720 exceeds the medical payments sub-limit of $12,000 by $1,720 under rule LIM-3.",
+     "Medical documentation must be collected and verified to substantiate the injury claim in the absence of a confirmed police report.",
+     "Vehicle identification requires administrative clarification due to an implausible model year (2002 Audi A5).",
+     "Total payable amount requires adjustment to $71,740 under rules LIM-1 and LIM-3 upon completion of document review."
+    ],
+    "confidence": "high",
+    "escalation_reason": "",
+    "explanation": "The claim arises from a single-vehicle total loss collision covered under policy rule COV-2, with the fraud model indicating low risk at a score of 0.219. However, the claim cannot be approved as filed because the $13,720 injury claim exceeds the policy's $12,000 medical payments sub-limit by $1,720 pursuant to rule LIM-3. Furthermore, claims handling must verify supporting medical records to substantiate the injury claim and clarify the vehicle's registration data due to an implausible model year entry (a 2002 Audi A5). Once documentation is confirmed, the maximum payable amount must be adjusted to $71,740 after capping the injury claim at $12,000 and applying the $2,000 policy deductible under rule LIM-1. In accordance with policy DEC-1, this claim is referred for investigation to obtain the required documentation and settle the adjusted claim amount."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5712,
+   "cached_calls": 0,
+   "seconds": 25.85,
+   "error": null
+  },
+  {
+   "t": 1795878287.038,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878287.039,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

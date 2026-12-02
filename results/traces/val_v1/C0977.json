@@ -1,0 +1,396 @@
+{
+ "claim_id": "C0977",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 65.0,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 39838,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0977 involves a multi-vehicle side collision with $53,280 in total claimed damages, which falls fully within policy limits and shows no component inflation under damage review. However, the fraud risk score of 0.765 exceeds the screening threshold of 0.599, placing the claim at medium risk. The fraud model's main reasons for the elevated risk were the major damage severity classification and the $4,000,000 umbrella limit. Additionally, no police report is on file to corroborate the circumstances of this three-vehicle collision despite an ambulance dispatch for bodily injury. Under guideline DEC-1, claims presenting medium fraud risk require routine investigative follow-up before settlement.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "summary": "Claim C0977 is a $53,280 multi-vehicle collision claim submitted on 2015-03-18 for an incident occurring on 2015-02-21 in Springfield, WV involving three vehicles. The claim comprises $39,960 in vehicle damage, $8,880 in property damage, and $4,440 in injury claims, with one reported third-party bodily injury and one witness. The policy (100/300 limits, $500 deductible) has been active since 2003-03-06, and the claim item totals reconcile exactly.",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "property_damage",
+     "reason": "Per policy DEF-2, property_damage indicates whether third-party property was damaged; 'unknown' is recorded in 36% of multi-vehicle collision claims and does not hinder assessment."
+    }
+   ],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "notes": "All claimed amounts fall within or below typical ranges for a multi-vehicle collision with major damage. No inflation detected.",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation against 105 reference claims (Multi-vehicle Collision / Major Damage) indicates any_above_range is false.",
+     "Total claim amount of $53,280 is within the typical range ($43,500 to $78,562, median $64,100; -16.9% deviation).",
+     "Vehicle claim of $39,960 is within the typical range ($31,260 to $54,654, median $46,000; -13.1% deviation).",
+     "Property claim of $8,880 is within the typical range ($5,014 to $14,596, median $7,760; +14.4% deviation).",
+     "Injury claim of $4,440 is below the typical range ($4,754 to $14,452, median $7,460; -40.5% deviation)."
+    ],
+    "inflated_components": []
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud score is 0.765, falling within the uncertain band [0.24, 0.80] but above the decision threshold of 0.599.",
+     "SHAP analysis indicates the primary driver raising risk is incident_severity = 'Major Damage' (+2.547 SHAP), alongside umbrella_limit = 4000000 (+0.292 SHAP).",
+     "Mitigating SHAP factors include collision_type = 'Side Collision' (-0.373 SHAP), insured_education_level = 'Associate' (-0.322 SHAP), and number_of_vehicles_involved = 3 (-0.322 SHAP).",
+     "Historical similarity search found 1 out of 5 similar past cases (20%) were fraudulent, which is slightly below the historical baseline of ~25%.",
+     "Longstanding customer tenure of 266 months (over 22 years) and absence of initial Intake red flags temper the fraud likelihood."
+    ],
+    "confidence": "medium",
+    "verdict": "concern",
+    "risk_level": "medium",
+    "fraud_score": 0.765,
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "umbrella_limit = 4,000,000 (+0.292 SHAP)",
+     "collision_type = Side Collision (-0.373 SHAP)",
+     "insured_education_level = Associate (-0.322 SHAP)",
+     "number_of_vehicles_involved = 3 (-0.322 SHAP)",
+     "historical similar case fraud rate = 20% (1 of 5)"
+    ],
+    "notes": "The classifier score is elevated primarily due to incident severity, but with 1 of 5 similar cases being fraud and an extensive customer tenure of 266 months, evidence does not warrant rejection. A medium-risk concern verdict is assigned for routine investigative follow-up."
+   },
+   "policy": {
+    "payable_amount": 52780,
+    "verdict": "ok",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "All amounts are within policy limits and filing occurred within 25 days of the incident. No missing mandatory documentation found.",
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Vehicle claim of $39,960 is within the vehicle ACV cap of $95,000 (LIM-2).",
+     "Injury claim of $4,440 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total exposure of $53,280 is well within liability and umbrella limits ($4,300,000) (LIM-4/LIM-5).",
+     "$500 policy deductible applied (LIM-1), resulting in a payable amount of $52,780.",
+     "Injury claim of $4,440 does not exceed the $15,000 threshold requiring a police report under DOC-3."
+    ]
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "confidence": "medium",
+   "rework_agent": "none",
+   "explanation": "Claim C0977 involves a multi-vehicle side collision with $53,280 in total claimed damages, which falls fully within policy limits and shows no component inflation under damage review. However, the fraud risk score of 0.765 exceeds the screening threshold of 0.599, placing the claim at medium risk. The fraud model's main reasons for the elevated risk were the major damage severity classification and the $4,000,000 umbrella limit. Additionally, no police report is on file to corroborate the circumstances of this three-vehicle collision despite an ambulance dispatch for bodily injury. Under guideline DEC-1, claims presenting medium fraud risk require routine investigative follow-up before settlement.",
+   "decision": "investigate",
+   "escalation_reason": "",
+   "key_reasons": [
+    "Fraud risk score is elevated at 0.765, exceeding the 0.599 threshold, driven primarily by incident severity and umbrella limit.",
+    "Absence of a police report for a three-vehicle collision involving an ambulance dispatch and major damage warrants independent corroboration.",
+    "Guideline DEC-1 designates claims with medium fraud risk for investigation."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878399.374,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "summary": "Claim C0977 is a $53,280 multi-vehicle collision claim submitted on 2015-03-18 for an incident occurring on 2015-02-21 in Springfield, WV involving three vehicles. The claim comprises $39,960 in vehicle damage, $8,880 in property damage, and $4,440 in injury claims, with one reported third-party bodily injury and one witness. The policy (100/300 limits, $500 deductible) has been active since 2003-03-06, and the claim item totals reconcile exactly.",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "property_damage",
+      "reason": "Per policy DEF-2, property_damage indicates whether third-party property was damaged; 'unknown' is recorded in 36% of multi-vehicle collision claims and does not hinder assessment."
+     }
+    ],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12228,
+   "cached_calls": 0,
+   "seconds": 31.93,
+   "error": null
+  },
+  {
+   "t": 1795878399.374,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878408.876,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "All claimed amounts fall within or below typical ranges for a multi-vehicle collision with major damage. No inflation detected.",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation against 105 reference claims (Multi-vehicle Collision / Major Damage) indicates any_above_range is false.",
+     "Total claim amount of $53,280 is within the typical range ($43,500 to $78,562, median $64,100; -16.9% deviation).",
+     "Vehicle claim of $39,960 is within the typical range ($31,260 to $54,654, median $46,000; -13.1% deviation).",
+     "Property claim of $8,880 is within the typical range ($5,014 to $14,596, median $7,760; +14.4% deviation).",
+     "Injury claim of $4,440 is below the typical range ($4,754 to $14,452, median $7,460; -40.5% deviation)."
+    ],
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4493,
+   "cached_calls": 0,
+   "seconds": 9.49,
+   "error": null
+  },
+  {
+   "t": 1795878415.53,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud score is 0.765, falling within the uncertain band [0.24, 0.80] but above the decision threshold of 0.599.",
+     "SHAP analysis indicates the primary driver raising risk is incident_severity = 'Major Damage' (+2.547 SHAP), alongside umbrella_limit = 4000000 (+0.292 SHAP).",
+     "Mitigating SHAP factors include collision_type = 'Side Collision' (-0.373 SHAP), insured_education_level = 'Associate' (-0.322 SHAP), and number_of_vehicles_involved = 3 (-0.322 SHAP).",
+     "Historical similarity search found 1 out of 5 similar past cases (20%) were fraudulent, which is slightly below the historical baseline of ~25%.",
+     "Longstanding customer tenure of 266 months (over 22 years) and absence of initial Intake red flags temper the fraud likelihood."
+    ],
+    "confidence": "medium",
+    "verdict": "concern",
+    "risk_level": "medium",
+    "fraud_score": 0.765,
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "umbrella_limit = 4,000,000 (+0.292 SHAP)",
+     "collision_type = Side Collision (-0.373 SHAP)",
+     "insured_education_level = Associate (-0.322 SHAP)",
+     "number_of_vehicles_involved = 3 (-0.322 SHAP)",
+     "historical similar case fraud rate = 20% (1 of 5)"
+    ],
+    "notes": "The classifier score is elevated primarily due to incident severity, but with 1 of 5 similar cases being fraud and an extensive customer tenure of 266 months, evidence does not warrant rejection. A medium-risk concern verdict is assigned for routine investigative follow-up."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8041,
+   "cached_calls": 0,
+   "seconds": 16.14,
+   "error": null
+  },
+  {
+   "t": 1795878416.641,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 52780,
+    "verdict": "ok",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "All amounts are within policy limits and filing occurred within 25 days of the incident. No missing mandatory documentation found.",
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Vehicle claim of $39,960 is within the vehicle ACV cap of $95,000 (LIM-2).",
+     "Injury claim of $4,440 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total exposure of $53,280 is well within liability and umbrella limits ($4,300,000) (LIM-4/LIM-5).",
+     "$500 policy deductible applied (LIM-1), resulting in a payable amount of $52,780.",
+     "Injury claim of $4,440 does not exceed the $15,000 threshold requiring a police report under DOC-3."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0977"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required multi vehicle collision injury"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required documentation collision major damage property"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10784,
+   "cached_calls": 0,
+   "seconds": 17.24,
+   "error": null
+  },
+  {
+   "t": 1795878416.643,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795878432.388,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "confidence": "medium",
+    "rework_agent": "none",
+    "explanation": "Claim C0977 involves a multi-vehicle side collision with $53,280 in total claimed damages, which falls fully within policy limits and shows no component inflation under damage review. However, the fraud risk score of 0.765 exceeds the screening threshold of 0.599, placing the claim at medium risk. The fraud model's main reasons for the elevated risk were the major damage severity classification and the $4,000,000 umbrella limit. Additionally, no police report is on file to corroborate the circumstances of this three-vehicle collision despite an ambulance dispatch for bodily injury. Under guideline DEC-1, claims presenting medium fraud risk require routine investigative follow-up before settlement.",
+    "decision": "investigate",
+    "escalation_reason": "",
+    "key_reasons": [
+     "Fraud risk score is elevated at 0.765, exceeding the 0.599 threshold, driven primarily by incident severity and umbrella limit.",
+     "Absence of a police report for a three-vehicle collision involving an ambulance dispatch and major damage warrants independent corroboration.",
+     "Guideline DEC-1 designates claims with medium fraud risk for investigation."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4292,
+   "cached_calls": 0,
+   "seconds": 15.74,
+   "error": null
+  },
+  {
+   "t": 1795878432.389,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878432.391,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

@@ -1,0 +1,409 @@
+{
+ "claim_id": "C0437",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 86.7,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 15,
+  "tokens": 46109,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0437 should be referred for further investigation pursuant to policy DEC-1 due to an elevated fraud risk score and potentially inflated property damage. The predictive fraud model assigned a high risk score of 0.968, with the model's main drivers including profile characteristics such as the $6,000,000 umbrella coverage limit. Additionally, the Damage assessment flagged the $1,280 property damage claim as inflated, exceeding the 90th percentile benchmark of $1,100 and standing 96.9% above the median of $650 for trivial-damage parked car incidents. Although coverage terms and filing windows are satisfied under LIM-1 and DOC-1 with an assessed net payable amount of $4,400 after the $2,000 deductible, these indicators require verification before settlement.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "field": "collision_type",
+     "classification": "expected",
+     "value": "unknown",
+     "reason": "Collision type is not applicable and routinely recorded as unknown for Parked Car incidents."
+    },
+    {
+     "reason": "Third-party property damage documentation was not captured (DEF-2); reference data indicates 34.3% of Parked Car claims have unknown property damage, indicating an administrative omission that does not prevent assessment.",
+     "field": "property_damage",
+     "classification": "data_error",
+     "value": "unknown"
+    }
+   ],
+   "summary": "Claim C0437 reports a single-vehicle Parked Car incident in Hillsdale, NC on 05 February 2015 involving a 2005 Mercedes ML350 with trivial damage. The insured filed the claim on 22 February 2015 for a total of $6,400 ($640 injury, $1,280 property, $4,480 vehicle claim). The policy was active (bound 03 January 2004, 4,051 days prior to incident), and no mandatory police report thresholds (DOC-2 for theft, DOC-3 for injury claims over $15,000) apply.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "Property damage claim of $1,280 appears inflated relative to typical benchmarks and similar parked car trivial damage incidents, while injury and vehicle claim amounts are within normal bounds.",
+    "evidence": [
+     "Claimed property_claim is $1,280, exceeding the 90th percentile ($1,100) and median ($650) for Parked Car / Trivial Damage claims (+96.9% deviation from median).",
+     "Comparison with 5 similar claims shows a median property_claim of $630, with a maximum of $1,000 (claims ranged from $0 to $1,000), making the $1,280 claim noticeably elevated.",
+     "Claimed injury_claim ($640 vs median $620, range $452-$1,036), vehicle_claim ($4,480 vs median $3,850, range $2,604-$5,024), and total_claim_amount ($6,400 vs median $5,400, range $3,328-$6,768) are all within typical ranges."
+    ],
+    "inflated_components": [
+     "property_claim"
+    ],
+    "verdict": "concern",
+    "confidence": "high"
+   },
+   "fraud": {
+    "verdict": "concern",
+    "confidence": "high",
+    "fraud_score": 0.968,
+    "risk_level": "high",
+    "evidence": [
+     "Classifier returned fraud score of 0.968 in the high band (threshold 0.599).",
+     "Top factor raising fraud risk is insured_hobbies = chess (+3.792 SHAP), along with umbrella_limit = $6,000,000 (+0.508 SHAP).",
+     "Factors mitigating risk include incident_severity = Trivial Damage (-1.188 SHAP), claim_to_premium_ratio = 7.85 (-0.751 SHAP), and policy_annual_premium = $814.96 (-0.433 SHAP).",
+     "Insured has been a customer for 255 months (policy bound 2004-01-03, 4,051 days prior to incident); total claim amount is modest at $6,400 with no red flags forwarded by Intake.",
+     "Because the elevated score is heavily driven by categorical hobby correlation rather than corroborating physical evidence or intake red flags, evidence does not meet the threshold for outright rejection, but warrants investigation."
+    ],
+    "notes": "Claim C0437 has a very high fraud score (0.968) predominantly driven by hobby classification. Given customer tenure (255 months) and trivial damage severity with a modest $6,400 total claim, an investigation (concern) is warranted rather than an outright rejection.",
+    "key_factors": [
+     "insured_hobbies = chess (+3.792 SHAP)",
+     "incident_severity = Trivial Damage (-1.188 SHAP)",
+     "claim_to_premium_ratio = 7.85 (-0.751 SHAP)",
+     "umbrella_limit = 6,000,000 (+0.508 SHAP)",
+     "policy_annual_premium = 814.96 (-0.433 SHAP)"
+    ]
+   },
+   "policy": {
+    "payable_amount": 4400,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "COV-3"
+    ],
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "evidence": [
+     "Claim filed 17 days after the incident date (2015-02-05 to 2015-02-22), well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $4,480 is below actual cash value limit of $63,159, and independent appraisal is not required (LIM-2).",
+     "Injury claim of $640 is within the $20,000 medical payments sub-limit (LIM-3) and does not exceed the $15,000 threshold requiring a mandatory police report (DOC-3).",
+     "Total exposure of $6,400 is well within the 500k/1000k liability limits and umbrella coverage (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), leaving payable amount of $4,400 ($6,400 total claim - $2,000 deductible).",
+     "Incident occurred 4,051 days after policy bind date (2004-01-03), so new-policy review does not apply (COV-3)."
+    ],
+    "notes": "The claim is covered, timely, within all policy limits, and requires no additional documentation."
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "The predictive fraud model generated a high risk score of 0.968 (threshold 0.599).",
+    "The property damage claim of $1,280 is inflated, exceeding the 90th percentile ($1,100) and running 96.9% above the median ($650) for similar parked car incidents with trivial damage.",
+    "Under policy DEC-1, claims with high fraud risk or inflated damage components must be investigated prior to settlement."
+   ],
+   "confidence": "high",
+   "recommend_escalation": false,
+   "decision": "investigate",
+   "rework_reason": "",
+   "explanation": "Claim C0437 should be referred for further investigation pursuant to policy DEC-1 due to an elevated fraud risk score and potentially inflated property damage. The predictive fraud model assigned a high risk score of 0.968, with the model's main drivers including profile characteristics such as the $6,000,000 umbrella coverage limit. Additionally, the Damage assessment flagged the $1,280 property damage claim as inflated, exceeding the 90th percentile benchmark of $1,100 and standing 96.9% above the median of $650 for trivial-damage parked car incidents. Although coverage terms and filing windows are satisfied under LIM-1 and DOC-1 with an assessed net payable amount of $4,400 after the $2,000 deductible, these indicators require verification before settlement.",
+   "escalation_reason": "",
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876378.6,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "field": "collision_type",
+      "classification": "expected",
+      "value": "unknown",
+      "reason": "Collision type is not applicable and routinely recorded as unknown for Parked Car incidents."
+     },
+     {
+      "reason": "Third-party property damage documentation was not captured (DEF-2); reference data indicates 34.3% of Parked Car claims have unknown property damage, indicating an administrative omission that does not prevent assessment.",
+      "field": "property_damage",
+      "classification": "data_error",
+      "value": "unknown"
+     }
+    ],
+    "summary": "Claim C0437 reports a single-vehicle Parked Car incident in Hillsdale, NC on 05 February 2015 involving a 2005 Mercedes ML350 with trivial damage. The insured filed the claim on 22 February 2015 for a total of $6,400 ($640 injury, $1,280 property, $4,480 vehicle claim). The policy was active (bound 03 January 2004, 4,051 days prior to incident), and no mandatory police report thresholds (DOC-2 for theft, DOC-3 for injury claims over $15,000) apply.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0437"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Parked Car",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 14294,
+   "cached_calls": 0,
+   "seconds": 50.63,
+   "error": null
+  },
+  {
+   "t": 1795876378.6,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876393.972,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Property damage claim of $1,280 appears inflated relative to typical benchmarks and similar parked car trivial damage incidents, while injury and vehicle claim amounts are within normal bounds.",
+    "evidence": [
+     "Claimed property_claim is $1,280, exceeding the 90th percentile ($1,100) and median ($650) for Parked Car / Trivial Damage claims (+96.9% deviation from median).",
+     "Comparison with 5 similar claims shows a median property_claim of $630, with a maximum of $1,000 (claims ranged from $0 to $1,000), making the $1,280 claim noticeably elevated.",
+     "Claimed injury_claim ($640 vs median $620, range $452-$1,036), vehicle_claim ($4,480 vs median $3,850, range $2,604-$5,024), and total_claim_amount ($6,400 vs median $5,400, range $3,328-$6,768) are all within typical ranges."
+    ],
+    "inflated_components": [
+     "property_claim"
+    ],
+    "verdict": "concern",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0437"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0437"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7520,
+   "cached_calls": 0,
+   "seconds": 15.37,
+   "error": null
+  },
+  {
+   "t": 1795876400.902,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "confidence": "high",
+    "fraud_score": 0.968,
+    "risk_level": "high",
+    "evidence": [
+     "Classifier returned fraud score of 0.968 in the high band (threshold 0.599).",
+     "Top factor raising fraud risk is insured_hobbies = chess (+3.792 SHAP), along with umbrella_limit = $6,000,000 (+0.508 SHAP).",
+     "Factors mitigating risk include incident_severity = Trivial Damage (-1.188 SHAP), claim_to_premium_ratio = 7.85 (-0.751 SHAP), and policy_annual_premium = $814.96 (-0.433 SHAP).",
+     "Insured has been a customer for 255 months (policy bound 2004-01-03, 4,051 days prior to incident); total claim amount is modest at $6,400 with no red flags forwarded by Intake.",
+     "Because the elevated score is heavily driven by categorical hobby correlation rather than corroborating physical evidence or intake red flags, evidence does not meet the threshold for outright rejection, but warrants investigation."
+    ],
+    "notes": "Claim C0437 has a very high fraud score (0.968) predominantly driven by hobby classification. Given customer tenure (255 months) and trivial damage severity with a modest $6,400 total claim, an investigation (concern) is warranted rather than an outright rejection.",
+    "key_factors": [
+     "insured_hobbies = chess (+3.792 SHAP)",
+     "incident_severity = Trivial Damage (-1.188 SHAP)",
+     "claim_to_premium_ratio = 7.85 (-0.751 SHAP)",
+     "umbrella_limit = 6,000,000 (+0.508 SHAP)",
+     "policy_annual_premium = 814.96 (-0.433 SHAP)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0437"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0437",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8103,
+   "cached_calls": 0,
+   "seconds": 22.29,
+   "error": null
+  },
+  {
+   "t": 1795876399.424,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 4400,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "COV-3"
+    ],
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "evidence": [
+     "Claim filed 17 days after the incident date (2015-02-05 to 2015-02-22), well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $4,480 is below actual cash value limit of $63,159, and independent appraisal is not required (LIM-2).",
+     "Injury claim of $640 is within the $20,000 medical payments sub-limit (LIM-3) and does not exceed the $15,000 threshold requiring a mandatory police report (DOC-3).",
+     "Total exposure of $6,400 is well within the 500k/1000k liability limits and umbrella coverage (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), leaving payable amount of $4,400 ($6,400 total claim - $2,000 deductible).",
+     "Incident occurred 4,051 days after policy bind date (2004-01-03), so new-policy review does not apply (COV-3)."
+    ],
+    "notes": "The claim is covered, timely, within all policy limits, and requires no additional documentation."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0437"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury property damage documentation police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline timely notice days after incident"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11950,
+   "cached_calls": 0,
+   "seconds": 20.79,
+   "error": null
+  },
+  {
+   "t": 1795876400.905,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795876414.677,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "The predictive fraud model generated a high risk score of 0.968 (threshold 0.599).",
+     "The property damage claim of $1,280 is inflated, exceeding the 90th percentile ($1,100) and running 96.9% above the median ($650) for similar parked car incidents with trivial damage.",
+     "Under policy DEC-1, claims with high fraud risk or inflated damage components must be investigated prior to settlement."
+    ],
+    "confidence": "high",
+    "recommend_escalation": false,
+    "decision": "investigate",
+    "rework_reason": "",
+    "explanation": "Claim C0437 should be referred for further investigation pursuant to policy DEC-1 due to an elevated fraud risk score and potentially inflated property damage. The predictive fraud model assigned a high risk score of 0.968, with the model's main drivers including profile characteristics such as the $6,000,000 umbrella coverage limit. Additionally, the Damage assessment flagged the $1,280 property damage claim as inflated, exceeding the 90th percentile benchmark of $1,100 and standing 96.9% above the median of $650 for trivial-damage parked car incidents. Although coverage terms and filing windows are satisfied under LIM-1 and DOC-1 with an assessed net payable amount of $4,400 after the $2,000 deductible, these indicators require verification before settlement.",
+    "escalation_reason": "",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4242,
+   "cached_calls": 0,
+   "seconds": 13.77,
+   "error": null
+  },
+  {
+   "t": 1795876414.677,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876414.679,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

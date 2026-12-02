@@ -1,0 +1,382 @@
+{
+ "claim_id": "C0523",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 98.0,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 44501,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0523 is recommended for approval with a net payable amount of $57,960 after applying the $1,000 policy deductible under rule LIM-1. The multi-vehicle collision resulting in a total loss is fully documented with an on-scene fire department response, an available police report satisfying rule DOC-3, and an eyewitness. All claimed amounts\u2014including $42,880 for vehicle damage, $10,720 for property damage, and $5,360 for bodily injuries\u2014are well within policy sub-limits under rules LIM-2, LIM-3, and LIM-4, and align closely with historical benchmarks for total loss collisions. Furthermore, fraud risk is assessed as low with an overall score of 0.419, supported by zero fraud findings among five similar historical claims and the fraud model's main risk-reducing factor of confirmed total loss severity.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "summary": "Claim C0523 involves a 3-vehicle rear collision on 20 February 2015 in Northbend, SC, resulting in a total loss to the insured's 2004 Ford F150. Fire authorities were contacted at the scene, a police report is available, and one witness was present, alongside two third-party bodily injuries and third-party property damage (DEF-2). The claim was filed 4 days post-incident on 24 February 2015 for a total of $58,960 ($42,880 vehicle, $10,720 property, $5,360 injury) under an active policy bound on 09 December 2001 with 100/300 limits and a $1,000 deductible.",
+   "red_flags": [],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed total amount of $58,960 is within the typical range ($39,784 - $84,064, median $60,750) for Multi-vehicle Collision / Total Loss claims.",
+     "Claimed injury amount of $5,360 is within the typical range ($3,922 - $14,900, median $7,120).",
+     "Claimed property damage amount of $10,720 is within the typical range ($4,296 - $14,260, median $7,470).",
+     "Claimed vehicle damage amount of $42,880 is within the typical range ($28,316 - $59,526, median $44,010).",
+     "All claim components are well within the 10th to 90th percentile ranges benchmarked against 103 reference claims."
+    ],
+    "verdict": "ok",
+    "notes": "All claimed amounts are consistent with typical losses for a multi-vehicle total loss collision. No inflation detected."
+   },
+   "fraud": {
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "claim_to_premium_ratio = 74.04 (SHAP +0.593)",
+     "policy_annual_premium = 796.35 (SHAP -0.451)",
+     "insured_hobbies = video-games (SHAP +0.359)",
+     "0 of 5 similar past cases were fraud (0% vs 25% baseline)"
+    ],
+    "evidence": [
+     "Classifier fraud score is 0.419, which falls below the decision threshold of 0.599 in the uncertain band (0.24-0.80).",
+     "SHAP analysis shows primary risk-reducing factors include incident_severity = Total Loss (SHAP: -0.619), policy_annual_premium = $796.35 (SHAP: -0.451), and insured_relationship = own-child (SHAP: -0.329), offsetting risk-increasing factors from claim_to_premium_ratio = 74.04 (SHAP: +0.593) and insured_hobbies = video-games (SHAP: +0.359).",
+     "Similar-case comparison found 0 of 5 nearest past claims were fraud (0% vs ~25% population base rate), including closest matches C0645 (distance 2.304) and C0509 (distance 2.350).",
+     "No Intake red flags were reported; incident is substantiated by Fire department contact, an available police report, 1 witness, and a tenure of 85 months (4,821 days since policy inception)."
+    ],
+    "fraud_score": 0.419,
+    "notes": "Claim scored in the uncertain band, but corroborating SHAP analysis and 0/5 fraud outcomes among similar claims indicate low overall fraud risk. No further investigation warranted.",
+    "verdict": "ok",
+    "risk_level": "low"
+   },
+   "policy": {
+    "payable_amount": 57960,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "Claimed vehicle amount of $42,880 is within the vehicle actual cash value cap of $60,633 (LIM-2).",
+     "Claimed injury amount of $5,360 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $58,960 is within the per-accident liability limit of $300,000 under 100/300 CSL policy (LIM-4).",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $57,960.",
+     "Police report is available (police_report_available = YES), meeting documentation standards under DOC-3.",
+     "Claim filed 4 days after the incident date (2015-02-24 vs 2015-02-20)."
+    ],
+    "notes": "Claim fits all policy rules, documentation requirements, and limits. No appraisal or further review needed.",
+    "documentation_required": [],
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "decision": "approve",
+   "rework_reason": "",
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "explanation": "Claim C0523 is recommended for approval with a net payable amount of $57,960 after applying the $1,000 policy deductible under rule LIM-1. The multi-vehicle collision resulting in a total loss is fully documented with an on-scene fire department response, an available police report satisfying rule DOC-3, and an eyewitness. All claimed amounts\u2014including $42,880 for vehicle damage, $10,720 for property damage, and $5,360 for bodily injuries\u2014are well within policy sub-limits under rules LIM-2, LIM-3, and LIM-4, and align closely with historical benchmarks for total loss collisions. Furthermore, fraud risk is assessed as low with an overall score of 0.419, supported by zero fraud findings among five similar historical claims and the fraud model's main risk-reducing factor of confirmed total loss severity.",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Full coverage confirmed within policy limits (LIM-2, LIM-3, LIM-4) with a net payable amount of $57,960 after the $1,000 deductible (LIM-1).",
+    "Complete documentation on file satisfying rule DOC-3, corroborated by an on-scene fire department response, a police report, and a witness.",
+    "Damage estimates across vehicle, property, and injury claims are consistent with reference benchmarks and show no indicators of inflation.",
+    "Low fraud risk score of 0.419 with 0 of 5 similar historical cases showing fraud, alongside an 85-month established customer tenure."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866299.832,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "summary": "Claim C0523 involves a 3-vehicle rear collision on 20 February 2015 in Northbend, SC, resulting in a total loss to the insured's 2004 Ford F150. Fire authorities were contacted at the scene, a police report is available, and one witness was present, alongside two third-party bodily injuries and third-party property damage (DEF-2). The claim was filed 4 days post-incident on 24 February 2015 for a total of $58,960 ($42,880 vehicle, $10,720 property, $5,360 injury) under an active policy bound on 09 December 2001 with 100/300 limits and a $1,000 deductible.",
+    "red_flags": [],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0523"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 15435,
+   "cached_calls": 0,
+   "seconds": 60.63,
+   "error": null
+  },
+  {
+   "t": 1795866299.832,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866310.887,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed total amount of $58,960 is within the typical range ($39,784 - $84,064, median $60,750) for Multi-vehicle Collision / Total Loss claims.",
+     "Claimed injury amount of $5,360 is within the typical range ($3,922 - $14,900, median $7,120).",
+     "Claimed property damage amount of $10,720 is within the typical range ($4,296 - $14,260, median $7,470).",
+     "Claimed vehicle damage amount of $42,880 is within the typical range ($28,316 - $59,526, median $44,010).",
+     "All claim components are well within the 10th to 90th percentile ranges benchmarked against 103 reference claims."
+    ],
+    "verdict": "ok",
+    "notes": "All claimed amounts are consistent with typical losses for a multi-vehicle total loss collision. No inflation detected."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0523"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4636,
+   "cached_calls": 0,
+   "seconds": 11.05,
+   "error": null
+  },
+  {
+   "t": 1795866324.217,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "claim_to_premium_ratio = 74.04 (SHAP +0.593)",
+     "policy_annual_premium = 796.35 (SHAP -0.451)",
+     "insured_hobbies = video-games (SHAP +0.359)",
+     "0 of 5 similar past cases were fraud (0% vs 25% baseline)"
+    ],
+    "evidence": [
+     "Classifier fraud score is 0.419, which falls below the decision threshold of 0.599 in the uncertain band (0.24-0.80).",
+     "SHAP analysis shows primary risk-reducing factors include incident_severity = Total Loss (SHAP: -0.619), policy_annual_premium = $796.35 (SHAP: -0.451), and insured_relationship = own-child (SHAP: -0.329), offsetting risk-increasing factors from claim_to_premium_ratio = 74.04 (SHAP: +0.593) and insured_hobbies = video-games (SHAP: +0.359).",
+     "Similar-case comparison found 0 of 5 nearest past claims were fraud (0% vs ~25% population base rate), including closest matches C0645 (distance 2.304) and C0509 (distance 2.350).",
+     "No Intake red flags were reported; incident is substantiated by Fire department contact, an available police report, 1 witness, and a tenure of 85 months (4,821 days since policy inception)."
+    ],
+    "fraud_score": 0.419,
+    "notes": "Claim scored in the uncertain band, but corroborating SHAP analysis and 0/5 fraud outcomes among similar claims indicate low overall fraud risk. No further investigation warranted.",
+    "verdict": "ok",
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0523"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0523"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0523",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8955,
+   "cached_calls": 0,
+   "seconds": 24.38,
+   "error": null
+  },
+  {
+   "t": 1795866321.764,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 57960,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "Claimed vehicle amount of $42,880 is within the vehicle actual cash value cap of $60,633 (LIM-2).",
+     "Claimed injury amount of $5,360 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $58,960 is within the per-accident liability limit of $300,000 under 100/300 CSL policy (LIM-4).",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $57,960.",
+     "Police report is available (police_report_available = YES), meeting documentation standards under DOC-3.",
+     "Claim filed 4 days after the incident date (2015-02-24 vs 2015-02-20)."
+    ],
+    "notes": "Claim fits all policy rules, documentation requirements, and limits. No appraisal or further review needed.",
+    "documentation_required": [],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0523"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "k": 3,
+      "query": "documentation required for third party bodily injury and property damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "k": 3,
+      "query": "total loss vehicle claim documentation review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11652,
+   "cached_calls": 0,
+   "seconds": 21.92,
+   "error": null
+  },
+  {
+   "t": 1795866324.221,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866337.224,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "approve",
+    "rework_reason": "",
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "explanation": "Claim C0523 is recommended for approval with a net payable amount of $57,960 after applying the $1,000 policy deductible under rule LIM-1. The multi-vehicle collision resulting in a total loss is fully documented with an on-scene fire department response, an available police report satisfying rule DOC-3, and an eyewitness. All claimed amounts\u2014including $42,880 for vehicle damage, $10,720 for property damage, and $5,360 for bodily injuries\u2014are well within policy sub-limits under rules LIM-2, LIM-3, and LIM-4, and align closely with historical benchmarks for total loss collisions. Furthermore, fraud risk is assessed as low with an overall score of 0.419, supported by zero fraud findings among five similar historical claims and the fraud model's main risk-reducing factor of confirmed total loss severity.",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Full coverage confirmed within policy limits (LIM-2, LIM-3, LIM-4) with a net payable amount of $57,960 after the $1,000 deductible (LIM-1).",
+     "Complete documentation on file satisfying rule DOC-3, corroborated by an on-scene fire department response, a police report, and a witness.",
+     "Damage estimates across vehicle, property, and injury claims are consistent with reference benchmarks and show no indicators of inflation.",
+     "Low fraud risk score of 0.419 with 0 of 5 similar historical cases showing fraud, alongside an 85-month established customer tenure."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3823,
+   "cached_calls": 0,
+   "seconds": 13.0,
+   "error": null
+  },
+  {
+   "t": 1795866337.225,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866337.227,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

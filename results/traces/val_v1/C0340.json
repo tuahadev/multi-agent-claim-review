@@ -1,0 +1,383 @@
+{
+ "claim_id": "C0340",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 88.3,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 39514,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0340 is recommended for investigation due to an unresolved documentation requirement and an elevated fraud risk profile. The claim was reported 40 days after the collision, triggering rule DOC-1, which requires the insured to provide a written explanation for the reporting delay prior to payment. Additionally, the fraud screening returned an elevated score of 0.758, with the fraud model's main reasons highlighting the high claim-to-premium ratio and the fact that 60% of similar historical cases were fraudulent. Policy adjustments also apply under rule LIM-3, which caps the $12,960 bodily injury claim at the $12,000 medical payments sub-limit, and rule LIM-1, which applies a $500 deductible, adjusting the payable amount to $63,340. Although the physical damage amounts align with standard benchmarks for a multi-vehicle total loss, the claim must be investigated to clear the delay documentation and address the fraud risk indicators before funds are released.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "anomalies": [],
+   "summary": "Claim C0340 involves a 2014 Audi A3 in a three-vehicle side collision on 01 March 2015 in Arlington, VA, resulting in a total loss, two third-party injuries, and property damage. The total claim of $64,800 accurately sums the vehicle ($45,360), injury ($12,960), and property ($6,480) components. All field validation checks passed with zero errors or warnings; no police report is required under DOC-3 as the injury claim does not exceed $15,000, and the claim is fully usable for subsequent assessment.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $12,960 is within typical range ($3,922 - $14,900, median $7,120).",
+     "Property claim of $6,480 is within typical range ($4,296 - $14,260, median $7,470).",
+     "Vehicle claim of $45,360 is within typical range ($28,316 - $59,526, median $44,010).",
+     "Total claim amount of $64,800 is within typical range ($39,784 - $84,064, median $60,750)."
+    ],
+    "verdict": "ok",
+    "notes": "Claim amounts are consistent with benchmarks for a multi-vehicle collision resulting in a total loss. No components are inflated.",
+    "inflated_components": []
+   },
+   "fraud": {
+    "fraud_score": 0.758,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud returned a score of 0.758, falling in the uncertain band [0.24, 0.8] but exceeding the decision threshold of 0.599.",
+     "SHAP explanation shows primary risk drivers are insured_hobbies = 'cross-fit' (SHAP +3.107) and claim_to_premium_ratio = 59.72 (SHAP +0.302).",
+     "SHAP mitigating factors include incident_severity = 'Total Loss' (SHAP -0.619), collision_type = 'Side Collision' (SHAP -0.373), and number_of_vehicles_involved = 3 (SHAP -0.322).",
+     "find_similar_fraud_cases found 3 of 5 (60%) similar cases resulted in fraud outcomes (claims C0699, C0065, C0722), notably higher than the historical baseline of ~25%.",
+     "Intake forwarded 0 red flags; under DOC-3, no police report is required since the injury claim of $12,960 is under the $15,000 threshold; third-party bodily_injuries (2) aligns with DEF-2."
+    ],
+    "confidence": "medium",
+    "notes": "While the model fraud score is elevated at 0.758 and nearest-neighbor fraud rate is 60%, the classifier falls in the uncertain band with heavy weighting from insured hobby. In addition, crash circumstances provide mitigating evidence and Intake noted zero validation errors. An investigation is warranted before payment approval.",
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "claim_to_premium_ratio = 59.72 (SHAP +0.302)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "3 of 5 similar past claims were fraud (60% vs 25% baseline)"
+    ]
+   },
+   "policy": {
+    "notes": "Police report is not required under DOC-3 because injury_claim ($12,960) is below the $15,000 threshold.",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "evidence": [
+     "Claim filed 40 days after incident (2015-03-01 to 2015-04-10); per DOC-1, reporting between 31\u201360 days requires a written explanation for the delay before payment.",
+     "Per LIM-3, injury_claim of $12,960 exceeds the medical payments sub-limit of $12,000 by $960, which is not payable.",
+     "Per LIM-1, a $500 deductible applies to the claim.",
+     "Per LIM-2, vehicle_claim of $45,360 is within the actual cash value limit of $91,200.",
+     "Total payable amount after limits and deductible is $63,340 ($1,460 total not payable)."
+    ],
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (reported 40 days after incident, per DOC-1)"
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "payable_amount": 63340
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "confidence": "high",
+   "key_reasons": [
+    "Rule DOC-1 requires a written explanation for the 40-day delay in reporting before payment can be made.",
+    "Elevated fraud risk score of 0.758, with 60% of similar historical claims involving fraud.",
+    "Injury claim of $12,960 exceeds the $12,000 medical payments sub-limit under LIM-3 by $960.",
+    "Application of $500 deductible under LIM-1 adjusts total payable amount to $63,340."
+   ],
+   "rework_reason": "",
+   "rework_agent": "none",
+   "decision": "investigate",
+   "escalation_reason": "",
+   "explanation": "Claim C0340 is recommended for investigation due to an unresolved documentation requirement and an elevated fraud risk profile. The claim was reported 40 days after the collision, triggering rule DOC-1, which requires the insured to provide a written explanation for the reporting delay prior to payment. Additionally, the fraud screening returned an elevated score of 0.758, with the fraud model's main reasons highlighting the high claim-to-premium ratio and the fact that 60% of similar historical cases were fraudulent. Policy adjustments also apply under rule LIM-3, which caps the $12,960 bodily injury claim at the $12,000 medical payments sub-limit, and rule LIM-1, which applies a $500 deductible, adjusting the payable amount to $63,340. Although the physical damage amounts align with standard benchmarks for a multi-vehicle total loss, the claim must be investigated to clear the delay documentation and address the fraud risk indicators before funds are released."
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876376.164,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "anomalies": [],
+    "summary": "Claim C0340 involves a 2014 Audi A3 in a three-vehicle side collision on 01 March 2015 in Arlington, VA, resulting in a total loss, two third-party injuries, and property damage. The total claim of $64,800 accurately sums the vehicle ($45,360), injury ($12,960), and property ($6,480) components. All field validation checks passed with zero errors or warnings; no police report is required under DOC-3 as the injury claim does not exceed $15,000, and the claim is fully usable for subsequent assessment.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12873,
+   "cached_calls": 0,
+   "seconds": 48.22,
+   "error": null
+  },
+  {
+   "t": 1795876376.164,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876387.44,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $12,960 is within typical range ($3,922 - $14,900, median $7,120).",
+     "Property claim of $6,480 is within typical range ($4,296 - $14,260, median $7,470).",
+     "Vehicle claim of $45,360 is within typical range ($28,316 - $59,526, median $44,010).",
+     "Total claim amount of $64,800 is within typical range ($39,784 - $84,064, median $60,750)."
+    ],
+    "verdict": "ok",
+    "notes": "Claim amounts are consistent with benchmarks for a multi-vehicle collision resulting in a total loss. No components are inflated.",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4683,
+   "cached_calls": 0,
+   "seconds": 11.27,
+   "error": null
+  },
+  {
+   "t": 1795876401.558,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.758,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud returned a score of 0.758, falling in the uncertain band [0.24, 0.8] but exceeding the decision threshold of 0.599.",
+     "SHAP explanation shows primary risk drivers are insured_hobbies = 'cross-fit' (SHAP +3.107) and claim_to_premium_ratio = 59.72 (SHAP +0.302).",
+     "SHAP mitigating factors include incident_severity = 'Total Loss' (SHAP -0.619), collision_type = 'Side Collision' (SHAP -0.373), and number_of_vehicles_involved = 3 (SHAP -0.322).",
+     "find_similar_fraud_cases found 3 of 5 (60%) similar cases resulted in fraud outcomes (claims C0699, C0065, C0722), notably higher than the historical baseline of ~25%.",
+     "Intake forwarded 0 red flags; under DOC-3, no police report is required since the injury claim of $12,960 is under the $15,000 threshold; third-party bodily_injuries (2) aligns with DEF-2."
+    ],
+    "confidence": "medium",
+    "notes": "While the model fraud score is elevated at 0.758 and nearest-neighbor fraud rate is 60%, the classifier falls in the uncertain band with heavy weighting from insured hobby. In addition, crash circumstances provide mitigating evidence and Intake noted zero validation errors. An investigation is warranted before payment approval.",
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "claim_to_premium_ratio = 59.72 (SHAP +0.302)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "3 of 5 similar past claims were fraud (60% vs 25% baseline)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "k": 5,
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8725,
+   "cached_calls": 0,
+   "seconds": 25.38,
+   "error": null
+  },
+  {
+   "t": 1795876392.931,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Police report is not required under DOC-3 because injury_claim ($12,960) is below the $15,000 threshold.",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "evidence": [
+     "Claim filed 40 days after incident (2015-03-01 to 2015-04-10); per DOC-1, reporting between 31\u201360 days requires a written explanation for the delay before payment.",
+     "Per LIM-3, injury_claim of $12,960 exceeds the medical payments sub-limit of $12,000 by $960, which is not payable.",
+     "Per LIM-1, a $500 deductible applies to the claim.",
+     "Per LIM-2, vehicle_claim of $45,360 is within the actual cash value limit of $91,200.",
+     "Total payable amount after limits and deductible is $63,340 ($1,460 total not payable)."
+    ],
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (reported 40 days after incident, per DOC-1)"
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "payable_amount": 63340
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "claim filing deadline timely notice late reporting days"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required bodily injury property damage DOC-3"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9036,
+   "cached_calls": 0,
+   "seconds": 16.74,
+   "error": null
+  },
+  {
+   "t": 1795876401.56,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876416.198,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "confidence": "high",
+    "key_reasons": [
+     "Rule DOC-1 requires a written explanation for the 40-day delay in reporting before payment can be made.",
+     "Elevated fraud risk score of 0.758, with 60% of similar historical claims involving fraud.",
+     "Injury claim of $12,960 exceeds the $12,000 medical payments sub-limit under LIM-3 by $960.",
+     "Application of $500 deductible under LIM-1 adjusts total payable amount to $63,340."
+    ],
+    "rework_reason": "",
+    "rework_agent": "none",
+    "decision": "investigate",
+    "escalation_reason": "",
+    "explanation": "Claim C0340 is recommended for investigation due to an unresolved documentation requirement and an elevated fraud risk profile. The claim was reported 40 days after the collision, triggering rule DOC-1, which requires the insured to provide a written explanation for the reporting delay prior to payment. Additionally, the fraud screening returned an elevated score of 0.758, with the fraud model's main reasons highlighting the high claim-to-premium ratio and the fact that 60% of similar historical cases were fraudulent. Policy adjustments also apply under rule LIM-3, which caps the $12,960 bodily injury claim at the $12,000 medical payments sub-limit, and rule LIM-1, which applies a $500 deductible, adjusting the payable amount to $63,340. Although the physical damage amounts align with standard benchmarks for a multi-vehicle total loss, the claim must be investigated to clear the delay documentation and address the fraud risk indicators before funds are released."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4197,
+   "cached_calls": 0,
+   "seconds": 14.63,
+   "error": null
+  },
+  {
+   "t": 1795876416.201,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876416.202,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

@@ -1,0 +1,374 @@
+{
+ "claim_id": "C0514",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 34.7,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 12664,
+  "cached_calls": 10,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0514 is referred for an investigation in accordance with rule DEC-1 because the Fraud specialist returned a verdict of concern. The statistical fraud model produced a score of 0.574 in the uncertain band, which was corroborated by 4 of 5 similar historical cases involving confirmed fraud. The fraud model's main factors increasing risk included the insured's listed hobby and tenure. Intake, Policy, and Damage reviews found no documentation gaps or inflated costs, with amounts aligning with typical benchmarks for single-vehicle total losses subject to a $2,000 deductible under LIM-1. Because rule DEC-1 mandates an investigation whenever the fraud assessment indicates concern, payment of the potential $58,600 claim must be paused pending SIU review.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0514 involves a single-vehicle collision on January 9, 2015 in Arlington, NY, where the insured's 2001 Honda Civic sustained total loss damage. An ambulance was dispatched, but no third-party bodily injuries or property damage occurred per policy DEF-2, and police presence was not required under DOC-3 as the injury claim of $5,050 does not exceed $15,000. The claim was timely filed on January 15, 2015 for a total of $60,600 ($45,450 vehicle, $10,100 property, and $5,050 injury), and all intake data validation checks passed with zero errors.",
+   "anomalies": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claim amounts are consistent with historical benchmarks for single vehicle total loss incidents.",
+    "evidence": [
+     "Typical range check against 92 past Single Vehicle Collision / Total Loss claims shows all components are within typical (10th-90th percentile) ranges.",
+     "Injury claim of $5,050 falls within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $10,100 falls within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $45,450 falls within typical range ($32,774 to $56,952; median $45,295).",
+     "Total claim amount of $60,600 is within typical range ($45,010 to $81,232; median $60,520) with only a 0.1% deviation from the median."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "months_as_customer = 479 (SHAP +0.644)",
+     "4 of 5 similar past cases were fraudulent (80% vs 25% baseline)",
+     "age = 60 (SHAP -0.744)"
+    ],
+    "fraud_score": 0.574,
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.574 (uncertain band [0.24, 0.8]), which is below the decision threshold of 0.599.",
+     "Per the verdict rule, a claim with a score in the uncertain band below threshold warrants a verdict of 'concern' if there is independent corroboration where a majority of similar past cases were fraud (3 or more of 5).",
+     "find_similar_fraud_cases found that 4 of 5 (80%) most similar past cases were fraud (claims C0683, C0064, C0620, C0445), substantially higher than the 25% historical baseline rate.",
+     "explain_fraud_score showed primary risk-increasing factor as insured_hobbies=cross-fit (SHAP +3.107) and months_as_customer=479 (SHAP +0.644), counterbalanced by age=60 (SHAP -0.744) and incident_severity=Total Loss (SHAP -0.619)."
+    ],
+    "verdict": "concern",
+    "notes": "Claim C0514 falls into the uncertain band (0.574 vs threshold 0.599). Independent corroboration via similar case matching (4 of 5 fraud cases) satisfies the rule requirement for a concern verdict.",
+    "risk_level": "medium"
+   },
+   "policy": {
+    "documentation_required": [],
+    "notes": "Claim C0514 meets all policy conditions and limit checks. No further documentation or appraisal is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 58600,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $45,450 is within the actual cash value limit of $53,644 (LIM-2).",
+     "Injury claim of $5,050 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $60,600 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies, leaving a payable amount of $58,600 (LIM-1).",
+     "The claim was filed 6 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Because the injury claim of $5,050 does not exceed $15,000, no police report is required under DOC-3."
+    ]
+   }
+  },
+  "supervisor": {
+   "decision": "investigate",
+   "confidence": "high",
+   "rework_reason": "",
+   "explanation": "Claim C0514 is referred for an investigation in accordance with rule DEC-1 because the Fraud specialist returned a verdict of concern. The statistical fraud model produced a score of 0.574 in the uncertain band, which was corroborated by 4 of 5 similar historical cases involving confirmed fraud. The fraud model's main factors increasing risk included the insured's listed hobby and tenure. Intake, Policy, and Damage reviews found no documentation gaps or inflated costs, with amounts aligning with typical benchmarks for single-vehicle total losses subject to a $2,000 deductible under LIM-1. Because rule DEC-1 mandates an investigation whenever the fraud assessment indicates concern, payment of the potential $58,600 claim must be paused pending SIU review.",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Fraud specialist issued a verdict of concern following a fraud score of 0.574 in the uncertain band corroborated by 4 of 5 similar past claims being fraudulent.",
+    "Rule DEC-1 requires a claim to be referred for investigation whenever the Fraud agent's verdict is concern.",
+    "Intake, Policy, and Damage reviews satisfied all limit checks (LIM-1, LIM-2, LIM-3) and benchmarks, but final disposition requires investigator clearance."
+   ],
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879100.124,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0514 involves a single-vehicle collision on January 9, 2015 in Arlington, NY, where the insured's 2001 Honda Civic sustained total loss damage. An ambulance was dispatched, but no third-party bodily injuries or property damage occurred per policy DEF-2, and police presence was not required under DOC-3 as the injury claim of $5,050 does not exceed $15,000. The claim was timely filed on January 15, 2015 for a total of $60,600 ($45,450 vehicle, $10,100 property, and $5,050 injury), and all intake data validation checks passed with zero errors.",
+    "anomalies": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "collision_type",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.28,
+   "error": null
+  },
+  {
+   "t": 1795879100.124,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879100.396,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claim amounts are consistent with historical benchmarks for single vehicle total loss incidents.",
+    "evidence": [
+     "Typical range check against 92 past Single Vehicle Collision / Total Loss claims shows all components are within typical (10th-90th percentile) ranges.",
+     "Injury claim of $5,050 falls within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $10,100 falls within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $45,450 falls within typical range ($32,774 to $56,952; median $45,295).",
+     "Total claim amount of $60,600 is within typical range ($45,010 to $81,232; median $60,520) with only a 0.1% deviation from the median."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.24,
+   "error": null
+  },
+  {
+   "t": 1795879120.606,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "months_as_customer = 479 (SHAP +0.644)",
+     "4 of 5 similar past cases were fraudulent (80% vs 25% baseline)",
+     "age = 60 (SHAP -0.744)"
+    ],
+    "fraud_score": 0.574,
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.574 (uncertain band [0.24, 0.8]), which is below the decision threshold of 0.599.",
+     "Per the verdict rule, a claim with a score in the uncertain band below threshold warrants a verdict of 'concern' if there is independent corroboration where a majority of similar past cases were fraud (3 or more of 5).",
+     "find_similar_fraud_cases found that 4 of 5 (80%) most similar past cases were fraud (claims C0683, C0064, C0620, C0445), substantially higher than the 25% historical baseline rate.",
+     "explain_fraud_score showed primary risk-increasing factor as insured_hobbies=cross-fit (SHAP +3.107) and months_as_customer=479 (SHAP +0.644), counterbalanced by age=60 (SHAP -0.744) and incident_severity=Total Loss (SHAP -0.619)."
+    ],
+    "verdict": "concern",
+    "notes": "Claim C0514 falls into the uncertain band (0.574 vs threshold 0.599). Independent corroboration via similar case matching (4 of 5 fraud cases) satisfies the rule requirement for a concern verdict.",
+    "risk_level": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8525,
+   "cached_calls": 0,
+   "seconds": 20.29,
+   "error": null
+  },
+  {
+   "t": 1795879100.92,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "notes": "Claim C0514 meets all policy conditions and limit checks. No further documentation or appraisal is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 58600,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $45,450 is within the actual cash value limit of $53,644 (LIM-2).",
+     "Injury claim of $5,050 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $60,600 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies, leaving a payable amount of $58,600 (LIM-1).",
+     "The claim was filed 6 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Because the injury claim of $5,050 does not exceed $15,000, no police report is required under DOC-3."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "single vehicle collision police report property claim documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property claim coverage personal property total loss deadline review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.52,
+   "error": null
+  },
+  {
+   "t": 1795879120.608,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795879134.501,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "investigate",
+    "confidence": "high",
+    "rework_reason": "",
+    "explanation": "Claim C0514 is referred for an investigation in accordance with rule DEC-1 because the Fraud specialist returned a verdict of concern. The statistical fraud model produced a score of 0.574 in the uncertain band, which was corroborated by 4 of 5 similar historical cases involving confirmed fraud. The fraud model's main factors increasing risk included the insured's listed hobby and tenure. Intake, Policy, and Damage reviews found no documentation gaps or inflated costs, with amounts aligning with typical benchmarks for single-vehicle total losses subject to a $2,000 deductible under LIM-1. Because rule DEC-1 mandates an investigation whenever the fraud assessment indicates concern, payment of the potential $58,600 claim must be paused pending SIU review.",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Fraud specialist issued a verdict of concern following a fraud score of 0.574 in the uncertain band corroborated by 4 of 5 similar past claims being fraudulent.",
+     "Rule DEC-1 requires a claim to be referred for investigation whenever the Fraud agent's verdict is concern.",
+     "Intake, Policy, and Damage reviews satisfied all limit checks (LIM-1, LIM-2, LIM-3) and benchmarks, but final disposition requires investigator clearance."
+    ],
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4139,
+   "cached_calls": 0,
+   "seconds": 13.89,
+   "error": null
+  },
+  {
+   "t": 1795879134.502,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879134.504,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

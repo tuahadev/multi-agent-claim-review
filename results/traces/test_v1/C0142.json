@@ -1,0 +1,631 @@
+{
+ "claim_id": "C0142",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 134.0,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 19,
+  "tokens": 60100,
+  "cached_calls": 0,
+  "tool_calls": 12,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0142 involves a parked car minor damage incident where claimed amounts appear notably inflated relative to peer benchmarks, warranting an investigation under guideline DEC-1. Specifically, the injury claim of $1,890 exceeds the expected range of $378 to $1,221 by 188.5% and surpasses all similar peer claims, while the total claim amount of $8,190 exceeds the normal upper bound of $7,229. The claim is contractually covered and timely filed under DOC-1, fully complying with policy limits under LIM-1 through LIM-4, and the fraud model evaluated the risk as low with a score of 0.165. However, because cost benchmarks are elevated for a minor parked car incident involving two claimed injuries, an adjuster should review the medical documentation and damage itemization before approving payment.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0142 was filed on 10 March 2015 for a minor-damage parked car incident involving a 2013 Chevrolet Silverado that occurred on 27 February 2015 in Northbend, SC. The insured claims $8,190 in total ($5,040 vehicle, $1,890 injury, and $1,260 property), with 2 third-party bodily injuries and 1 witness noted. No authorities were contacted at the scene, but a police report is available, and the policy (250/500 limits, $1,000 deductible) has been in good standing since June 2006.",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "collision_type",
+     "reason": "For a Parked Car incident type, an unknown collision type is expected as no direct vehicle-to-vehicle collision trajectory was recorded.",
+     "classification": "expected"
+    },
+    {
+     "reason": "Third-party property damage status (DEF-2) was recorded as unknown due to missing information at intake, which is a recording omission with no direct impact on claim assessment.",
+     "value": "unknown",
+     "field": "property_damage",
+     "classification": "data_error"
+    }
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "typical_range_deviation: injury_claim ($1,890) is above the typical range of $378\u2013$1,221 (median $655, +188.5% deviation) for Parked Car / Minor Damage incidents.",
+     "typical_range_deviation: total_claim_amount ($8,190) is above the typical range of $2,640\u2013$7,229 (median $5,250, +56.0% deviation).",
+     "typical_range_deviation: vehicle_claim ($5,040) and property_claim ($1,260) fall within their typical ranges ($1,716\u2013$5,288 and $309\u2013$1,382, respectively).",
+     "find_similar_claims: injury_claim ($1,890) exceeds all 5 nearest similar claims (median $590, maximum $1,300 in C0157).",
+     "find_similar_claims: total_claim_amount ($8,190) exceeds all 5 nearest similar claims (median $6,490, maximum $7,280 in C0013)."
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Re-checked damage benchmarks in light of Policy and Fraud agent findings. Policy Agent verified coverage, policy limits, and documentation compliance (DOC-1, LIM-1 through LIM-4), and Fraud Agent confirmed low fraud risk (score 0.165). Neither contradicts the damage finding: while the claim is covered and not flagged for fraud, the injury component ($1,890 vs. median $655, max similar $1,300) and total claim amount ($8,190 vs. median $5,250, max similar $7,280) are notably inflated for a minor-damage parked car incident. The findings are compatible, and the verdict of concern is maintained.",
+    "challenge_response": "held_compatible",
+    "inflated_components": [
+     "injury_claim",
+     "total_claim_amount"
+    ]
+   },
+   "fraud": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Classifier fraud score is 0.165, firmly within the 'low' risk band (threshold < 0.24, decision threshold 0.599).",
+     "No red flags were forwarded by Intake for claim C0142.",
+     "Insured tenure is 122 months (over 10 years) with policy bound 3,193 days prior to the incident date.",
+     "Claimed amounts are $1,890 (injury), $1,260 (property), and $5,040 (vehicle), totaling $8,190 for a 2013 Chevrolet Silverado."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "fraud_score": 0.165,
+    "notes": "Re-evaluated the claim in light of the Damage Agent's concern regarding elevated injury ($1,890) and total ($8,190) claim amounts relative to typical minor damage parked car baselines. From a fraud risk perspective, the fraud score remains low at 0.165 with reliable low-band guidance and no intake red flags. Elevated injury or repair costs relate to claim sizing and damage documentation rather than fraud. The two findings are compatible as they address distinct aspects of the claim (fraud likelihood vs. damage valuation).",
+    "key_factors": [
+     "Low fraud score of 0.165 (low risk band)",
+     "Tenure of 122 months / 3,193 days policy-to-incident",
+     "Absence of intake red flags"
+    ]
+   },
+   "policy": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "notes": "Re-checked policy coverage, limits, and documentation rules following the Damage Agent's concern regarding elevated injury and total amounts relative to historical peers. The claim meets all contractual policy requirements: it was reported within 11 days (DOC-1), satisfies documentation requirements (DOC-3), and all claim amounts fall well within their contractual limits (LIM-1, LIM-2, LIM-3, LIM-4). The Damage Agent's assessment addresses statistical cost benchmarking, whereas Policy evaluates contractual coverage and limits; both findings are compatible.",
+    "confidence": "high",
+    "payable_amount": 7190,
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Filing timely: claim filed 11 days after incident (2015-02-27 to 2015-03-10), compliant with DOC-1 (<30 days).",
+     "Vehicle claim of $5,040 is well within the vehicle ACV cap of $87,552 under LIM-2; no independent appraisal required.",
+     "Injury claim of $1,890 is within the $16,000 medical payments sub-limit under LIM-3 (policy CSL 250/500) and below the $15,000 threshold of DOC-3; police report is available.",
+     "Total exposure ($8,190) is well within policy CSL limits under LIM-4.",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $7,190."
+    ],
+    "verdict": "ok",
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Total claim amount of $8,190 exceeds the typical benchmark range of $2,640 to $7,229 for minor-damage parked car incidents.",
+    "Injury claim of $1,890 exceeds the expected peer range of $378 to $1,221 (a +188.5% deviation from the $655 median) and all five nearest comparable claims.",
+    "Contractual requirements and limits under DOC-1, DOC-3, and LIM-1 through LIM-4 are satisfied with low fraud risk (score 0.165), but inflated damage components require claims review under DEC-1."
+   ],
+   "explanation": "Claim C0142 involves a parked car minor damage incident where claimed amounts appear notably inflated relative to peer benchmarks, warranting an investigation under guideline DEC-1. Specifically, the injury claim of $1,890 exceeds the expected range of $378 to $1,221 by 188.5% and surpasses all similar peer claims, while the total claim amount of $8,190 exceeds the normal upper bound of $7,229. The claim is contractually covered and timely filed under DOC-1, fully complying with policy limits under LIM-1 through LIM-4, and the fraud model evaluated the risk as low with a score of 0.165. However, because cost benchmarks are elevated for a minor parked car incident involving two claimed injuries, an adjuster should review the medical documentation and damage itemization before approving payment.",
+   "confidence": "high",
+   "decision": "investigate",
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "rework_reason": ""
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "damage": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "damage": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795865183.163,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0142 was filed on 10 March 2015 for a minor-damage parked car incident involving a 2013 Chevrolet Silverado that occurred on 27 February 2015 in Northbend, SC. The insured claims $8,190 in total ($5,040 vehicle, $1,890 injury, and $1,260 property), with 2 third-party bodily injuries and 1 witness noted. No authorities were contacted at the scene, but a police report is available, and the policy (250/500 limits, $1,000 deductible) has been in good standing since June 2006.",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "collision_type",
+      "reason": "For a Parked Car incident type, an unknown collision type is expected as no direct vehicle-to-vehicle collision trajectory was recorded.",
+      "classification": "expected"
+     },
+     {
+      "reason": "Third-party property damage status (DEF-2) was recorded as unknown due to missing information at intake, which is a recording omission with no direct impact on claim assessment.",
+      "value": "unknown",
+      "field": "property_damage",
+      "classification": "data_error"
+     }
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Parked Car",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10976,
+   "cached_calls": 0,
+   "seconds": 35.27,
+   "error": null
+  },
+  {
+   "t": 1795865183.163,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865202.559,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [
+     "injury_claim",
+     "total_claim_amount"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation: injury_claim ($1,890) is above the typical range of $378\u2013$1,221 (median $655, +188.5% deviation) for Parked Car / Minor Damage incidents.",
+     "typical_range_deviation: total_claim_amount ($8,190) is above the typical range of $2,640\u2013$7,229 (median $5,250, +56.0% deviation).",
+     "typical_range_deviation: vehicle_claim ($5,040) and property_claim ($1,260) fall within their typical ranges ($1,716\u2013$5,288 and $309\u2013$1,382, respectively).",
+     "find_similar_claims: injury_claim ($1,890) exceeds all 5 nearest similar claims (median $590, maximum $1,300 in C0157).",
+     "find_similar_claims: total_claim_amount ($8,190) exceeds all 5 nearest similar claims (median $6,490, maximum $7,280 in C0013)."
+    ],
+    "notes": "Claim C0142 exhibits inflated injury claim and overall total claim amounts relative to typical baseline and closely matched historical claims for minor damage parked car incidents. Further review of injury documentation is recommended.",
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8306,
+   "cached_calls": 0,
+   "seconds": 19.39,
+   "error": null
+  },
+  {
+   "t": 1795865193.111,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "notes": "Fraud classifier indicates low risk, consistent with the claim profile and lack of intake red flags. No further fraud investigation required.",
+    "evidence": [
+     "Classifier fraud score is 0.165, which falls within the 'low' risk band (threshold < 0.24).",
+     "Intake forwarded no red flags for claim C0142.",
+     "Tenure is 122 months with policy bound 3,193 days prior to the incident date.",
+     "Total claim amount is $8,190 with minor damage severity."
+    ],
+    "verdict": "ok",
+    "fraud_score": 0.165,
+    "confidence": "high",
+    "key_factors": [
+     "Fraud score 0.165 (low band)",
+     "No red flags from Intake",
+     "Long policyholder tenure (122 months)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4570,
+   "cached_calls": 0,
+   "seconds": 9.92,
+   "error": null
+  },
+  {
+   "t": 1795865214.309,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0142 is covered, meets all policy limits and documentation requirements, and is approved for payment of $7,190 after applying the $1,000 deductible.",
+    "evidence": [
+     "Filing timely: reported 11 days after incident (2015-02-27 to 2015-03-10), compliant with DOC-1 (<30 days).",
+     "Vehicle claim of $5,040 is well within the ACV cap of $87,552 (LIM-2); no appraisal required.",
+     "Injury claim of $1,890 is well within the medical payments sub-limit of $16,000 (LIM-3) and below the $15,000 threshold of DOC-3; police report is available.",
+     "Total exposure ($8,190) is well within policy CSL limits of 250/500 under LIM-4.",
+     "Deductible of $1,000 applied under LIM-1, leaving payable amount of $7,190."
+    ],
+    "confidence": "high",
+    "documentation_required": [],
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "payable_amount": 7190
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "bodily injury documentation medical records third-party liability"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline reporting time limit documentation required"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8714,
+   "cached_calls": 0,
+   "seconds": 31.1,
+   "error": null
+  },
+  {
+   "t": 1795865214.313,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795865233.587,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "notes": "Re-checked policy coverage, limits, and documentation rules following the Damage Agent's concern regarding elevated injury and total amounts relative to historical peers. The claim meets all contractual policy requirements: it was reported within 11 days (DOC-1), satisfies documentation requirements (DOC-3), and all claim amounts fall well within their contractual limits (LIM-1, LIM-2, LIM-3, LIM-4). The Damage Agent's assessment addresses statistical cost benchmarking, whereas Policy evaluates contractual coverage and limits; both findings are compatible.",
+    "confidence": "high",
+    "payable_amount": 7190,
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Filing timely: claim filed 11 days after incident (2015-02-27 to 2015-03-10), compliant with DOC-1 (<30 days).",
+     "Vehicle claim of $5,040 is well within the vehicle ACV cap of $87,552 under LIM-2; no independent appraisal required.",
+     "Injury claim of $1,890 is within the $16,000 medical payments sub-limit under LIM-3 (policy CSL 250/500) and below the $15,000 threshold of DOC-3; police report is available.",
+     "Total exposure ($8,190) is well within policy CSL limits under LIM-4.",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $7,190."
+    ],
+    "verdict": "ok",
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury documentation medical records"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 11364,
+   "cached_calls": 0,
+   "seconds": 19.27,
+   "error": null
+  },
+  {
+   "t": 1795865248.28,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "typical_range_deviation: injury_claim ($1,890) is above the typical range of $378\u2013$1,221 (median $655, +188.5% deviation) for Parked Car / Minor Damage incidents.",
+     "typical_range_deviation: total_claim_amount ($8,190) is above the typical range of $2,640\u2013$7,229 (median $5,250, +56.0% deviation).",
+     "typical_range_deviation: vehicle_claim ($5,040) and property_claim ($1,260) fall within their typical ranges ($1,716\u2013$5,288 and $309\u2013$1,382, respectively).",
+     "find_similar_claims: injury_claim ($1,890) exceeds all 5 nearest similar claims (median $590, maximum $1,300 in C0157).",
+     "find_similar_claims: total_claim_amount ($8,190) exceeds all 5 nearest similar claims (median $6,490, maximum $7,280 in C0013)."
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Re-checked damage benchmarks in light of Policy and Fraud agent findings. Policy Agent verified coverage, policy limits, and documentation compliance (DOC-1, LIM-1 through LIM-4), and Fraud Agent confirmed low fraud risk (score 0.165). Neither contradicts the damage finding: while the claim is covered and not flagged for fraud, the injury component ($1,890 vs. median $655, max similar $1,300) and total claim amount ($8,190 vs. median $5,250, max similar $7,280) are notably inflated for a minor-damage parked car incident. The findings are compatible, and the verdict of concern is maintained.",
+    "challenge_response": "held_compatible",
+    "inflated_components": [
+     "injury_claim",
+     "total_claim_amount"
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4354,
+   "cached_calls": 0,
+   "seconds": 14.69,
+   "error": null
+  },
+  {
+   "t": 1795865269.266,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Classifier fraud score is 0.165, firmly within the 'low' risk band (threshold < 0.24, decision threshold 0.599).",
+     "No red flags were forwarded by Intake for claim C0142.",
+     "Insured tenure is 122 months (over 10 years) with policy bound 3,193 days prior to the incident date.",
+     "Claimed amounts are $1,890 (injury), $1,260 (property), and $5,040 (vehicle), totaling $8,190 for a 2013 Chevrolet Silverado."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "fraud_score": 0.165,
+    "notes": "Re-evaluated the claim in light of the Damage Agent's concern regarding elevated injury ($1,890) and total ($8,190) claim amounts relative to typical minor damage parked car baselines. From a fraud risk perspective, the fraud score remains low at 0.165 with reliable low-band guidance and no intake red flags. Elevated injury or repair costs relate to claim sizing and damage documentation rather than fraud. The two findings are compatible as they address distinct aspects of the claim (fraud likelihood vs. damage valuation).",
+    "key_factors": [
+     "Low fraud score of 0.165 (low risk band)",
+     "Tenure of 122 months / 3,193 days policy-to-incident",
+     "Absence of intake red flags"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0142"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7525,
+   "cached_calls": 0,
+   "seconds": 20.98,
+   "error": null
+  },
+  {
+   "t": 1795865269.266,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "damage": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "damage": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795865269.268,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865281.747,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Total claim amount of $8,190 exceeds the typical benchmark range of $2,640 to $7,229 for minor-damage parked car incidents.",
+     "Injury claim of $1,890 exceeds the expected peer range of $378 to $1,221 (a +188.5% deviation from the $655 median) and all five nearest comparable claims.",
+     "Contractual requirements and limits under DOC-1, DOC-3, and LIM-1 through LIM-4 are satisfied with low fraud risk (score 0.165), but inflated damage components require claims review under DEC-1."
+    ],
+    "explanation": "Claim C0142 involves a parked car minor damage incident where claimed amounts appear notably inflated relative to peer benchmarks, warranting an investigation under guideline DEC-1. Specifically, the injury claim of $1,890 exceeds the expected range of $378 to $1,221 by 188.5% and surpasses all similar peer claims, while the total claim amount of $8,190 exceeds the normal upper bound of $7,229. The claim is contractually covered and timely filed under DOC-1, fully complying with policy limits under LIM-1 through LIM-4, and the fraud model evaluated the risk as low with a score of 0.165. However, because cost benchmarks are elevated for a minor parked car incident involving two claimed injuries, an adjuster should review the medical documentation and damage itemization before approving payment.",
+    "confidence": "high",
+    "decision": "investigate",
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4291,
+   "cached_calls": 0,
+   "seconds": 12.48,
+   "error": null
+  },
+  {
+   "t": 1795865281.748,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865281.75,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

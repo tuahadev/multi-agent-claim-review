@@ -1,0 +1,438 @@
+{
+ "why_chosen": "Intake crashed and rework recovered it, but the claim is a missed fraud (all signals looked clean)",
+ "claim_id": "C0294",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [
+  {
+   "agent": "intake",
+   "reason": "The intake report errored out and is unavailable; the intake agent must generate the intake report and verify the initial loss details and filing consistency.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  }
+ ],
+ "seconds": 182.4,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 7,
+  "llm_calls": 14,
+  "tokens": 42484,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 1
+ },
+ "explanation": "Claim C0294 is approved for payment in the net amount of $52,900 after applying the $500 policy deductible pursuant to rule LIM-1. The loss was reported promptly 4 days post-incident with an official police report available, satisfying documentation rules DOC-1 and DOC-3. All claimed amounts\u2014$42,720 for vehicle damage, $5,340 for property damage, and $5,340 for bodily injury\u2014fall within the policy limits under LIM-2, LIM-3, and LIM-4, and are consistent with standard benchmark ranges. Furthermore, the fraud evaluation indicates low risk with a score of 0.087, corroborated by the insured's 156-month tenure and the presence of two independent witnesses.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0294 involves a four-vehicle rear collision in Columbus, NC on January 16, 2015, resulting in minor damage to the insured's 2010 Honda Civic and one third-party bodily injury. The claim was filed four days later on January 20, 2015, under an Indiana policy bound on February 9, 1993, with 250/500 liability limits and a $500 deductible. The total claim amount is $53,400 ($42,720 vehicle, $5,340 property, and $5,340 injury), and a police report is confirmed available.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "reason": "Third-party property damage status is recorded as 'unknown', which is routine and expected for multi-vehicle collisions (occurring in 36% of past multi-vehicle collision claims per reference data under DEF-2).",
+     "classification": "expected",
+     "field": "property_damage",
+     "value": "unknown"
+    }
+   ],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation: All claim components are within typical ranges (10th-90th percentiles) for Multi-vehicle Collision / Minor Damage (based on 89 reference claims).",
+     "injury_claim of $5,340 is within typical range [$4,820, $14,484] (median $8,340, -36.0% deviation).",
+     "property_claim of $5,340 is within typical range [$4,386, $13,520] (median $7,850, -32.0% deviation).",
+     "vehicle_claim of $42,720 is within typical range [$28,084, $59,678] (median $44,720, -4.5% deviation).",
+     "total_claim_amount of $53,400 is within typical range [$39,504, $84,604] (median $63,300, -15.6% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and consistent with typical minor damage multi-vehicle collision benchmarks.",
+    "confidence": "high"
+   },
+   "fraud": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.087, falling firmly in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Insured has a long-standing tenure of 156 months (policy bound 1993-02-09, 8011 days before incident).",
+     "Claim reported promptly 4 days post-incident (filed 2015-01-20) with police report available (police_report_available = YES) and 2 witnesses present.",
+     "Bodily injuries recorded as 1 third party per policy DEF-2, consistent with the injury claim of $5,340."
+    ],
+    "notes": "Classifier indicates minimal fraud risk (score 0.087). No red flags identified.",
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "fraud_score": 0.087,
+    "key_factors": [
+     "Fraud score of 0.087 in low band",
+     "Long customer tenure of 156 months (8011 days policy-to-incident)",
+     "Presence of police report and 2 witnesses"
+    ]
+   },
+   "policy": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "notes": "Claim C0294 is fully covered, complies with all policy documentation requirements, and is within all coverage limits.",
+    "documentation_required": [],
+    "payable_amount": 52900,
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 4 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Police report is available, satisfying DOC-3 (injury claim of $5,340 is also below the $15,000 threshold).",
+     "Vehicle claim of $42,720 is within the actual cash value cap of $77,460 (LIM-2).",
+     "Injury claim of $5,340 is within the medical payments sub-limit of $16,000 (LIM-3).",
+     "Total exposure of $53,400 is well within the 250/500 policy liability limits (LIM-4/LIM-5).",
+     "$500 deductible applied under LIM-1, yielding a payable amount of $52,900; no independent appraisal needed."
+    ],
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "rework_reason": "",
+   "key_reasons": [
+    "Policy coverage is confirmed and all documentation rules (DOC-1, DOC-3) are fully satisfied with an official police report available.",
+    "All claimed amounts fall within policy sub-limits (LIM-2, LIM-3, LIM-4) and align with historical benchmark cost distributions.",
+    "Fraud assessment returned a low risk score of 0.087, supported by 156 months of customer tenure and two independent witnesses.",
+    "Net payable amount of $52,900 is accurately calculated after applying the $500 deductible under rule LIM-1."
+   ],
+   "decision": "approve",
+   "explanation": "Claim C0294 is approved for payment in the net amount of $52,900 after applying the $500 policy deductible pursuant to rule LIM-1. The loss was reported promptly 4 days post-incident with an official police report available, satisfying documentation rules DOC-1 and DOC-3. All claimed amounts\u2014$42,720 for vehicle damage, $5,340 for property damage, and $5,340 for bodily injury\u2014fall within the policy limits under LIM-2, LIM-3, and LIM-4, and are consistent with standard benchmark ranges. Furthermore, the fraud evaluation indicates low risk with a score of 0.087, corroborated by the insured's 156-month tenure and the presence of two independent witnesses.",
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795865398.467,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": false,
+   "output": null,
+   "tool_calls": [],
+   "llm_calls": 0,
+   "tokens": 0,
+   "cached_calls": 0,
+   "seconds": 1.24,
+   "error": "LLM call failed: RuntimeError: Cannot send a request, as the client has been closed."
+  },
+  {
+   "t": 1795865398.467,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake failed; continuing without it"
+   ]
+  },
+  {
+   "t": 1795865410.327,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation: All claim components are within typical ranges (10th-90th percentiles) for Multi-vehicle Collision / Minor Damage (based on 89 reference claims).",
+     "injury_claim of $5,340 is within typical range [$4,820, $14,484] (median $8,340, -36.0% deviation).",
+     "property_claim of $5,340 is within typical range [$4,386, $13,520] (median $7,850, -32.0% deviation).",
+     "vehicle_claim of $42,720 is within typical range [$28,084, $59,678] (median $44,720, -4.5% deviation).",
+     "total_claim_amount of $53,400 is within typical range [$39,504, $84,604] (median $63,300, -15.6% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and consistent with typical minor damage multi-vehicle collision benchmarks.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0294"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4175,
+   "cached_calls": 0,
+   "seconds": 11.85,
+   "error": null
+  },
+  {
+   "t": 1795865413.446,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.087, falling firmly in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Insured has a long-standing tenure of 156 months (policy bound 1993-02-09, 8011 days before incident).",
+     "Claim reported promptly 4 days post-incident (filed 2015-01-20) with police report available (police_report_available = YES) and 2 witnesses present.",
+     "Bodily injuries recorded as 1 third party per policy DEF-2, consistent with the injury claim of $5,340."
+    ],
+    "notes": "Classifier indicates minimal fraud risk (score 0.087). No red flags identified.",
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "fraud_score": 0.087,
+    "key_factors": [
+     "Fraud score of 0.087 in low band",
+     "Long customer tenure of 156 months (8011 days policy-to-incident)",
+     "Presence of police report and 2 witnesses"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0294"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4735,
+   "cached_calls": 0,
+   "seconds": 14.96,
+   "error": null
+  },
+  {
+   "t": 1795865476.531,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "notes": "Claim C0294 is fully covered, complies with all policy documentation requirements, and is within all coverage limits.",
+    "documentation_required": [],
+    "payable_amount": 52900,
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 4 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Police report is available, satisfying DOC-3 (injury claim of $5,340 is also below the $15,000 threshold).",
+     "Vehicle claim of $42,720 is within the actual cash value cap of $77,460 (LIM-2).",
+     "Injury claim of $5,340 is within the medical payments sub-limit of $16,000 (LIM-3).",
+     "Total exposure of $53,400 is well within the 250/500 policy liability limits (LIM-4/LIM-5).",
+     "$500 deductible applied under LIM-1, yielding a payable amount of $52,900; no independent appraisal needed."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0294"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party bodily injury property damage documentation multi-vehicle"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required collision police report witness filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10218,
+   "cached_calls": 0,
+   "seconds": 78.04,
+   "error": null
+  },
+  {
+   "t": 1795865476.532,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865521.602,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "decision": "investigate",
+    "rework_reason": "The intake report errored out and is unavailable; the intake agent must generate the intake report and verify the initial loss details and filing consistency.",
+    "confidence": "high",
+    "key_reasons": [
+     "Intake report failed to generate and is completely unavailable",
+     "Initial intake verification and loss reporting details cannot be confirmed without a complete intake report",
+     "Under DEC-1, claims with incomplete documentation cannot be approved and require further investigation"
+    ],
+    "recommend_escalation": false,
+    "rework_agent": "intake",
+    "explanation": "Claim C0294 involves a multi-vehicle rear collision with $53,400 in total claimed damages, including $42,720 for vehicle repairs, $5,340 for property damage, and $5,340 for bodily injury. Although the policy agent confirmed applicable limits under LIM-1 through LIM-4 and the fraud model assessed a low risk score of 0.087, the intake report failed to generate and is completely unavailable. Under policy DEC-1, approval requires complete documentation, which cannot be confirmed without the intake assessment. The claim is referred for investigation and rework by intake to ensure all initial claim filing details and documentation requirements are formally validated."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 6818,
+   "cached_calls": 0,
+   "seconds": 45.07,
+   "error": null
+  },
+  {
+   "t": 1795865521.602,
+   "type": "route",
+   "from": "supervisor",
+   "to": "rework",
+   "reasons": [
+    "supervisor asked intake to re-check: The intake report errored out and is unavailable; the intake agent must generate the intake report and verify the initial loss details and filing consistency."
+   ]
+  },
+  {
+   "t": 1795865568.703,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "rework",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0294 involves a four-vehicle rear collision in Columbus, NC on January 16, 2015, resulting in minor damage to the insured's 2010 Honda Civic and one third-party bodily injury. The claim was filed four days later on January 20, 2015, under an Indiana policy bound on February 9, 1993, with 250/500 liability limits and a $500 deductible. The total claim amount is $53,400 ($42,720 vehicle, $5,340 property, and $5,340 injury), and a police report is confirmed available.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "reason": "Third-party property damage status is recorded as 'unknown', which is routine and expected for multi-vehicle collisions (occurring in 36% of past multi-vehicle collision claims per reference data under DEF-2).",
+      "classification": "expected",
+      "field": "property_damage",
+      "value": "unknown"
+     }
+    ],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0294"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12844,
+   "cached_calls": 0,
+   "seconds": 47.1,
+   "error": null
+  },
+  {
+   "t": 1795865568.703,
+   "type": "rework",
+   "agent": "intake",
+   "reason": "The intake report errored out and is unavailable; the intake agent must generate the intake report and verify the initial loss details and filing consistency.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  },
+  {
+   "t": 1795865579.468,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "rework_reason": "",
+    "key_reasons": [
+     "Policy coverage is confirmed and all documentation rules (DOC-1, DOC-3) are fully satisfied with an official police report available.",
+     "All claimed amounts fall within policy sub-limits (LIM-2, LIM-3, LIM-4) and align with historical benchmark cost distributions.",
+     "Fraud assessment returned a low risk score of 0.087, supported by 156 months of customer tenure and two independent witnesses.",
+     "Net payable amount of $52,900 is accurately calculated after applying the $500 deductible under rule LIM-1."
+    ],
+    "decision": "approve",
+    "explanation": "Claim C0294 is approved for payment in the net amount of $52,900 after applying the $500 policy deductible pursuant to rule LIM-1. The loss was reported promptly 4 days post-incident with an official police report available, satisfying documentation rules DOC-1 and DOC-3. All claimed amounts\u2014$42,720 for vehicle damage, $5,340 for property damage, and $5,340 for bodily injury\u2014fall within the policy limits under LIM-2, LIM-3, and LIM-4, and are consistent with standard benchmark ranges. Furthermore, the fraud evaluation indicates low risk with a score of 0.087, corroborated by the insured's 156-month tenure and the presence of two independent witnesses.",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3694,
+   "cached_calls": 0,
+   "seconds": 10.76,
+   "error": null
+  },
+  {
+   "t": 1795865579.469,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865579.471,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

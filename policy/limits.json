@@ -1,0 +1,10 @@
+{
+  "_source": "Mirrors policy/policy_rules.md (LIM-*, DOC-*, COV-3). Keep the two in sync.",
+  "incident_year_default": 2015,
+  "vehicle_acv": {"base_value": 95000, "annual_depreciation": 0.04, "minimum": 5000, "appraisal_excess_ratio": 0.25},
+  "medical_sublimit": {"100/300": 12000, "250/500": 16000, "500/1000": 20000},
+  "injury_police_report_threshold": 15000,
+  "filing_deadline_days": 30,
+  "filing_hard_limit_days": 60,
+  "new_policy_review_days": 60
+}

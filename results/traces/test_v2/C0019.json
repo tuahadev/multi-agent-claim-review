@@ -1,0 +1,402 @@
+{
+ "claim_id": "C0019",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 39.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12778,
+  "cached_calls": 9,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0019 is approved for payment in the net amount of $58,400. The incident is a multi-vehicle side collision covered under Collision coverage (COV-2), and all claimed amounts are consistent with reference benchmarks for major damage. The claim was reported 19 days after the incident, satisfying timely filing rules without requiring a delay explanation (DOC-1). Furthermore, a police report is not required under DOC-3 because the $6,040 injury claim is well below the $15,000 threshold, and routine driver statements (DOC-4) do not hold up payment. Applying the $2,000 deductible (LIM-1) to the $60,400 total claimed leaves $58,400 payable.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage reflects third-party property damage; reference data indicates that 'unknown' occurs in 36.0% of multi-vehicle collisions, making it a routine omission that does not hinder claim assessment.",
+     "field": "property_damage"
+    }
+   ],
+   "summary": "Claim C0019 involves a 3-vehicle side collision on 2015-02-22 in Columbus, VA, resulting in major damage and 2 third-party bodily injuries, filed on 2015-03-13. The total claim is $60,400 ($48,320 vehicle, $6,040 property, and $6,040 injury) under a policy bound on 1992-08-02 with a $2,000 deductible. The claim data is complete and usable, with claim components correctly summing to the total.",
+   "red_flags": [],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall comfortably within the typical range (10th-90th percentile) for Multi-vehicle Collision / Major Damage incidents based on 105 reference claims.",
+     "Total claim amount of $60,400 is within typical range ($43,500 - $78,562, median $64,100; -5.8% deviation).",
+     "Vehicle claim of $48,320 is within typical range ($31,260 - $54,654, median $46,000; +5.0% deviation).",
+     "Injury claim of $6,040 is within typical range ($4,754 - $14,452, median $7,460; -19.0% deviation).",
+     "Property claim of $6,040 is within typical range ($5,014 - $14,596, median $7,760; -22.2% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "Claimed amounts are plausible and consistent with incident type and severity.",
+    "confidence": "high"
+   },
+   "fraud": {
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_hobbies: camping (-0.871 SHAP)",
+     "collision_type: Side Collision (-0.373 SHAP)",
+     "insured_relationship: own-child (-0.329 SHAP)",
+     "number_of_vehicles_involved: 3 (-0.322 SHAP)"
+    ],
+    "risk_level": "medium",
+    "notes": "Claim C0019 scored 0.457 (uncertain band). SHAP indicates incident severity increased the score, while hobby, collision type, relationship, and vehicle count lowered it. With only 2/5 similar cases fraudulent and no intake red flags, there is no corroboration required to escalate to concern. Verdict is ok.",
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned fraud_score = 0.457 in the 'uncertain' band [0.24, 0.8], below the decision threshold of 0.599.",
+     "find_similar_fraud_cases returned 2 of 5 similar past cases were fraud, which is below the required majority threshold (3 or more of 5) for independent corroboration.",
+     "Intake forwarded no red flags pointing to fraud.",
+     "Verdict rule: A claim with a score below the threshold (0.457 < 0.599) and no independent corroboration falls into the 'ok: every other case' rule branch."
+    ],
+    "fraud_score": 0.457,
+    "verdict": "ok"
+   },
+   "policy": {
+    "notes": "The claim was filed 19 days after the incident, within policy filing limits. No independent appraisal is required.",
+    "payable_amount": 58400,
+    "verdict": "ok",
+    "documentation_required": [
+     "Routine statements from other drivers involved in the multi-vehicle collision (DOC-4)"
+    ],
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Vehicle claim of $48,320 is within the actual cash value cap of $91,200 (LIM-2).",
+     "Injury claim of $6,040 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $60,400 is within policy liability limits of $500,000/$1,000,000 (LIM-4/LIM-5).",
+     "Deductible of $2,000 applied, resulting in a payable amount of $58,400 (LIM-1).",
+     "Police report is not required since the injury claim ($6,040) does not exceed $15,000 (DOC-3).",
+     "Zero witnesses on a multi-vehicle collision does not delay payment; adjuster requests statements from other drivers as a routine step (DOC-4)."
+    ],
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DOC-4"
+    ]
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "rework_reason": "",
+   "explanation": "Claim C0019 is approved for payment in the net amount of $58,400. The incident is a multi-vehicle side collision covered under Collision coverage (COV-2), and all claimed amounts are consistent with reference benchmarks for major damage. The claim was reported 19 days after the incident, satisfying timely filing rules without requiring a delay explanation (DOC-1). Furthermore, a police report is not required under DOC-3 because the $6,040 injury claim is well below the $15,000 threshold, and routine driver statements (DOC-4) do not hold up payment. Applying the $2,000 deductible (LIM-1) to the $60,400 total claimed leaves $58,400 payable.",
+   "rework_agent": "none",
+   "decision": "approve",
+   "key_reasons": [
+    "Loss is fully covered under Collision coverage (COV-2) and filed within 19 days.",
+    "Damage assessments of $48,320 vehicle, $6,040 property, and $6,040 injury are verified within typical ranges and policy limits (LIM-2, LIM-3).",
+    "No formal police report is required under DOC-3 because bodily injury claims do not exceed $15,000.",
+    "Net payable amount of $58,400 is calculated after applying the $2,000 policy deductible (LIM-1)."
+   ],
+   "recommend_escalation": false,
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879713.854,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage reflects third-party property damage; reference data indicates that 'unknown' occurs in 36.0% of multi-vehicle collisions, making it a routine omission that does not hinder claim assessment.",
+      "field": "property_damage"
+     }
+    ],
+    "summary": "Claim C0019 involves a 3-vehicle side collision on 2015-02-22 in Columbus, VA, resulting in major damage and 2 third-party bodily injuries, filed on 2015-03-13. The total claim is $60,400 ($48,320 vehicle, $6,040 property, and $6,040 injury) under a policy bound on 1992-08-02 with a $2,000 deductible. The claim data is complete and usable, with claim components correctly summing to the total.",
+    "red_flags": [],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.07,
+   "error": null
+  },
+  {
+   "t": 1795879713.854,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879713.981,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall comfortably within the typical range (10th-90th percentile) for Multi-vehicle Collision / Major Damage incidents based on 105 reference claims.",
+     "Total claim amount of $60,400 is within typical range ($43,500 - $78,562, median $64,100; -5.8% deviation).",
+     "Vehicle claim of $48,320 is within typical range ($31,260 - $54,654, median $46,000; +5.0% deviation).",
+     "Injury claim of $6,040 is within typical range ($4,754 - $14,452, median $7,460; -19.0% deviation).",
+     "Property claim of $6,040 is within typical range ($5,014 - $14,596, median $7,760; -22.2% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "Claimed amounts are plausible and consistent with incident type and severity.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.09,
+   "error": null
+  },
+  {
+   "t": 1795879741.842,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_hobbies: camping (-0.871 SHAP)",
+     "collision_type: Side Collision (-0.373 SHAP)",
+     "insured_relationship: own-child (-0.329 SHAP)",
+     "number_of_vehicles_involved: 3 (-0.322 SHAP)"
+    ],
+    "risk_level": "medium",
+    "notes": "Claim C0019 scored 0.457 (uncertain band). SHAP indicates incident severity increased the score, while hobby, collision type, relationship, and vehicle count lowered it. With only 2/5 similar cases fraudulent and no intake red flags, there is no corroboration required to escalate to concern. Verdict is ok.",
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned fraud_score = 0.457 in the 'uncertain' band [0.24, 0.8], below the decision threshold of 0.599.",
+     "find_similar_fraud_cases returned 2 of 5 similar past cases were fraud, which is below the required majority threshold (3 or more of 5) for independent corroboration.",
+     "Intake forwarded no red flags pointing to fraud.",
+     "Verdict rule: A claim with a score below the threshold (0.457 < 0.599) and no independent corroboration falls into the 'ok: every other case' rule branch."
+    ],
+    "fraud_score": 0.457,
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8762,
+   "cached_calls": 0,
+   "seconds": 27.93,
+   "error": null
+  },
+  {
+   "t": 1795879735.424,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "The claim was filed 19 days after the incident, within policy filing limits. No independent appraisal is required.",
+    "payable_amount": 58400,
+    "verdict": "ok",
+    "documentation_required": [
+     "Routine statements from other drivers involved in the multi-vehicle collision (DOC-4)"
+    ],
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Vehicle claim of $48,320 is within the actual cash value cap of $91,200 (LIM-2).",
+     "Injury claim of $6,040 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $60,400 is within policy liability limits of $500,000/$1,000,000 (LIM-4/LIM-5).",
+     "Deductible of $2,000 applied, resulting in a payable amount of $58,400 (LIM-1).",
+     "Police report is not required since the injury claim ($6,040) does not exceed $15,000 (DOC-3).",
+     "Zero witnesses on a multi-vehicle collision does not delay payment; adjuster requests statements from other drivers as a routine step (DOC-4)."
+    ],
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DOC-4"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0019"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required multi-vehicle third-party bodily injury documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation police report multi-vehicle collision major damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 21.47,
+   "error": null
+  },
+  {
+   "t": 1795879741.846,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879752.936,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "rework_reason": "",
+    "explanation": "Claim C0019 is approved for payment in the net amount of $58,400. The incident is a multi-vehicle side collision covered under Collision coverage (COV-2), and all claimed amounts are consistent with reference benchmarks for major damage. The claim was reported 19 days after the incident, satisfying timely filing rules without requiring a delay explanation (DOC-1). Furthermore, a police report is not required under DOC-3 because the $6,040 injury claim is well below the $15,000 threshold, and routine driver statements (DOC-4) do not hold up payment. Applying the $2,000 deductible (LIM-1) to the $60,400 total claimed leaves $58,400 payable.",
+    "rework_agent": "none",
+    "decision": "approve",
+    "key_reasons": [
+     "Loss is fully covered under Collision coverage (COV-2) and filed within 19 days.",
+     "Damage assessments of $48,320 vehicle, $6,040 property, and $6,040 injury are verified within typical ranges and policy limits (LIM-2, LIM-3).",
+     "No formal police report is required under DOC-3 because bodily injury claims do not exceed $15,000.",
+     "Net payable amount of $58,400 is calculated after applying the $2,000 policy deductible (LIM-1)."
+    ],
+    "recommend_escalation": false,
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4016,
+   "cached_calls": 0,
+   "seconds": 11.09,
+   "error": null
+  },
+  {
+   "t": 1795879752.938,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879752.941,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

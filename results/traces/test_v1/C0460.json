@@ -1,0 +1,607 @@
+{
+ "claim_id": "C0460",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 244.2,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 81219,
+  "cached_calls": 0,
+  "tool_calls": 12,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0460 requires further investigation because the claimed vehicle damage of $55,440 exceeds the vehicle's actual cash value limit of $45,562 by $9,878, breaking policy rule LIM-2. Under decision rule DEC-1, a claim must be fully within policy limits to qualify for approval. While the damage amounts fall within typical benchmark percentiles and the fraud model indicates low risk with a score of 0.129, the contractual limit violation precludes immediate approval. Furthermore, filing deadlines under DOC-1 and police report thresholds under DOC-3 are properly met. A claims adjuster must investigate and confirm the vehicle valuation to determine whether the claim should proceed at the capped payable amount of $65,852 after applying the $500 deductible under LIM-1.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0460 involves a single-vehicle rear collision in Riverwood, SC on 14 February 2015 involving a 1997 Volkswagen Passat, reported with minor damage and two third-party bodily injuries (DEF-2). The insured claims a total of $76,230, consisting of $6,930 for injury, $13,860 for property, and $55,440 for vehicle damage. All data validation checks passed with zero errors or warnings, and the absence of a police report complies with policy rule DOC-3 because the injury claim does not exceed $15,000.",
+   "red_flags": [],
+   "anomalies": [],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "Claim C0460 amounts were benchmarked against 94 past claims with incident type 'Single Vehicle Collision' and severity 'Minor Damage' via typical_range_deviation.",
+     "Injury claim of $6,930 is within the typical range ($4,178 to $15,624; median $7,825, -11.4%).",
+     "Property claim of $13,860 is within the typical range ($4,381 to $15,088; median $7,500, +84.8%).",
+     "Vehicle claim of $55,440 is within the typical range ($28,600 to $63,315; median $46,220, +19.9%).",
+     "Total claim amount of $76,230 is within the typical range ($40,210 to $89,124; median $63,000, +21.0%).",
+     "No component exceeds typical percentile ranges (any_above_range = false)."
+    ],
+    "inflated_components": [],
+    "challenge_response": "held_compatible",
+    "notes": "Re-examined findings in light of the Policy Agent's concern verdict. The Policy Agent's concern pertains strictly to contractual policy limits (specifically LIM-2, where the vehicle claim exceeds the actual cash value limit of $45,562), whereas the Damage Agent scope evaluates whether the claimed repair and injury amounts are plausible for the incident type and severity. From a damage benchmarking perspective, all claimed amounts fall within the 10th-90th percentiles for minor damage single-vehicle collisions. Both conclusions are compatible and address distinct aspects of the claim."
+   },
+   "fraud": {
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "evidence": [
+     "Fraud score of 0.129 places the claim firmly in the 'low' band (uncertain band 0.24-0.80, decision threshold 0.599).",
+     "No red flags forwarded by Intake, and all initial data validation checks passed.",
+     "Policy Agent's 'concern' verdict is based strictly on policy limits (LIM-2: vehicle claim of $55,440 exceeds ACV cap of $45,562), representing a contractual payout adjustment rather than fraudulent intent.",
+     "Injury claim of $6,930 is under the $15,000 threshold, fully complying with rule DOC-3 regarding the absence of a police report.",
+     "Insured has a long-standing tenure of 271 months with 2,524 days between policy inception (2008-03-18) and incident date (2015-02-14)."
+    ],
+    "verdict": "ok",
+    "notes": "Re-evaluated the claim following the Policy Agent's concern verdict. The Policy Agent's finding concerns claim amount adjustment under policy limit LIM-2 (capping vehicle damages at actual cash value), which does not constitute fraud or alter the fraud probability. Fraud score remains 0.129 in the low band, where the score alone is reliable under Evidence Policy rule 2. Held compatible as the two verdicts address distinct operational areas (fraud risk vs. policy coverage limits).",
+    "fraud_score": 0.129,
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score 0.129 in low band",
+     "Zero Intake red flags",
+     "Policy Agent concern is a contractual sub-limit adjustment (LIM-2)"
+    ]
+   },
+   "policy": {
+    "evidence": [
+     "Vehicle claim of $55,440 exceeds actual cash value limit of $45,562 by $9,878 (LIM-2).",
+     "Payable amount after applying limits and $500 deductible (LIM-1) is $65,852.",
+     "Injury claim of $6,930 is within medical payments sub-limit of $16,000 (LIM-3) and does not require a police report under DOC-3 ($15,000 threshold).",
+     "Total claim exposure of $76,230 is within the policy liability limit of $500,000 per accident (LIM-4/LIM-5).",
+     "Claim was filed 10 days after the incident, satisfying the 30-day filing deadline under DOC-1.",
+     "Independent appraisal is not required (needs_appraisal: false)."
+    ],
+    "confidence": "high",
+    "payable_amount": 65852,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "challenge_response": "held_compatible",
+    "documentation_required": [],
+    "verdict": "concern",
+    "notes": "Re-checked policy limits and documentation requirements. I maintain my verdict of 'concern' as held_compatible with the Damage and Fraud agents. The Damage Agent evaluated distribution typicality and the Fraud Agent evaluated fraud risk, neither of which addresses policy contract limits. Per policy instructions, exceeding an actual cash value cap (LIM-2) warrants a concern verdict, reducing payable vehicle coverage to $45,562 and net payable total to $65,852."
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "decision": "investigate",
+   "rework_reason": "",
+   "key_reasons": [
+    "Vehicle claim of $55,440 exceeds the actual cash value limit of $45,562 by $9,878, violating policy rule LIM-2.",
+    "Under policy rule DEC-1, approval requires all claim components to be within policy limits."
+   ],
+   "confidence": "high",
+   "recommend_escalation": false,
+   "explanation": "Claim C0460 requires further investigation because the claimed vehicle damage of $55,440 exceeds the vehicle's actual cash value limit of $45,562 by $9,878, breaking policy rule LIM-2. Under decision rule DEC-1, a claim must be fully within policy limits to qualify for approval. While the damage amounts fall within typical benchmark percentiles and the fraud model indicates low risk with a score of 0.129, the contractual limit violation precludes immediate approval. Furthermore, filing deadlines under DOC-1 and police report thresholds under DOC-3 are properly met. A claims adjuster must investigate and confirm the vehicle valuation to determine whether the claim should proceed at the capped payable amount of $65,852 after applying the $500 deductible under LIM-1."
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "policy",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866039.705,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0460 involves a single-vehicle rear collision in Riverwood, SC on 14 February 2015 involving a 1997 Volkswagen Passat, reported with minor damage and two third-party bodily injuries (DEF-2). The insured claims a total of $76,230, consisting of $6,930 for injury, $13,860 for property, and $55,440 for vehicle damage. All data validation checks passed with zero errors or warnings, and the absence of a police report complies with policy rule DOC-3 because the injury claim does not exceed $15,000.",
+    "red_flags": [],
+    "anomalies": [],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12430,
+   "cached_calls": 0,
+   "seconds": 44.69,
+   "error": null
+  },
+  {
+   "t": 1795866039.705,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866066.682,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claim C0460 amounts were benchmarked against 94 past claims with incident type 'Single Vehicle Collision' and severity 'Minor Damage' via typical_range_deviation.",
+     "Injury claim of $6,930 is within the typical range ($4,178 to $15,624; median $7,825, -11.4%).",
+     "Property claim of $13,860 is within the typical range ($4,381 to $15,088; median $7,500, +84.8%).",
+     "Vehicle claim of $55,440 is within the typical range ($28,600 to $63,315; median $46,220, +19.9%).",
+     "Total claim amount of $76,230 is within the typical range ($40,210 to $89,124; median $63,000, +21.0%).",
+     "No component exceeds typical percentile ranges (any_above_range = false)."
+    ],
+    "verdict": "ok",
+    "notes": "All claimed amounts are within typical 10th-90th percentile ranges for single-vehicle minor damage collisions. Per instructions, find_similar_claims was not invoked because all components are within range.",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 6483,
+   "cached_calls": 0,
+   "seconds": 26.97,
+   "error": null
+  },
+  {
+   "t": 1795866053.147,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.129,
+    "key_factors": [
+     "Fraud score 0.129 in low band",
+     "No intake red flags",
+     "Established policyholder tenure (271 months)"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Fraud score of 0.129 places claim in the 'low' band (below uncertain range 0.24-0.80, threshold 0.599).",
+     "Zero red flags forwarded by Intake; all validation checks passed.",
+     "Customer tenure is 271 months with 2,524 days from policy bind date (2008-03-18) to incident date (2015-02-14).",
+     "Lack of police report complies with policy rule DOC-3 as the injury claim ($6,930) does not exceed $15,000."
+    ],
+    "risk_level": "low",
+    "verdict": "ok",
+    "notes": "Evaluated under Evidence Policy rule 2 (low band with no Intake red flags). Risk of fraud is low and no further investigation is warranted."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4840,
+   "cached_calls": 0,
+   "seconds": 13.44,
+   "error": null
+  },
+  {
+   "t": 1795866063.009,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim is covered and within documentation requirements, but flagged as concern because the vehicle claim exceeds the actual cash value cap under LIM-2.",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-2",
+     "LIM-1",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "payable_amount": 65852,
+    "evidence": [
+     "Vehicle claim of $55,440 exceeds actual cash value limit of $45,562 by $9,878 (LIM-2).",
+     "Policy deductible of $500 applied (LIM-1).",
+     "Injury claim of $6,930 is within medical payments sub-limit of $16,000 (LIM-3).",
+     "Total claim of $76,230 is within liability per-accident limit of $500,000 (LIM-4/LIM-5).",
+     "Claim was filed 10 days after incident, meeting the 30-day reporting requirement (DOC-1).",
+     "Injury claim ($6,930) is under the $15,000 threshold requiring a police report (DOC-3).",
+     "Payable amount after limits and deductible is $65,852."
+    ],
+    "confidence": "high",
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report injury documentation third party"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline minor damage high claim"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12058,
+   "cached_calls": 0,
+   "seconds": 23.29,
+   "error": null
+  },
+  {
+   "t": 1795866066.684,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795866079.466,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Vehicle claim of $55,440 exceeds actual cash value limit of $45,562 by $9,878 (LIM-2).",
+     "Payable amount after applying limits and $500 deductible (LIM-1) is $65,852.",
+     "Injury claim of $6,930 is within medical payments sub-limit of $16,000 (LIM-3) and does not require a police report under DOC-3 ($15,000 threshold).",
+     "Total claim exposure of $76,230 is within the policy liability limit of $500,000 per accident (LIM-4/LIM-5).",
+     "Claim was filed 10 days after the incident, satisfying the 30-day filing deadline under DOC-1.",
+     "Independent appraisal is not required (needs_appraisal: false)."
+    ],
+    "confidence": "high",
+    "payable_amount": 65852,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "challenge_response": "held_compatible",
+    "documentation_required": [],
+    "verdict": "concern",
+    "notes": "Re-checked policy limits and documentation requirements. I maintain my verdict of 'concern' as held_compatible with the Damage and Fraud agents. The Damage Agent evaluated distribution typicality and the Fraud Agent evaluated fraud risk, neither of which addresses policy contract limits. Per policy instructions, exceeding an actual cash value cap (LIM-2) warrants a concern verdict, reducing payable vehicle coverage to $45,562 and net payable total to $65,852."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party property damage bodily injury documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12745,
+   "cached_calls": 0,
+   "seconds": 12.78,
+   "error": null
+  },
+  {
+   "t": 1795866101.001,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "Claim C0460 amounts were benchmarked against 94 past claims with incident type 'Single Vehicle Collision' and severity 'Minor Damage' via typical_range_deviation.",
+     "Injury claim of $6,930 is within the typical range ($4,178 to $15,624; median $7,825, -11.4%).",
+     "Property claim of $13,860 is within the typical range ($4,381 to $15,088; median $7,500, +84.8%).",
+     "Vehicle claim of $55,440 is within the typical range ($28,600 to $63,315; median $46,220, +19.9%).",
+     "Total claim amount of $76,230 is within the typical range ($40,210 to $89,124; median $63,000, +21.0%).",
+     "No component exceeds typical percentile ranges (any_above_range = false)."
+    ],
+    "inflated_components": [],
+    "challenge_response": "held_compatible",
+    "notes": "Re-examined findings in light of the Policy Agent's concern verdict. The Policy Agent's concern pertains strictly to contractual policy limits (specifically LIM-2, where the vehicle claim exceeds the actual cash value limit of $45,562), whereas the Damage Agent scope evaluates whether the claimed repair and injury amounts are plausible for the incident type and severity. From a damage benchmarking perspective, all claimed amounts fall within the 10th-90th percentiles for minor damage single-vehicle collisions. Both conclusions are compatible and address distinct aspects of the claim."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7927,
+   "cached_calls": 0,
+   "seconds": 21.53,
+   "error": null
+  },
+  {
+   "t": 1795866120.162,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "evidence": [
+     "Fraud score of 0.129 places the claim firmly in the 'low' band (uncertain band 0.24-0.80, decision threshold 0.599).",
+     "No red flags forwarded by Intake, and all initial data validation checks passed.",
+     "Policy Agent's 'concern' verdict is based strictly on policy limits (LIM-2: vehicle claim of $55,440 exceeds ACV cap of $45,562), representing a contractual payout adjustment rather than fraudulent intent.",
+     "Injury claim of $6,930 is under the $15,000 threshold, fully complying with rule DOC-3 regarding the absence of a police report.",
+     "Insured has a long-standing tenure of 271 months with 2,524 days between policy inception (2008-03-18) and incident date (2015-02-14)."
+    ],
+    "verdict": "ok",
+    "notes": "Re-evaluated the claim following the Policy Agent's concern verdict. The Policy Agent's finding concerns claim amount adjustment under policy limit LIM-2 (capping vehicle damages at actual cash value), which does not constitute fraud or alter the fraud probability. Fraud score remains 0.129 in the low band, where the score alone is reliable under Evidence Policy rule 2. Held compatible as the two verdicts address distinct operational areas (fraud risk vs. policy coverage limits).",
+    "fraud_score": 0.129,
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score 0.129 in low band",
+     "Zero Intake red flags",
+     "Policy Agent concern is a contractual sub-limit adjustment (LIM-2)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0460"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7496,
+   "cached_calls": 0,
+   "seconds": 19.16,
+   "error": null
+  },
+  {
+   "t": 1795866120.162,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866120.164,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866239.182,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "decision": "investigate",
+    "rework_reason": "",
+    "key_reasons": [
+     "Vehicle claim of $55,440 exceeds the actual cash value limit of $45,562 by $9,878, violating policy rule LIM-2.",
+     "Under policy rule DEC-1, approval requires all claim components to be within policy limits."
+    ],
+    "confidence": "high",
+    "recommend_escalation": false,
+    "explanation": "Claim C0460 requires further investigation because the claimed vehicle damage of $55,440 exceeds the vehicle's actual cash value limit of $45,562 by $9,878, breaking policy rule LIM-2. Under decision rule DEC-1, a claim must be fully within policy limits to qualify for approval. While the damage amounts fall within typical benchmark percentiles and the fraud model indicates low risk with a score of 0.129, the contractual limit violation precludes immediate approval. Furthermore, filing deadlines under DOC-1 and police report thresholds under DOC-3 are properly met. A claims adjuster must investigate and confirm the vehicle valuation to determine whether the claim should proceed at the capped payable amount of $65,852 after applying the $500 deductible under LIM-1."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 17240,
+   "cached_calls": 0,
+   "seconds": 119.01,
+   "error": null
+  },
+  {
+   "t": 1795866239.183,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866239.184,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

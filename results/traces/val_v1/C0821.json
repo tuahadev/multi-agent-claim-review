@@ -1,0 +1,386 @@
+{
+ "claim_id": "C0821",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 66.8,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 35471,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0821 is fully covered under the policy terms and within all applicable limits, resulting in a net payable amount of $44,600 after applying the $500 deductible (LIM-1). The injury claim of $8,200 is below the $15,000 threshold that mandates a police report under DOC-3, and vehicle damages are well within the actual cash value limit (LIM-2). Damage assessment confirmed that all claimed amounts ($8,200 injury, $4,100 property, $32,800 vehicle) are within or below typical ranges for a minor multi-vehicle collision. The fraud model assigned a very low risk score of 0.082, strongly supported by over 15 years of customer tenure and zero intake red flags.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "classification": "expected",
+     "reason": "Per policy DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (here $8,200) or vehicle theft (DOC-2). An unknown police report status is routine, appearing in 35.7% of multi-vehicle collision claims.",
+     "field": "police_report_available",
+     "value": "unknown"
+    },
+    {
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage reflects third-party damage and operates independently of the first-party property claim. An unknown value is routine, occurring in 36.0% of multi-vehicle collision claims.",
+     "classification": "expected"
+    }
+   ],
+   "summary": "Claim C0821 is a multi-vehicle side collision involving three vehicles in Arlington, NY on 22 February 2015, resulting in minor damage with fire authorities contacted. The insured filed the claim on the same day under a policy bound on 28 March 2003, claiming $45,100 in total ($8,200 injury, $4,100 property, and $32,800 vehicle). All amounts sum correctly and the claim data is complete and usable for downstream assessment.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claim components are plausible and within or below typical ranges for the reported incident type and severity.",
+    "evidence": [
+     "Typical range comparison against 89 past Multi-vehicle Collision / Minor Damage claims shows no component above range (any_above_range: false).",
+     "injury_claim of $8,200 is within typical range ($4,820 to $14,484; median $8,340, -1.7% deviation).",
+     "property_claim of $4,100 is below typical range ($4,386 to $13,520; median $7,850, -47.8% deviation), indicating no inflation.",
+     "vehicle_claim of $32,800 is within typical range ($28,084 to $59,678; median $44,720, -26.7% deviation).",
+     "total_claim_amount of $45,100 is within typical range ($39,504 to $84,604; median $63,300, -28.8% deviation)."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "verdict": "ok",
+    "evidence": [
+     "Classifier fraud score is 0.082, placing the claim in the 'low' band (below uncertain band threshold of 0.24; decision threshold 0.599).",
+     "Intake forwarded zero red flags.",
+     "Tenured customer with 187 months (over 15 years) of tenure and 4,349 days between policy inception (2003-03-28) and incident date (2015-02-22).",
+     "Prompt claim filing on the same day as the incident (0 days between incident and filing)."
+    ],
+    "fraud_score": 0.082,
+    "notes": "Fraud model indicates low risk of fraud with a score of 0.082. Per evidence policy, band 'low' with no intake red flags supports committing on the score alone.",
+    "key_factors": [
+     "Fraud score in low band (0.082)",
+     "Long customer tenure (187 months)",
+     "No intake red flags"
+    ],
+    "confidence": "high",
+    "risk_level": "low"
+   },
+   "policy": {
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DOC-4",
+     "DEF-2"
+    ],
+    "notes": "Claim is fully covered and within all policy limits. Net payable amount is $44,600 after applying the $500 deductible. Routine driver statements should be obtained per DOC-4.",
+    "evidence": [
+     "Vehicle claim of $32,800 is within the actual cash value cap of $80,688 (LIM-2).",
+     "Injury claim of $8,200 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $45,100 is within the 500/1000 liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied, resulting in a net payable amount of $44,600 (LIM-1).",
+     "Under DOC-3, police report documentation is only mandatory for injury claims exceeding $15,000; the claimed $8,200 does not trigger this requirement.",
+     "Zero recorded witnesses on a multi-vehicle collision prompts routine adjuster contact with other drivers per DOC-4 but does not delay payment.",
+     "Third-party fields (bodily_injuries = 0, property_damage = unknown) do not restrict first-party claims per DEF-2."
+    ],
+    "payable_amount": 44600,
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "confidence": "high",
+   "decision": "approve",
+   "rework_agent": "none",
+   "explanation": "Claim C0821 is fully covered under the policy terms and within all applicable limits, resulting in a net payable amount of $44,600 after applying the $500 deductible (LIM-1). The injury claim of $8,200 is below the $15,000 threshold that mandates a police report under DOC-3, and vehicle damages are well within the actual cash value limit (LIM-2). Damage assessment confirmed that all claimed amounts ($8,200 injury, $4,100 property, $32,800 vehicle) are within or below typical ranges for a minor multi-vehicle collision. The fraud model assigned a very low risk score of 0.082, strongly supported by over 15 years of customer tenure and zero intake red flags.",
+   "key_reasons": [
+    "All claim components are within policy limits and below actual cash value (LIM-1, LIM-2, LIM-3).",
+    "Claimed amounts are within or below typical benchmarks for a minor multi-vehicle collision.",
+    "Fraud model risk is low (score 0.082) with 187 months of policy tenure and no red flags."
+   ],
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878329.12,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "classification": "expected",
+      "reason": "Per policy DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (here $8,200) or vehicle theft (DOC-2). An unknown police report status is routine, appearing in 35.7% of multi-vehicle collision claims.",
+      "field": "police_report_available",
+      "value": "unknown"
+     },
+     {
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage reflects third-party damage and operates independently of the first-party property claim. An unknown value is routine, occurring in 36.0% of multi-vehicle collision claims.",
+      "classification": "expected"
+     }
+    ],
+    "summary": "Claim C0821 is a multi-vehicle side collision involving three vehicles in Arlington, NY on 22 February 2015, resulting in minor damage with fire authorities contacted. The insured filed the claim on the same day under a policy bound on 28 March 2003, claiming $45,100 in total ($8,200 injury, $4,100 property, and $32,800 vehicle). All amounts sum correctly and the claim data is complete and usable for downstream assessment.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0821"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12212,
+   "cached_calls": 0,
+   "seconds": 41.18,
+   "error": null
+  },
+  {
+   "t": 1795878329.12,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878339.422,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claim components are plausible and within or below typical ranges for the reported incident type and severity.",
+    "evidence": [
+     "Typical range comparison against 89 past Multi-vehicle Collision / Minor Damage claims shows no component above range (any_above_range: false).",
+     "injury_claim of $8,200 is within typical range ($4,820 to $14,484; median $8,340, -1.7% deviation).",
+     "property_claim of $4,100 is below typical range ($4,386 to $13,520; median $7,850, -47.8% deviation), indicating no inflation.",
+     "vehicle_claim of $32,800 is within typical range ($28,084 to $59,678; median $44,720, -26.7% deviation).",
+     "total_claim_amount of $45,100 is within typical range ($39,504 to $84,604; median $63,300, -28.8% deviation)."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0821"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4569,
+   "cached_calls": 0,
+   "seconds": 10.3,
+   "error": null
+  },
+  {
+   "t": 1795878338.647,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "Classifier fraud score is 0.082, placing the claim in the 'low' band (below uncertain band threshold of 0.24; decision threshold 0.599).",
+     "Intake forwarded zero red flags.",
+     "Tenured customer with 187 months (over 15 years) of tenure and 4,349 days between policy inception (2003-03-28) and incident date (2015-02-22).",
+     "Prompt claim filing on the same day as the incident (0 days between incident and filing)."
+    ],
+    "fraud_score": 0.082,
+    "notes": "Fraud model indicates low risk of fraud with a score of 0.082. Per evidence policy, band 'low' with no intake red flags supports committing on the score alone.",
+    "key_factors": [
+     "Fraud score in low band (0.082)",
+     "Long customer tenure (187 months)",
+     "No intake red flags"
+    ],
+    "confidence": "high",
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0821"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4585,
+   "cached_calls": 0,
+   "seconds": 9.52,
+   "error": null
+  },
+  {
+   "t": 1795878347.973,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DOC-4",
+     "DEF-2"
+    ],
+    "notes": "Claim is fully covered and within all policy limits. Net payable amount is $44,600 after applying the $500 deductible. Routine driver statements should be obtained per DOC-4.",
+    "evidence": [
+     "Vehicle claim of $32,800 is within the actual cash value cap of $80,688 (LIM-2).",
+     "Injury claim of $8,200 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $45,100 is within the 500/1000 liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied, resulting in a net payable amount of $44,600 (LIM-1).",
+     "Under DOC-3, police report documentation is only mandatory for injury claims exceeding $15,000; the claimed $8,200 does not trigger this requirement.",
+     "Zero recorded witnesses on a multi-vehicle collision prompts routine adjuster contact with other drivers per DOC-4 but does not delay payment.",
+     "Third-party fields (bodily_injuries = 0, property_damage = unknown) do not restrict first-party claims per DEF-2."
+    ],
+    "payable_amount": 44600,
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0821"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report multi vehicle accident documentation requirement"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "minor damage property claim documentation review rules"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10958,
+   "cached_calls": 0,
+   "seconds": 18.83,
+   "error": null
+  },
+  {
+   "t": 1795878347.975,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795878354.729,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "confidence": "high",
+    "decision": "approve",
+    "rework_agent": "none",
+    "explanation": "Claim C0821 is fully covered under the policy terms and within all applicable limits, resulting in a net payable amount of $44,600 after applying the $500 deductible (LIM-1). The injury claim of $8,200 is below the $15,000 threshold that mandates a police report under DOC-3, and vehicle damages are well within the actual cash value limit (LIM-2). Damage assessment confirmed that all claimed amounts ($8,200 injury, $4,100 property, $32,800 vehicle) are within or below typical ranges for a minor multi-vehicle collision. The fraud model assigned a very low risk score of 0.082, strongly supported by over 15 years of customer tenure and zero intake red flags.",
+    "key_reasons": [
+     "All claim components are within policy limits and below actual cash value (LIM-1, LIM-2, LIM-3).",
+     "Claimed amounts are within or below typical benchmarks for a minor multi-vehicle collision.",
+     "Fraud model risk is low (score 0.082) with 187 months of policy tenure and no red flags."
+    ],
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3147,
+   "cached_calls": 0,
+   "seconds": 6.75,
+   "error": null
+  },
+  {
+   "t": 1795878354.729,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878354.731,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

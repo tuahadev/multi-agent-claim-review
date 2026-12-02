@@ -1,0 +1,361 @@
+{
+ "claim_id": "C0979",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 74.0,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 35379,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0979 is recommended for approval with a net payable amount of $53,560 after applying the $1,000 policy deductible under rule LIM-1. All claimed components\u2014$34,720 for the vehicle, $9,920 for medical injuries, and $9,920 for personal property\u2014fall within applicable policy limits (LIM-2, LIM-3, LIM-4/5) and align with historical benchmarks for total loss collisions. Required documentation is fully satisfied, including a police report on file per rule DOC-3 and timely filing three days post-incident under rule DOC-1. In addition, the fraud assessment placed the claim in the low-risk category with a score of 0.113 and no intake red flags identified.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "summary": "Claim C0979 involves a single-vehicle rear collision occurring on 05 February 2015 in Columbus, NY, resulting in a total loss to the insured's 2004 Saab 95. The claim was promptly filed 3 days post-incident on 08 February 2015 under an active policy bound in 1995. A police report is available, two witnesses were present, and the total claimed amount of $54,560 correctly matches the sum of the injury ($9,920), property ($9,920), and vehicle ($34,720) claims.",
+   "anomalies": [],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claimed damage components are reasonable and consistent with historical claims of the same incident type and severity.",
+    "evidence": [
+     "typical_range_deviation: All claimed amounts fall within the 10th-90th percentile typical range for Single Vehicle Collision / Total Loss incidents (92 reference claims).",
+     "injury_claim: $9,920 is within the typical range of $4,716 to $14,988 (median $7,290). Third-party bodily_injuries = 0 does not conflict with first-party injury claim per policy DEF-2.",
+     "property_claim: $9,920 is within the typical range of $4,741 to $14,082 (median $7,040).",
+     "vehicle_claim: $34,720 is within the typical range of $32,774 to $56,952 (median $45,295).",
+     "total_claim_amount: $54,560 is within the typical range of $45,010 to $81,232 (median $60,520)."
+    ]
+   },
+   "fraud": {
+    "risk_level": "low",
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "Claim C0979 is in the low fraud risk band with no intake red flags; approved under evidence policy rule 2 on the score alone.",
+    "evidence": [
+     "Fraud score is 0.113, placing the claim in the 'low' band (well below the uncertain threshold of 0.24).",
+     "Intake forwarded 0 red flags.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = 'NO' refer to third parties and are consistent with a single-vehicle collision involving an insured injury claim of $9,920.",
+     "Long policyholder tenure of 229 months (7,289 days from policy bind date 1995-02-21 to incident date 2015-02-05) and prompt filing within 3 days."
+    ],
+    "fraud_score": 0.113,
+    "key_factors": [
+     "Low fraud classifier score of 0.113",
+     "No red flags reported by Intake",
+     "Tenure of 229 months as customer"
+    ]
+   },
+   "policy": {
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 3 days post-incident on 2015-02-08, well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $34,720 is below the ACV limit of $60,633 and requires no independent appraisal (LIM-2).",
+     "Injury claim of $9,920 is within the $20,000 medical payments sub-limit (LIM-3) and does not exceed $15,000; police report is also available (DOC-3).",
+     "Total exposure of $54,560 is within policy liability limits of $500,000 / $1,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies (LIM-1), leaving a payable amount of $53,560.",
+     "First-party property claim of $9,920 represents personal property inside vehicle and is consistent with third-party property_damage = NO (DEF-1, DEF-2)."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-1",
+     "DEF-2"
+    ],
+    "payable_amount": 53560,
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "Claim C0979 is fully covered, properly documented, and within all policy limits."
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "explanation": "Claim C0979 is recommended for approval with a net payable amount of $53,560 after applying the $1,000 policy deductible under rule LIM-1. All claimed components\u2014$34,720 for the vehicle, $9,920 for medical injuries, and $9,920 for personal property\u2014fall within applicable policy limits (LIM-2, LIM-3, LIM-4/5) and align with historical benchmarks for total loss collisions. Required documentation is fully satisfied, including a police report on file per rule DOC-3 and timely filing three days post-incident under rule DOC-1. In addition, the fraud assessment placed the claim in the low-risk category with a score of 0.113 and no intake red flags identified.",
+   "key_reasons": [
+    "Fully covered loss within policy limits and benchmark repair/injury costs (LIM-2, LIM-3, LIM-4/5)",
+    "Required documentation complete with police report available per rule DOC-3 and timely filing per DOC-1",
+    "Low fraud risk score of 0.113 with zero red flags or anomalies across reports",
+    "Net payable amount of $53,560 established after applying the $1,000 deductible (LIM-1)"
+   ],
+   "decision": "approve",
+   "confidence": "high",
+   "rework_agent": "none",
+   "rework_reason": "",
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795871505.39,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "summary": "Claim C0979 involves a single-vehicle rear collision occurring on 05 February 2015 in Columbus, NY, resulting in a total loss to the insured's 2004 Saab 95. The claim was promptly filed 3 days post-incident on 08 February 2015 under an active policy bound in 1995. A police report is available, two witnesses were present, and the total claimed amount of $54,560 correctly matches the sum of the injury ($9,920), property ($9,920), and vehicle ($34,720) claims.",
+    "anomalies": [],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0979"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "collision_type",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10310,
+   "cached_calls": 0,
+   "seconds": 32.63,
+   "error": null
+  },
+  {
+   "t": 1795871505.39,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871516.512,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All claimed damage components are reasonable and consistent with historical claims of the same incident type and severity.",
+    "evidence": [
+     "typical_range_deviation: All claimed amounts fall within the 10th-90th percentile typical range for Single Vehicle Collision / Total Loss incidents (92 reference claims).",
+     "injury_claim: $9,920 is within the typical range of $4,716 to $14,988 (median $7,290). Third-party bodily_injuries = 0 does not conflict with first-party injury claim per policy DEF-2.",
+     "property_claim: $9,920 is within the typical range of $4,741 to $14,082 (median $7,040).",
+     "vehicle_claim: $34,720 is within the typical range of $32,774 to $56,952 (median $45,295).",
+     "total_claim_amount: $54,560 is within the typical range of $45,010 to $81,232 (median $60,520)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0979"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4647,
+   "cached_calls": 0,
+   "seconds": 11.11,
+   "error": null
+  },
+  {
+   "t": 1795871519.569,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "Claim C0979 is in the low fraud risk band with no intake red flags; approved under evidence policy rule 2 on the score alone.",
+    "evidence": [
+     "Fraud score is 0.113, placing the claim in the 'low' band (well below the uncertain threshold of 0.24).",
+     "Intake forwarded 0 red flags.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = 'NO' refer to third parties and are consistent with a single-vehicle collision involving an insured injury claim of $9,920.",
+     "Long policyholder tenure of 229 months (7,289 days from policy bind date 1995-02-21 to incident date 2015-02-05) and prompt filing within 3 days."
+    ],
+    "fraud_score": 0.113,
+    "key_factors": [
+     "Low fraud classifier score of 0.113",
+     "No red flags reported by Intake",
+     "Tenure of 229 months as customer"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0979"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5161,
+   "cached_calls": 0,
+   "seconds": 14.16,
+   "error": null
+  },
+  {
+   "t": 1795871522.722,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 3 days post-incident on 2015-02-08, well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $34,720 is below the ACV limit of $60,633 and requires no independent appraisal (LIM-2).",
+     "Injury claim of $9,920 is within the $20,000 medical payments sub-limit (LIM-3) and does not exceed $15,000; police report is also available (DOC-3).",
+     "Total exposure of $54,560 is within policy liability limits of $500,000 / $1,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies (LIM-1), leaving a payable amount of $53,560.",
+     "First-party property claim of $9,920 represents personal property inside vehicle and is consistent with third-party property_damage = NO (DEF-1, DEF-2)."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-1",
+     "DEF-2"
+    ],
+    "payable_amount": 53560,
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "Claim C0979 is fully covered, properly documented, and within all policy limits."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0979"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "personal property claim documentation collision total loss"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline documentation total loss"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11642,
+   "cached_calls": 0,
+   "seconds": 17.31,
+   "error": null
+  },
+  {
+   "t": 1795871522.724,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871546.751,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "explanation": "Claim C0979 is recommended for approval with a net payable amount of $53,560 after applying the $1,000 policy deductible under rule LIM-1. All claimed components\u2014$34,720 for the vehicle, $9,920 for medical injuries, and $9,920 for personal property\u2014fall within applicable policy limits (LIM-2, LIM-3, LIM-4/5) and align with historical benchmarks for total loss collisions. Required documentation is fully satisfied, including a police report on file per rule DOC-3 and timely filing three days post-incident under rule DOC-1. In addition, the fraud assessment placed the claim in the low-risk category with a score of 0.113 and no intake red flags identified.",
+    "key_reasons": [
+     "Fully covered loss within policy limits and benchmark repair/injury costs (LIM-2, LIM-3, LIM-4/5)",
+     "Required documentation complete with police report available per rule DOC-3 and timely filing per DOC-1",
+     "Low fraud risk score of 0.113 with zero red flags or anomalies across reports",
+     "Net payable amount of $53,560 established after applying the $1,000 deductible (LIM-1)"
+    ],
+    "decision": "approve",
+    "confidence": "high",
+    "rework_agent": "none",
+    "rework_reason": "",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3619,
+   "cached_calls": 0,
+   "seconds": 24.02,
+   "error": null
+  },
+  {
+   "t": 1795871546.752,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871546.754,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

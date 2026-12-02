@@ -1,0 +1,413 @@
+{
+ "claim_id": "C0673",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 70.6,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 36994,
+  "cached_calls": 3,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0673 requires referral to an investigator and claims adjuster under DEC-1 due to fraud risk indicators and policy inception timing. The incident occurred on January 20, 2015, just 46 days after the policy was bound on December 5, 2014, triggering a mandatory review under rule COV-3 for incidents within 60 days of policy binding. In addition, the fraud assessment resulted in a verdict of concern with a fraud score of 0.778, exceeding the 0.599 threshold, where the fraud model's main reasons were the major incident severity, annual premium amount, and insured age. Although the claimed total of $33,480 ($32,480 payable after applying the $1,000 deductible under LIM-1) aligns with expected repair benchmarks, these policy and fraud flags require formal investigation before funds can be released.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0673 was submitted on January 20, 2015, for a single-vehicle rear collision occurring earlier that morning at 3:00 in Northbend, SC. The insured seeks $33,480 in total ($26,040 vehicle damage, $3,720 property damage, and $3,720 injury claim) under a policy bound on December 5, 2014 (46 days prior to the incident). Police were contacted, one witness was present, and zero third-party bodily injuries were sustained.",
+   "status": "complete",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "reason": "Per policy rules DOC-2 (theft) and DOC-3 (injury claims over $15,000), a police report is not mandatory for this single-vehicle collision with an injury claim of $3,720. Reference data confirms 35.0% of single-vehicle collision claims record an unknown police report status.",
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected"
+    },
+    {
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage denotes third-party damage; an unrecorded status is typical for single-vehicle collisions where no third-party property involvement is alleged.",
+     "classification": "expected"
+    },
+    {
+     "classification": "data_error",
+     "value": "2011",
+     "field": "auto_year",
+     "reason": "Per policy DEF-4, implausible make/model/year combinations are classified as data errors; Dodge discontinued the Neon model in 2005, making a 2011 Dodge Neon a recording discrepancy with no bearing on coverage."
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are completely reasonable and below median benchmarks for this incident type and severity.",
+    "evidence": [
+     "Comparison against 91 reference claims of Single Vehicle Collision with Major Damage shows no components are above the typical range (any_above_range: false).",
+     "Total claim of $33,480 is below the typical 10th percentile of $45,540 (median: $64,200).",
+     "Vehicle claim of $26,040 is below the typical 10th percentile of $32,550 (median: $48,440).",
+     "Injury claim of $3,720 is below the typical 10th percentile of $4,650 (median: $8,080).",
+     "Property claim of $3,720 is below the typical 10th percentile of $5,160 (median: $8,960)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "policy_annual_premium = 1740.57 (+0.446 SHAP)",
+     "age = 28 (+0.355 SHAP)",
+     "claim_to_premium_ratio = 19.24 (-0.520 SHAP)",
+     "insured_hobbies = golf (-0.491 SHAP)"
+    ],
+    "notes": "The claim score is in the uncertain band but exceeds the decision threshold of 0.599. Similar cases show a 40% fraud rate (above the 25% baseline), but do not reach the threshold for overwhelming evidence required for rejection. Therefore, a verdict of concern is submitted.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.778 (band: uncertain [0.24, 0.8]), which is at or above the decision threshold of 0.599.",
+     "Under the Verdict rule, a verdict of 'concern' is warranted because the score is at or above the decision threshold (0.778 >= 0.599).",
+     "SHAP analysis shows primary risk-increasing factor is incident_severity = 'Major Damage' (+2.547), followed by policy_annual_premium = 1740.57 (+0.446) and age = 28 (+0.355).",
+     "find_similar_fraud_cases identified 2 of 5 (40%) similar past claims as fraudulent, compared to the baseline rate of ~25%."
+    ],
+    "confidence": "medium",
+    "verdict": "concern",
+    "risk_level": "high",
+    "fraud_score": 0.778
+   },
+   "policy": {
+    "notes": "Claim is covered and within policy limits, but flagged with concern due to the COV-3 new-policy review rule requiring enhanced review prior to disbursement.",
+    "verdict": "concern",
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 32480,
+    "rules_cited": [
+     "COV-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Incident occurred 46 days after the policy bind date (bound 2014-12-05, incident 2015-01-20), triggering enhanced review under COV-3 (incident within 60 days of policy binding).",
+     "Vehicle claim of $26,040 is within the actual cash value limit of $80,688 (LIM-2); no appraisal required.",
+     "Injury claim of $3,720 is within the medical payments sub-limit of $20,000 (LIM-3) and below the $15,000 threshold requiring a police report under DOC-3.",
+     "Total exposure of $33,480 is within liability limits of $500,000/$1,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies (LIM-1), resulting in a payable amount after limits of $32,480."
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "documents_requested": [],
+   "decision": "investigate",
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "rework_reason": "",
+   "explanation": "Claim C0673 requires referral to an investigator and claims adjuster under DEC-1 due to fraud risk indicators and policy inception timing. The incident occurred on January 20, 2015, just 46 days after the policy was bound on December 5, 2014, triggering a mandatory review under rule COV-3 for incidents within 60 days of policy binding. In addition, the fraud assessment resulted in a verdict of concern with a fraud score of 0.778, exceeding the 0.599 threshold, where the fraud model's main reasons were the major incident severity, annual premium amount, and insured age. Although the claimed total of $33,480 ($32,480 payable after applying the $1,000 deductible under LIM-1) aligns with expected repair benchmarks, these policy and fraud flags require formal investigation before funds can be released.",
+   "key_reasons": [
+    "Fraud agent returned a verdict of concern with a fraud score of 0.778, exceeding the decision threshold of 0.599.",
+    "Policy rule COV-3 requires an adjuster review because the incident occurred 46 days after policy binding (within the 60-day window)."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879174.659,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0673 was submitted on January 20, 2015, for a single-vehicle rear collision occurring earlier that morning at 3:00 in Northbend, SC. The insured seeks $33,480 in total ($26,040 vehicle damage, $3,720 property damage, and $3,720 injury claim) under a policy bound on December 5, 2014 (46 days prior to the incident). Police were contacted, one witness was present, and zero third-party bodily injuries were sustained.",
+    "status": "complete",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "reason": "Per policy rules DOC-2 (theft) and DOC-3 (injury claims over $15,000), a police report is not mandatory for this single-vehicle collision with an injury claim of $3,720. Reference data confirms 35.0% of single-vehicle collision claims record an unknown police report status.",
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected"
+     },
+     {
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage denotes third-party damage; an unrecorded status is typical for single-vehicle collisions where no third-party property involvement is alleged.",
+      "classification": "expected"
+     },
+     {
+      "classification": "data_error",
+      "value": "2011",
+      "field": "auto_year",
+      "reason": "Per policy DEF-4, implausible make/model/year combinations are classified as data errors; Dodge discontinued the Neon model in 2005, making a 2011 Dodge Neon a recording discrepancy with no bearing on coverage."
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_model"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 6508,
+   "cached_calls": 3,
+   "seconds": 34.98,
+   "error": null
+  },
+  {
+   "t": 1795879174.659,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879185.834,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are completely reasonable and below median benchmarks for this incident type and severity.",
+    "evidence": [
+     "Comparison against 91 reference claims of Single Vehicle Collision with Major Damage shows no components are above the typical range (any_above_range: false).",
+     "Total claim of $33,480 is below the typical 10th percentile of $45,540 (median: $64,200).",
+     "Vehicle claim of $26,040 is below the typical 10th percentile of $32,550 (median: $48,440).",
+     "Injury claim of $3,720 is below the typical 10th percentile of $4,650 (median: $8,080).",
+     "Property claim of $3,720 is below the typical 10th percentile of $5,160 (median: $8,960)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4552,
+   "cached_calls": 0,
+   "seconds": 11.17,
+   "error": null
+  },
+  {
+   "t": 1795879195.346,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "policy_annual_premium = 1740.57 (+0.446 SHAP)",
+     "age = 28 (+0.355 SHAP)",
+     "claim_to_premium_ratio = 19.24 (-0.520 SHAP)",
+     "insured_hobbies = golf (-0.491 SHAP)"
+    ],
+    "notes": "The claim score is in the uncertain band but exceeds the decision threshold of 0.599. Similar cases show a 40% fraud rate (above the 25% baseline), but do not reach the threshold for overwhelming evidence required for rejection. Therefore, a verdict of concern is submitted.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.778 (band: uncertain [0.24, 0.8]), which is at or above the decision threshold of 0.599.",
+     "Under the Verdict rule, a verdict of 'concern' is warranted because the score is at or above the decision threshold (0.778 >= 0.599).",
+     "SHAP analysis shows primary risk-increasing factor is incident_severity = 'Major Damage' (+2.547), followed by policy_annual_premium = 1740.57 (+0.446) and age = 28 (+0.355).",
+     "find_similar_fraud_cases identified 2 of 5 (40%) similar past claims as fraudulent, compared to the baseline rate of ~25%."
+    ],
+    "confidence": "medium",
+    "verdict": "concern",
+    "risk_level": "high",
+    "fraud_score": 0.778
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8958,
+   "cached_calls": 0,
+   "seconds": 20.67,
+   "error": null
+  },
+  {
+   "t": 1795879196.263,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim is covered and within policy limits, but flagged with concern due to the COV-3 new-policy review rule requiring enhanced review prior to disbursement.",
+    "verdict": "concern",
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 32480,
+    "rules_cited": [
+     "COV-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Incident occurred 46 days after the policy bind date (bound 2014-12-05, incident 2015-01-20), triggering enhanced review under COV-3 (incident within 60 days of policy binding).",
+     "Vehicle claim of $26,040 is within the actual cash value limit of $80,688 (LIM-2); no appraisal required.",
+     "Injury claim of $3,720 is within the medical payments sub-limit of $20,000 (LIM-3) and below the $15,000 threshold requiring a police report under DOC-3.",
+     "Total exposure of $33,480 is within liability limits of $500,000/$1,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies (LIM-1), resulting in a payable amount after limits of $32,480."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required single vehicle accident injury medical documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "COV-3 new-policy review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12499,
+   "cached_calls": 0,
+   "seconds": 21.58,
+   "error": null
+  },
+  {
+   "t": 1795879196.266,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795879210.243,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "documents_requested": [],
+    "decision": "investigate",
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "rework_reason": "",
+    "explanation": "Claim C0673 requires referral to an investigator and claims adjuster under DEC-1 due to fraud risk indicators and policy inception timing. The incident occurred on January 20, 2015, just 46 days after the policy was bound on December 5, 2014, triggering a mandatory review under rule COV-3 for incidents within 60 days of policy binding. In addition, the fraud assessment resulted in a verdict of concern with a fraud score of 0.778, exceeding the 0.599 threshold, where the fraud model's main reasons were the major incident severity, annual premium amount, and insured age. Although the claimed total of $33,480 ($32,480 payable after applying the $1,000 deductible under LIM-1) aligns with expected repair benchmarks, these policy and fraud flags require formal investigation before funds can be released.",
+    "key_reasons": [
+     "Fraud agent returned a verdict of concern with a fraud score of 0.778, exceeding the decision threshold of 0.599.",
+     "Policy rule COV-3 requires an adjuster review because the incident occurred 46 days after policy binding (within the 60-day window)."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4477,
+   "cached_calls": 0,
+   "seconds": 13.97,
+   "error": null
+  },
+  {
+   "t": 1795879210.243,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879210.246,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

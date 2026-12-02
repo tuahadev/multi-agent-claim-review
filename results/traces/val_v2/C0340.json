@@ -1,0 +1,385 @@
+{
+ "claim_id": "C0340",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 35.9,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 23044,
+  "cached_calls": 7,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0340 is recommended for investigation under rule DEC-1 because the Fraud specialist returned a verdict of concern with a fraud score of 0.758, exceeding the 0.599 threshold. The fraud model's primary drivers included an elevated claim-to-premium ratio of 59.72, and historical comparison revealed that three of five similar past claims resulted in fraud. Additionally, the claim was filed 40 days after the incident date, triggering rule DOC-1 which requires a written explanation for the reporting delay. If coverage is ultimately affirmed, payable damages should be capped at $63,340 after applying the $500 deductible under LIM-1 and disallowing the $960 that exceeds the $12,000 medical payments sub-limit under LIM-3.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "anomalies": [],
+   "summary": "Claim C0340 involves a 2014 Audi A3 in a three-vehicle side collision on 01 March 2015 in Arlington, VA, resulting in a total loss, two third-party injuries, and property damage. The total claim of $64,800 accurately sums the vehicle ($45,360), injury ($12,960), and property ($6,480) components. All field validation checks passed with zero errors or warnings; no police report is required under DOC-3 as the injury claim does not exceed $15,000, and the claim is fully usable for subsequent assessment.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $12,960 is within typical range ($3,922 - $14,900, median $7,120).",
+     "Property claim of $6,480 is within typical range ($4,296 - $14,260, median $7,470).",
+     "Vehicle claim of $45,360 is within typical range ($28,316 - $59,526, median $44,010).",
+     "Total claim amount of $64,800 is within typical range ($39,784 - $84,064, median $60,750)."
+    ],
+    "verdict": "ok",
+    "notes": "Claim amounts are consistent with benchmarks for a multi-vehicle collision resulting in a total loss. No components are inflated.",
+    "inflated_components": []
+   },
+   "fraud": {
+    "confidence": "high",
+    "evidence": [
+     "Per the Verdict rule, a verdict of 'concern' is required because the fraud score of 0.758 is at or above the decision threshold of 0.599 (score_fraud).",
+     "Fraud band is uncertain ([0.24, 0.8]), which prompted SHAP analysis and similar cases search per Evidence policy 4.",
+     "explain_fraud_score shows top risk-increasing features: insured_hobbies='cross-fit' (+3.107 SHAP) and claim_to_premium_ratio=59.72 (+0.302 SHAP); risk-lowering features include incident_severity='Total Loss' (-0.619 SHAP).",
+     "find_similar_fraud_cases found 3 of 5 similar past claims (C0699, C0065, C0722) resulted in fraud, corroborating elevated risk compared to the ~25% baseline rate."
+    ],
+    "notes": "Claim C0340 fraud score exceeds the decision threshold, and similar historical claims show a 60% (3 of 5) fraud incidence. Referral for SIU review is recommended.",
+    "risk_level": "high",
+    "fraud_score": 0.758,
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "claim_to_premium_ratio = 59.72 (SHAP +0.302)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ]
+   },
+   "policy": {
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (reported 40 days after incident, per DOC-1)"
+    ],
+    "notes": "Claim is covered but flagged as concern due to the medical sub-limit excess (LIM-3) and mandatory written explanation for late reporting (DOC-1) required prior to disbursement per DEC-1.",
+    "confidence": "high",
+    "payable_amount": 63340,
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEC-1"
+    ],
+    "evidence": [
+     "Claim filed on 2015-04-10, 40 days after the 2015-03-01 incident (within 31\u201360 day window); requires written explanation for delay before payment per DOC-1.",
+     "Injury claim of $12,960 exceeds the $12,000 medical payments sub-limit by $960, which is not payable under LIM-3.",
+     "Vehicle claim of $45,360 is within the vehicle ACV limit of $91,200 under LIM-2 (no independent appraisal needed).",
+     "Total exposure of $64,800 is within 100/300 liability limits under LIM-4/LIM-5.",
+     "Deductible of $500 applied under LIM-1, resulting in total non-payable reductions of $1,460 and payable amount of $63,340.",
+     "No police report required under DOC-3 since injury claim ($12,960) does not exceed $15,000."
+    ],
+    "verdict": "concern"
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "escalation_reason": "",
+   "explanation": "Claim C0340 is recommended for investigation under rule DEC-1 because the Fraud specialist returned a verdict of concern with a fraud score of 0.758, exceeding the 0.599 threshold. The fraud model's primary drivers included an elevated claim-to-premium ratio of 59.72, and historical comparison revealed that three of five similar past claims resulted in fraud. Additionally, the claim was filed 40 days after the incident date, triggering rule DOC-1 which requires a written explanation for the reporting delay. If coverage is ultimately affirmed, payable damages should be capped at $63,340 after applying the $500 deductible under LIM-1 and disallowing the $960 that exceeds the $12,000 medical payments sub-limit under LIM-3.",
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "decision": "investigate",
+   "rework_reason": "",
+   "key_reasons": [
+    "Fraud agent verdict is concern with an elevated fraud score of 0.758 (threshold 0.599) and 60% fraud incidence among similar past claims.",
+    "Claim filing was delayed 40 days post-incident, requiring a written explanation under DOC-1 prior to resolution.",
+    "Injury claim exceeds the $12,000 medical sub-limit by $960 under LIM-3, and a $500 deductible applies under LIM-1."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879056.274,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "anomalies": [],
+    "summary": "Claim C0340 involves a 2014 Audi A3 in a three-vehicle side collision on 01 March 2015 in Arlington, VA, resulting in a total loss, two third-party injuries, and property damage. The total claim of $64,800 accurately sums the vehicle ($45,360), injury ($12,960), and property ($6,480) components. All field validation checks passed with zero errors or warnings; no police report is required under DOC-3 as the injury claim does not exceed $15,000, and the claim is fully usable for subsequent assessment.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.26,
+   "error": null
+  },
+  {
+   "t": 1795879056.274,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879056.459,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $12,960 is within typical range ($3,922 - $14,900, median $7,120).",
+     "Property claim of $6,480 is within typical range ($4,296 - $14,260, median $7,470).",
+     "Vehicle claim of $45,360 is within typical range ($28,316 - $59,526, median $44,010).",
+     "Total claim amount of $64,800 is within typical range ($39,784 - $84,064, median $60,750)."
+    ],
+    "verdict": "ok",
+    "notes": "Claim amounts are consistent with benchmarks for a multi-vehicle collision resulting in a total loss. No components are inflated.",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.17,
+   "error": null
+  },
+  {
+   "t": 1795879076.955,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "Per the Verdict rule, a verdict of 'concern' is required because the fraud score of 0.758 is at or above the decision threshold of 0.599 (score_fraud).",
+     "Fraud band is uncertain ([0.24, 0.8]), which prompted SHAP analysis and similar cases search per Evidence policy 4.",
+     "explain_fraud_score shows top risk-increasing features: insured_hobbies='cross-fit' (+3.107 SHAP) and claim_to_premium_ratio=59.72 (+0.302 SHAP); risk-lowering features include incident_severity='Total Loss' (-0.619 SHAP).",
+     "find_similar_fraud_cases found 3 of 5 similar past claims (C0699, C0065, C0722) resulted in fraud, corroborating elevated risk compared to the ~25% baseline rate."
+    ],
+    "notes": "Claim C0340 fraud score exceeds the decision threshold, and similar historical claims show a 60% (3 of 5) fraud incidence. Referral for SIU review is recommended.",
+    "risk_level": "high",
+    "fraud_score": 0.758,
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies = cross-fit (SHAP +3.107)",
+     "claim_to_premium_ratio = 59.72 (SHAP +0.302)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0340",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "k": 5,
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10911,
+   "cached_calls": 0,
+   "seconds": 20.58,
+   "error": null
+  },
+  {
+   "t": 1795879070.483,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (reported 40 days after incident, per DOC-1)"
+    ],
+    "notes": "Claim is covered but flagged as concern due to the medical sub-limit excess (LIM-3) and mandatory written explanation for late reporting (DOC-1) required prior to disbursement per DEC-1.",
+    "confidence": "high",
+    "payable_amount": 63340,
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEC-1"
+    ],
+    "evidence": [
+     "Claim filed on 2015-04-10, 40 days after the 2015-03-01 incident (within 31\u201360 day window); requires written explanation for delay before payment per DOC-1.",
+     "Injury claim of $12,960 exceeds the $12,000 medical payments sub-limit by $960, which is not payable under LIM-3.",
+     "Vehicle claim of $45,360 is within the vehicle ACV limit of $91,200 under LIM-2 (no independent appraisal needed).",
+     "Total exposure of $64,800 is within 100/300 liability limits under LIM-4/LIM-5.",
+     "Deductible of $500 applied under LIM-1, resulting in total non-payable reductions of $1,460 and payable amount of $63,340.",
+     "No police report required under DOC-3 since injury claim ($12,960) does not exceed $15,000."
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0340"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "claim filing deadline timely notice late reporting days"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report driver statements documentation DOC-3 DOC-4"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7749,
+   "cached_calls": 1,
+   "seconds": 14.02,
+   "error": null
+  },
+  {
+   "t": 1795879076.957,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795879091.939,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "escalation_reason": "",
+    "explanation": "Claim C0340 is recommended for investigation under rule DEC-1 because the Fraud specialist returned a verdict of concern with a fraud score of 0.758, exceeding the 0.599 threshold. The fraud model's primary drivers included an elevated claim-to-premium ratio of 59.72, and historical comparison revealed that three of five similar past claims resulted in fraud. Additionally, the claim was filed 40 days after the incident date, triggering rule DOC-1 which requires a written explanation for the reporting delay. If coverage is ultimately affirmed, payable damages should be capped at $63,340 after applying the $500 deductible under LIM-1 and disallowing the $960 that exceeds the $12,000 medical payments sub-limit under LIM-3.",
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "decision": "investigate",
+    "rework_reason": "",
+    "key_reasons": [
+     "Fraud agent verdict is concern with an elevated fraud score of 0.758 (threshold 0.599) and 60% fraud incidence among similar past claims.",
+     "Claim filing was delayed 40 days post-incident, requiring a written explanation under DOC-1 prior to resolution.",
+     "Injury claim exceeds the $12,000 medical sub-limit by $960 under LIM-3, and a $500 deductible applies under LIM-1."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4384,
+   "cached_calls": 0,
+   "seconds": 14.98,
+   "error": null
+  },
+  {
+   "t": 1795879091.94,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879091.941,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

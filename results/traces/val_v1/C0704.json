@@ -1,0 +1,378 @@
+{
+ "claim_id": "C0704",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 63.4,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 40769,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0704 meets policy coverage and documentation requirements under rules LIM-1 through LIM-5 and DOC-3, with claimed damage totaling $41,580 ($40,580 net of the $1,000 deductible) falling well within expected benchmark ranges. However, under policy DEC-1, the claim warrants further investigation because the fraud risk is assessed as medium with a score of 0.626, exceeding the 0.599 review threshold. The fraud model's main reasons for the elevated score were the major incident severity and the presence of three witnesses. Furthermore, historical case matching revealed that 3 out of the 5 most similar past claims (60%) were fraudulent, well above the typical 25% baseline. A focused investigation to verify the collision circumstances and interview the witnesses is advised before releasing funds.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [],
+   "summary": "Claim C0704 involves a 39-year-old insured reporting a multi-vehicle rear collision involving three vehicles on 24 February 2015 in Northbend, NY, which resulted in major vehicle damage, one third-party bodily injury, and third-party property damage. The fire department was contacted at the scene, and no police report was filed, which complies with policy DOC-3 as the $3,780 injury claim is below the $15,000 threshold. The total claimed amount is $41,580 ($30,240 vehicle, $7,560 property, $3,780 injury) against a policy bound on 13 June 1994 with 500/1000 CSL limits and a $1,000 deductible, filed 24 days after the incident on 20 March 2015.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "notes": "All claimed amounts are reasonable and well within or below the expected benchmark ranges for a major multi-vehicle collision.",
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "typical_range_deviation benchmark against 105 Multi-vehicle Collision / Major Damage claims shows no components above the typical range (any_above_range: false).",
+     "Injury claim of $3,780 is below the typical 10th-90th percentile range of $4,754 to $14,452 (median $7,460).",
+     "Property claim of $7,560 is within the typical range of $5,014 to $14,596 (median $7,760, -2.6% from median).",
+     "Vehicle claim of $30,240 is below the typical range of $31,260 to $54,654 (median $46,000).",
+     "Total claim of $41,580 is below the typical range of $43,500 to $78,562 (median $64,100)."
+    ]
+   },
+   "fraud": {
+    "verdict": "concern",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.626, placing it in the uncertain band [0.24, 0.80] and slightly above the decision threshold of 0.599.",
+     "SHAP analysis shows incident_severity = 'Major Damage' (+2.547) and witnesses = 3 (+0.343) increase risk, while insured_hobbies = 'exercise' (-0.690), insured_relationship = 'own-child' (-0.329), and number_of_vehicles_involved = 3 (-0.322) mitigate risk.",
+     "find_similar_fraud_cases identified that 3 of 5 (60%) most similar past claims were fraudulent (C0967, C0701, C0254), compared to the baseline rate of approximately 25%.",
+     "Per policy DOC-3, no police report is required since the injury claim of $3,780 is below the $15,000 threshold, but the elevated fraud score and cluster of similar fraudulent claims warrant further review."
+    ],
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "3 of 5 similar historical claims were fraudulent (60% vs 25% base rate)",
+     "insured_hobbies = exercise (-0.690 SHAP)"
+    ],
+    "notes": "Claim C0704 falls within the uncertain fraud band (0.626). Because 60% of closely matching past claims were fraudulent, this claim is flagged with medium risk for additional claims review rather than immediate clearance or outright rejection.",
+    "fraud_score": 0.626,
+    "confidence": "medium"
+   },
+   "policy": {
+    "payable_amount": 40580,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "verdict": "ok",
+    "notes": "Claim meets all policy coverage, documentation, and limit requirements without issue.",
+    "documentation_required": [],
+    "confidence": "high",
+    "evidence": [
+     "Per check_limits, all claimed amounts are within policy limits: LIM-2 vehicle claim of $30,240 is below the $95,000 ACV cap; LIM-3 injury claim of $3,780 is below the $20,000 medical payments sub-limit; LIM-4/LIM-5 total exposure of $41,580 is well within the 500/1000 liability limit.",
+     "Under LIM-1, the $1,000 deductible applies to the total claim of $41,580, leaving a net payable amount of $40,580. Independent appraisal is not required.",
+     "Under DOC-3, a police report is only required if the injury claim exceeds $15,000; the claimed injury amount is $3,780, so the lack of a police report does not restrict payment.",
+     "Under DEF-2, third-party bodily injury (1) and third-party property damage are consistent with the multi-vehicle collision details.",
+     "The claim was filed 24 days post-incident, within standard filing guidelines, on an active policy bound in 1994."
+    ]
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Fraud score of 0.626 exceeds the 0.599 threshold, placing the claim in the medium fraud risk category.",
+    "The fraud model's main reasons for elevated risk were the major damage severity and the presence of three witnesses.",
+    "Historical pattern analysis found 3 of 5 (60%) closely matching past claims were fraudulent versus a 25% baseline.",
+    "Policy DEC-1 directs claims with medium fraud risk to further investigation prior to settlement."
+   ],
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "explanation": "Claim C0704 meets policy coverage and documentation requirements under rules LIM-1 through LIM-5 and DOC-3, with claimed damage totaling $41,580 ($40,580 net of the $1,000 deductible) falling well within expected benchmark ranges. However, under policy DEC-1, the claim warrants further investigation because the fraud risk is assessed as medium with a score of 0.626, exceeding the 0.599 review threshold. The fraud model's main reasons for the elevated score were the major incident severity and the presence of three witnesses. Furthermore, historical case matching revealed that 3 out of the 5 most similar past claims (60%) were fraudulent, well above the typical 25% baseline. A focused investigation to verify the collision circumstances and interview the witnesses is advised before releasing funds.",
+   "confidence": "medium",
+   "rework_reason": "",
+   "decision": "investigate",
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878317.302,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [],
+    "summary": "Claim C0704 involves a 39-year-old insured reporting a multi-vehicle rear collision involving three vehicles on 24 February 2015 in Northbend, NY, which resulted in major vehicle damage, one third-party bodily injury, and third-party property damage. The fire department was contacted at the scene, and no police report was filed, which complies with policy DOC-3 as the $3,780 injury claim is below the $15,000 threshold. The total claimed amount is $41,580 ($30,240 vehicle, $7,560 property, $3,780 injury) against a policy bound on 13 June 1994 with 500/1000 CSL limits and a $1,000 deductible, filed 24 days after the incident on 20 March 2015.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11450,
+   "cached_calls": 0,
+   "seconds": 29.39,
+   "error": null
+  },
+  {
+   "t": 1795878317.302,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878328.196,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "All claimed amounts are reasonable and well within or below the expected benchmark ranges for a major multi-vehicle collision.",
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "typical_range_deviation benchmark against 105 Multi-vehicle Collision / Major Damage claims shows no components above the typical range (any_above_range: false).",
+     "Injury claim of $3,780 is below the typical 10th-90th percentile range of $4,754 to $14,452 (median $7,460).",
+     "Property claim of $7,560 is within the typical range of $5,014 to $14,596 (median $7,760, -2.6% from median).",
+     "Vehicle claim of $30,240 is below the typical range of $31,260 to $54,654 (median $46,000).",
+     "Total claim of $41,580 is below the typical range of $43,500 to $78,562 (median $64,100)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4724,
+   "cached_calls": 0,
+   "seconds": 10.89,
+   "error": null
+  },
+  {
+   "t": 1795878335.482,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.626, placing it in the uncertain band [0.24, 0.80] and slightly above the decision threshold of 0.599.",
+     "SHAP analysis shows incident_severity = 'Major Damage' (+2.547) and witnesses = 3 (+0.343) increase risk, while insured_hobbies = 'exercise' (-0.690), insured_relationship = 'own-child' (-0.329), and number_of_vehicles_involved = 3 (-0.322) mitigate risk.",
+     "find_similar_fraud_cases identified that 3 of 5 (60%) most similar past claims were fraudulent (C0967, C0701, C0254), compared to the baseline rate of approximately 25%.",
+     "Per policy DOC-3, no police report is required since the injury claim of $3,780 is below the $15,000 threshold, but the elevated fraud score and cluster of similar fraudulent claims warrant further review."
+    ],
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "3 of 5 similar historical claims were fraudulent (60% vs 25% base rate)",
+     "insured_hobbies = exercise (-0.690 SHAP)"
+    ],
+    "notes": "Claim C0704 falls within the uncertain fraud band (0.626). Because 60% of closely matching past claims were fraudulent, this claim is flagged with medium risk for additional claims review rather than immediate clearance or outright rejection.",
+    "fraud_score": 0.626,
+    "confidence": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8540,
+   "cached_calls": 0,
+   "seconds": 18.17,
+   "error": null
+  },
+  {
+   "t": 1795878336.81,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 40580,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "verdict": "ok",
+    "notes": "Claim meets all policy coverage, documentation, and limit requirements without issue.",
+    "documentation_required": [],
+    "confidence": "high",
+    "evidence": [
+     "Per check_limits, all claimed amounts are within policy limits: LIM-2 vehicle claim of $30,240 is below the $95,000 ACV cap; LIM-3 injury claim of $3,780 is below the $20,000 medical payments sub-limit; LIM-4/LIM-5 total exposure of $41,580 is well within the 500/1000 liability limit.",
+     "Under LIM-1, the $1,000 deductible applies to the total claim of $41,580, leaving a net payable amount of $40,580. Independent appraisal is not required.",
+     "Under DOC-3, a police report is only required if the injury claim exceeds $15,000; the claimed injury amount is $3,780, so the lack of a police report does not restrict payment.",
+     "Under DEF-2, third-party bodily injury (1) and third-party property damage are consistent with the multi-vehicle collision details.",
+     "The claim was filed 24 days post-incident, within standard filing guidelines, on an active policy bound in 1994."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0704"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi-vehicle collision police report third-party bodily injury property damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "liability claim third-party property damage documentation requirement"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11759,
+   "cached_calls": 0,
+   "seconds": 19.48,
+   "error": null
+  },
+  {
+   "t": 1795878336.813,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795878351.346,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Fraud score of 0.626 exceeds the 0.599 threshold, placing the claim in the medium fraud risk category.",
+     "The fraud model's main reasons for elevated risk were the major damage severity and the presence of three witnesses.",
+     "Historical pattern analysis found 3 of 5 (60%) closely matching past claims were fraudulent versus a 25% baseline.",
+     "Policy DEC-1 directs claims with medium fraud risk to further investigation prior to settlement."
+    ],
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "explanation": "Claim C0704 meets policy coverage and documentation requirements under rules LIM-1 through LIM-5 and DOC-3, with claimed damage totaling $41,580 ($40,580 net of the $1,000 deductible) falling well within expected benchmark ranges. However, under policy DEC-1, the claim warrants further investigation because the fraud risk is assessed as medium with a score of 0.626, exceeding the 0.599 review threshold. The fraud model's main reasons for the elevated score were the major incident severity and the presence of three witnesses. Furthermore, historical case matching revealed that 3 out of the 5 most similar past claims (60%) were fraudulent, well above the typical 25% baseline. A focused investigation to verify the collision circumstances and interview the witnesses is advised before releasing funds.",
+    "confidence": "medium",
+    "rework_reason": "",
+    "decision": "investigate",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4296,
+   "cached_calls": 0,
+   "seconds": 14.53,
+   "error": null
+  },
+  {
+   "t": 1795878351.347,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878351.349,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

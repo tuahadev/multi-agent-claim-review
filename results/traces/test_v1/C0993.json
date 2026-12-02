@@ -1,0 +1,381 @@
+{
+ "claim_id": "C0993",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 98.8,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 37578,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0993 is recommended for approval with a net payable amount of $59,200 after applying the $1,000 deductible under rule LIM-1 to the $60,200 total claim. The multi-vehicle collision is a covered loss event under rule COV-2, and both the $48,160 vehicle claim and $6,020 injury claim remain within their respective policy limits under rules LIM-2 and LIM-3. No mandatory police report was required under rule DOC-3 since the injury claim does not exceed $15,000. All claimed amounts are consistent with benchmark data for total loss multi-vehicle collisions, and the fraud model assigned a very low risk score of 0.05. With complete documentation and no indicators of fraud or inflation, the claim satisfies all requirements for approval under policy rule DEC-1.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0993 was filed on 24 February 2015 for a multi-vehicle collision occurring on 17 February 2015 in Hillsdale, OH, involving 3 vehicles and resulting in total loss damage to the insured's 2012 Volkswagen Passat. The insured claimed a total of $60,200 ($48,160 vehicle, $6,020 property, and $6,020 injury) under a policy bound on 08 December 2001 with 250/500 coverage limits and a $1,000 deductible. There was one witness, zero third-party bodily injuries, and authorities categorized as 'Other' were contacted.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "field": "property_damage",
+     "reason": "Per DEF-2, property_damage reflects damage to third-party property and is independent of property_claim. Reference data shows 36.0% of multi-vehicle collision claims have an unknown value for this field, indicating a routine omission with no bearing on coverage.",
+     "value": "unknown",
+     "classification": "expected"
+    },
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "police_report_available",
+     "reason": "A police report is required only for vehicle theft (DOC-2) or injury claims exceeding $15,000 (DOC-3). In this multi-vehicle collision with an injury claim of $6,020, a police report is not mandatory under policy rules, and reference data confirms 35.7% of multi-vehicle collision claims have an unknown status."
+    }
+   ],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claim amounts are plausible and consistent with typical historical benchmarks for comparable incidents.",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Multi-vehicle Collision / Total Loss incidents based on 103 benchmark claims.",
+     "Total claim amount of $60,200 is within typical range ($39,784 to $84,064; median $60,750, -0.9% deviation).",
+     "Vehicle claim of $48,160 is within typical range ($28,316 to $59,526; median $44,010, +9.4% deviation).",
+     "Property claim of $6,020 is within typical range ($4,296 to $14,260; median $7,470, -19.4% deviation).",
+     "Injury claim of $6,020 is within typical range ($3,922 to $14,900; median $7,120, -15.4% deviation); per DEF-2, bodily_injuries=0 refers to third parties and is consistent with a first-party injury claim."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.05, placing the claim in the 'low' band (below the uncertain band minimum of 0.24, decision threshold 0.599).",
+     "No red flags were forwarded by Intake.",
+     "The insured has been a customer for 124 months (4,819 days between policy bind on 2001-12-08 and incident date 2015-02-17).",
+     "Per DEF-2, bodily_injuries describes third parties (0 reported), which is consistent with the insured's own injury claim of $6,020."
+    ],
+    "verdict": "ok",
+    "key_factors": [
+     "Fraud score 0.05 in low band",
+     "Tenure of 124 months / 4,819 days policy-to-incident",
+     "No intake red flags"
+    ],
+    "notes": "Fraud score is well within the low band (0.05 vs uncertain band threshold 0.24). No red flags were identified by Intake, and tenure is substantial. Approved for normal claims processing.",
+    "fraud_score": 0.05,
+    "risk_level": "low"
+   },
+   "policy": {
+    "documentation_required": [],
+    "notes": "Claim meets all coverage requirements and is within all policy limits. Deductible of $1,000 deducted from total claimed amount.",
+    "evidence": [
+     "COV-2: Multi-vehicle collision is a covered loss type under collision coverage.",
+     "LIM-1: Deductible of $1,000 applies to total claim of $60,200, resulting in a net payable amount of $59,200.",
+     "LIM-2: Vehicle claim of $48,160 is within the vehicle actual cash value (ACV) cap of $84,050; no independent appraisal required.",
+     "LIM-3: Injury claim of $6,020 is well within the $16,000 medical payments sub-limit.",
+     "DOC-3: Police report is not required because injury claim ($6,020) does not exceed $15,000.",
+     "Claim filed 7 days after incident date (2015-02-17 to 2015-02-24), well within standard filing deadlines."
+    ],
+    "payable_amount": 59200,
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "escalation_reason": "",
+   "decision": "approve",
+   "confidence": "high",
+   "explanation": "Claim C0993 is recommended for approval with a net payable amount of $59,200 after applying the $1,000 deductible under rule LIM-1 to the $60,200 total claim. The multi-vehicle collision is a covered loss event under rule COV-2, and both the $48,160 vehicle claim and $6,020 injury claim remain within their respective policy limits under rules LIM-2 and LIM-3. No mandatory police report was required under rule DOC-3 since the injury claim does not exceed $15,000. All claimed amounts are consistent with benchmark data for total loss multi-vehicle collisions, and the fraud model assigned a very low risk score of 0.05. With complete documentation and no indicators of fraud or inflation, the claim satisfies all requirements for approval under policy rule DEC-1.",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Multi-vehicle collision is covered under rule COV-2 with net payable amount of $59,200 after applying the $1,000 deductible under LIM-1.",
+    "All claim components fall within policy limits under LIM-2 and LIM-3, and no police report is required under DOC-3.",
+    "Claimed amounts are consistent with benchmark cost ranges for total loss multi-vehicle collisions.",
+    "Fraud model evaluated the claim at a low risk score of 0.05 with no red flags."
+   ],
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795871522.471,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0993 was filed on 24 February 2015 for a multi-vehicle collision occurring on 17 February 2015 in Hillsdale, OH, involving 3 vehicles and resulting in total loss damage to the insured's 2012 Volkswagen Passat. The insured claimed a total of $60,200 ($48,160 vehicle, $6,020 property, and $6,020 injury) under a policy bound on 08 December 2001 with 250/500 coverage limits and a $1,000 deductible. There was one witness, zero third-party bodily injuries, and authorities categorized as 'Other' were contacted.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "field": "property_damage",
+      "reason": "Per DEF-2, property_damage reflects damage to third-party property and is independent of property_claim. Reference data shows 36.0% of multi-vehicle collision claims have an unknown value for this field, indicating a routine omission with no bearing on coverage.",
+      "value": "unknown",
+      "classification": "expected"
+     },
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "police_report_available",
+      "reason": "A police report is required only for vehicle theft (DOC-2) or injury claims exceeding $15,000 (DOC-3). In this multi-vehicle collision with an injury claim of $6,020, a police report is not mandatory under policy rules, and reference data confirms 35.7% of multi-vehicle collision claims have an unknown status."
+     }
+    ],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0993"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12710,
+   "cached_calls": 0,
+   "seconds": 49.7,
+   "error": null
+  },
+  {
+   "t": 1795871522.471,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871557.007,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim amounts are plausible and consistent with typical historical benchmarks for comparable incidents.",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Multi-vehicle Collision / Total Loss incidents based on 103 benchmark claims.",
+     "Total claim amount of $60,200 is within typical range ($39,784 to $84,064; median $60,750, -0.9% deviation).",
+     "Vehicle claim of $48,160 is within typical range ($28,316 to $59,526; median $44,010, +9.4% deviation).",
+     "Property claim of $6,020 is within typical range ($4,296 to $14,260; median $7,470, -19.4% deviation).",
+     "Injury claim of $6,020 is within typical range ($3,922 to $14,900; median $7,120, -15.4% deviation); per DEF-2, bodily_injuries=0 refers to third parties and is consistent with a first-party injury claim."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0993"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4888,
+   "cached_calls": 0,
+   "seconds": 34.53,
+   "error": null
+  },
+  {
+   "t": 1795871535.174,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.05, placing the claim in the 'low' band (below the uncertain band minimum of 0.24, decision threshold 0.599).",
+     "No red flags were forwarded by Intake.",
+     "The insured has been a customer for 124 months (4,819 days between policy bind on 2001-12-08 and incident date 2015-02-17).",
+     "Per DEF-2, bodily_injuries describes third parties (0 reported), which is consistent with the insured's own injury claim of $6,020."
+    ],
+    "verdict": "ok",
+    "key_factors": [
+     "Fraud score 0.05 in low band",
+     "Tenure of 124 months / 4,819 days policy-to-incident",
+     "No intake red flags"
+    ],
+    "notes": "Fraud score is well within the low band (0.05 vs uncertain band threshold 0.24). No red flags were identified by Intake, and tenure is substantial. Approved for normal claims processing.",
+    "fraud_score": 0.05,
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0993"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5002,
+   "cached_calls": 0,
+   "seconds": 12.69,
+   "error": null
+  },
+  {
+   "t": 1795871540.124,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "notes": "Claim meets all coverage requirements and is within all policy limits. Deductible of $1,000 deducted from total claimed amount.",
+    "evidence": [
+     "COV-2: Multi-vehicle collision is a covered loss type under collision coverage.",
+     "LIM-1: Deductible of $1,000 applies to total claim of $60,200, resulting in a net payable amount of $59,200.",
+     "LIM-2: Vehicle claim of $48,160 is within the vehicle actual cash value (ACV) cap of $84,050; no independent appraisal required.",
+     "LIM-3: Injury claim of $6,020 is well within the $16,000 medical payments sub-limit.",
+     "DOC-3: Police report is not required because injury claim ($6,020) does not exceed $15,000.",
+     "Claim filed 7 days after incident date (2015-02-17 to 2015-02-24), well within standard filing deadlines."
+    ],
+    "payable_amount": 59200,
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0993"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required multi-vehicle collision documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report documentation required total loss multi-vehicle"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10737,
+   "cached_calls": 0,
+   "seconds": 17.64,
+   "error": null
+  },
+  {
+   "t": 1795871557.01,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871571.59,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "escalation_reason": "",
+    "decision": "approve",
+    "confidence": "high",
+    "explanation": "Claim C0993 is recommended for approval with a net payable amount of $59,200 after applying the $1,000 deductible under rule LIM-1 to the $60,200 total claim. The multi-vehicle collision is a covered loss event under rule COV-2, and both the $48,160 vehicle claim and $6,020 injury claim remain within their respective policy limits under rules LIM-2 and LIM-3. No mandatory police report was required under rule DOC-3 since the injury claim does not exceed $15,000. All claimed amounts are consistent with benchmark data for total loss multi-vehicle collisions, and the fraud model assigned a very low risk score of 0.05. With complete documentation and no indicators of fraud or inflation, the claim satisfies all requirements for approval under policy rule DEC-1.",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Multi-vehicle collision is covered under rule COV-2 with net payable amount of $59,200 after applying the $1,000 deductible under LIM-1.",
+     "All claim components fall within policy limits under LIM-2 and LIM-3, and no police report is required under DOC-3.",
+     "Claimed amounts are consistent with benchmark cost ranges for total loss multi-vehicle collisions.",
+     "Fraud model evaluated the claim at a low risk score of 0.05 with no red flags."
+    ],
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4241,
+   "cached_calls": 0,
+   "seconds": 14.58,
+   "error": null
+  },
+  {
+   "t": 1795871571.59,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871571.592,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

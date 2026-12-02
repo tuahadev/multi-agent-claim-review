@@ -1,0 +1,362 @@
+{
+ "claim_id": "C0823",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 58.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 37003,
+  "cached_calls": 0,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0823 involves a single-vehicle collision with total claimed damages of $76,400 that requires further investigation prior to settlement. Under rule LIM-2, the claimed vehicle damage of $53,480 exceeds the actual cash value cap of $45,562 by $7,918, capping the vehicle payout and bringing the adjusted payable amount to $67,482 after applying the $1,000 deductible under rule LIM-1. Furthermore, the claimed injury amount of $15,280 exceeds the 90th percentile ($14,940) of comparable single-vehicle major damage accidents and is more than double the benchmark median of $6,930, warranting a medical records audit. Finally, the fraud screening model produced an elevated score of 0.691 (above the 0.599 review threshold), driven primarily by the severe damage rating, with 40% of similar historical claims having been confirmed fraudulent.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0823 reports a single-vehicle front collision that occurred on January 10, 2015, in Northbrook, NC, involving a 1997 Volkswagen Jetta. Police were contacted, a police report is available, and the claim was filed 4 days after the incident on January 14, 2015. The total claim of $76,400 comprises $15,280 for injuries, $7,640 for property, and $53,480 for vehicle damage, with two third-party injuries and two witnesses noted."
+  },
+  "reports": {
+   "damage": {
+    "confidence": "medium",
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "evidence": [
+     "typical_range_deviation: For Single Vehicle Collision / Major Damage claims (n=91), typical injury claim range is $4,650 (p10) to $14,940 (p90) with a median of $8,080.",
+     "typical_range_deviation: Claimed injury_claim of $15,280 exceeds the 90th percentile by $340 (+89.1% above median) and is flagged as above typical range.",
+     "find_similar_claims: The median injury claim among the 5 most similar claims is $6,930, making the claimed $15,280 more than double the benchmark median, though similar claims C0479 ($19,020) and C0588 ($14,180) also showed elevated injury claims.",
+     "typical_range_deviation: property_claim ($7,640 vs typical $5,160-$17,180), vehicle_claim ($53,480 vs typical $32,550-$66,570), and total_claim_amount ($76,400 vs typical $45,540-$92,730) are all within typical ranges."
+    ],
+    "notes": "The injury claim exceeds the 90th percentile of comparable incidents and is substantially higher than the median of similar claims ($6,930). A medical audit/review is recommended to verify the injury expenses.",
+    "verdict": "concern"
+   },
+   "fraud": {
+    "notes": "Claim C0823 has an elevated fraud score of 0.691 in the uncertain band. Similar past cases show an above-average fraud rate of 40% (2 of 5), but evidence is not overwhelming. A verdict of concern is warranted for further investigation.",
+    "risk_level": "medium",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (SHAP +2.547)",
+     "insured_hobbies: basketball (SHAP -1.011)",
+     "property_damage: NO (SHAP -0.526)",
+     "insured_education_level: PhD (SHAP +0.390)"
+    ],
+    "fraud_score": 0.691,
+    "evidence": [
+     "score_fraud returned a score of 0.691, falling in the uncertain band [0.24, 0.8] but above the decision threshold of 0.599.",
+     "explain_fraud_score identified incident_severity = Major Damage as the primary factor increasing fraud risk (SHAP +2.547), along with insured_education_level = PhD (SHAP +0.390).",
+     "find_similar_fraud_cases showed 2 of 5 similar past claims (40%) were confirmed fraud, exceeding the general base rate of ~25%."
+    ],
+    "verdict": "concern"
+   },
+   "policy": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "Vehicle claim exceeds ACV cap under LIM-2. Claim is covered but payable amount is reduced to $67,482 after applying ACV cap and deductible.",
+    "payable_amount": 67482,
+    "evidence": [
+     "Vehicle claim of $53,480 exceeds vehicle actual cash value (ACV) cap of $45,562 by $7,918 under rule LIM-2; excess is not payable.",
+     "Vehicle claim does not exceed ACV by >25%, so independent appraisal is not required under LIM-2.",
+     "Under LIM-1, the $1,000 policy deductible applies, resulting in a total payable amount of $67,482.",
+     "Injury claim of $15,280 is within the $20,000 Medical Payments sub-limit for policy CSL 500/1000 under rule LIM-3.",
+     "Under rule DOC-3, injury claim over $15,000 requires a police report, which is on file (police_report_available = YES).",
+     "Claim was filed 4 days after the incident, satisfying the 30-day requirement under DOC-1."
+    ]
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "explanation": "Claim C0823 involves a single-vehicle collision with total claimed damages of $76,400 that requires further investigation prior to settlement. Under rule LIM-2, the claimed vehicle damage of $53,480 exceeds the actual cash value cap of $45,562 by $7,918, capping the vehicle payout and bringing the adjusted payable amount to $67,482 after applying the $1,000 deductible under rule LIM-1. Furthermore, the claimed injury amount of $15,280 exceeds the 90th percentile ($14,940) of comparable single-vehicle major damage accidents and is more than double the benchmark median of $6,930, warranting a medical records audit. Finally, the fraud screening model produced an elevated score of 0.691 (above the 0.599 review threshold), driven primarily by the severe damage rating, with 40% of similar historical claims having been confirmed fraudulent.",
+   "escalation_reason": "",
+   "decision": "investigate",
+   "key_reasons": [
+    "Claimed vehicle damage of $53,480 exceeds the actual cash value cap of $45,562 by $7,918 under rule LIM-2.",
+    "The injury claim of $15,280 is substantially elevated, exceeding the 90th percentile benchmark ($14,940) and doubling the similar-claim median ($6,930).",
+    "The fraud risk score of 0.691 exceeds the review threshold of 0.599, and similar historical claims reflect a 40% fraud rate."
+   ],
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866716.622,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0823 reports a single-vehicle front collision that occurred on January 10, 2015, in Northbrook, NC, involving a 1997 Volkswagen Jetta. Police were contacted, a police report is available, and the claim was filed 4 days after the incident on January 14, 2015. The total claim of $76,400 comprises $15,280 for injuries, $7,640 for property, and $53,480 for vehicle damage, with two third-party injuries and two witnesses noted."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5147,
+   "cached_calls": 0,
+   "seconds": 21.77,
+   "error": null
+  },
+  {
+   "t": 1795866716.622,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866735.354,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "medium",
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "evidence": [
+     "typical_range_deviation: For Single Vehicle Collision / Major Damage claims (n=91), typical injury claim range is $4,650 (p10) to $14,940 (p90) with a median of $8,080.",
+     "typical_range_deviation: Claimed injury_claim of $15,280 exceeds the 90th percentile by $340 (+89.1% above median) and is flagged as above typical range.",
+     "find_similar_claims: The median injury claim among the 5 most similar claims is $6,930, making the claimed $15,280 more than double the benchmark median, though similar claims C0479 ($19,020) and C0588 ($14,180) also showed elevated injury claims.",
+     "typical_range_deviation: property_claim ($7,640 vs typical $5,160-$17,180), vehicle_claim ($53,480 vs typical $32,550-$66,570), and total_claim_amount ($76,400 vs typical $45,540-$92,730) are all within typical ranges."
+    ],
+    "notes": "The injury claim exceeds the 90th percentile of comparable incidents and is substantially higher than the median of similar claims ($6,930). A medical audit/review is recommended to verify the injury expenses.",
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7915,
+   "cached_calls": 0,
+   "seconds": 18.73,
+   "error": null
+  },
+  {
+   "t": 1795866734.171,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0823 has an elevated fraud score of 0.691 in the uncertain band. Similar past cases show an above-average fraud rate of 40% (2 of 5), but evidence is not overwhelming. A verdict of concern is warranted for further investigation.",
+    "risk_level": "medium",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (SHAP +2.547)",
+     "insured_hobbies: basketball (SHAP -1.011)",
+     "property_damage: NO (SHAP -0.526)",
+     "insured_education_level: PhD (SHAP +0.390)"
+    ],
+    "fraud_score": 0.691,
+    "evidence": [
+     "score_fraud returned a score of 0.691, falling in the uncertain band [0.24, 0.8] but above the decision threshold of 0.599.",
+     "explain_fraud_score identified incident_severity = Major Damage as the primary factor increasing fraud risk (SHAP +2.547), along with insured_education_level = PhD (SHAP +0.390).",
+     "find_similar_fraud_cases showed 2 of 5 similar past claims (40%) were confirmed fraud, exceeding the general base rate of ~25%."
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8005,
+   "cached_calls": 0,
+   "seconds": 17.54,
+   "error": null
+  },
+  {
+   "t": 1795866738.192,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "Vehicle claim exceeds ACV cap under LIM-2. Claim is covered but payable amount is reduced to $67,482 after applying ACV cap and deductible.",
+    "payable_amount": 67482,
+    "evidence": [
+     "Vehicle claim of $53,480 exceeds vehicle actual cash value (ACV) cap of $45,562 by $7,918 under rule LIM-2; excess is not payable.",
+     "Vehicle claim does not exceed ACV by >25%, so independent appraisal is not required under LIM-2.",
+     "Under LIM-1, the $1,000 policy deductible applies, resulting in a total payable amount of $67,482.",
+     "Injury claim of $15,280 is within the $20,000 Medical Payments sub-limit for policy CSL 500/1000 under rule LIM-3.",
+     "Under rule DOC-3, injury claim over $15,000 requires a police report, which is on file (police_report_available = YES).",
+     "Claim was filed 4 days after the incident, satisfying the 30-day requirement under DOC-1."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0823"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury documentation medical records"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline review rules major damage single vehicle"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11765,
+   "cached_calls": 0,
+   "seconds": 21.55,
+   "error": null
+  },
+  {
+   "t": 1795866738.195,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866753.11,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "explanation": "Claim C0823 involves a single-vehicle collision with total claimed damages of $76,400 that requires further investigation prior to settlement. Under rule LIM-2, the claimed vehicle damage of $53,480 exceeds the actual cash value cap of $45,562 by $7,918, capping the vehicle payout and bringing the adjusted payable amount to $67,482 after applying the $1,000 deductible under rule LIM-1. Furthermore, the claimed injury amount of $15,280 exceeds the 90th percentile ($14,940) of comparable single-vehicle major damage accidents and is more than double the benchmark median of $6,930, warranting a medical records audit. Finally, the fraud screening model produced an elevated score of 0.691 (above the 0.599 review threshold), driven primarily by the severe damage rating, with 40% of similar historical claims having been confirmed fraudulent.",
+    "escalation_reason": "",
+    "decision": "investigate",
+    "key_reasons": [
+     "Claimed vehicle damage of $53,480 exceeds the actual cash value cap of $45,562 by $7,918 under rule LIM-2.",
+     "The injury claim of $15,280 is substantially elevated, exceeding the 90th percentile benchmark ($14,940) and doubling the similar-claim median ($6,930).",
+     "The fraud risk score of 0.691 exceeds the review threshold of 0.599, and similar historical claims reflect a 40% fraud rate."
+    ],
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4171,
+   "cached_calls": 0,
+   "seconds": 14.91,
+   "error": null
+  },
+  {
+   "t": 1795866753.111,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866753.114,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

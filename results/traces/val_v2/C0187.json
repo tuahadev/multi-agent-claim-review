@@ -1,0 +1,359 @@
+{
+ "claim_id": "C0187",
+ "outcome": "final",
+ "final_decision": "request_documents",
+ "supervisor_recommendation": "request_documents",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 21.5,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 12166,
+  "cached_calls": 8,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0187 is covered under the policy, with claimed damages totaling $5,500 that align with benchmark ranges and remain within policy limits. However, because the claim was reported 35 days after the 25 February 2015 incident date, rule DOC-1 requires the insured to provide a written explanation for the filing delay before settlement can proceed. Fraud risk is low, and all required theft reporting conditions under rule DOC-2 have been fulfilled. Once the written delay explanation is received, payment of $3,500 can be disbursed after applying the $2,000 deductible per rule LIM-1.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "collision_type",
+     "classification": "expected",
+     "reason": "Per policy DEF-3, collision_type is expected to be 'unknown' for Vehicle Theft incidents since there is no point of impact."
+    }
+   ],
+   "summary": "Claim C0187 involves a vehicle theft of a 2010 Chevrolet Tahoe on 25 February 2015 in Northbrook, NY, filed 35 days later on 01 April 2015. The total claim is $5,500 ($3,850 vehicle, $1,100 injury, $550 property) under a policy bound on 06 December 2006. Authorities were contacted, a police report is on file, and all validation checks passed without errors or red flags."
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are reasonable and consistent with benchmark distributions for minor damage vehicle theft incidents.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile ranges for Vehicle Theft / Minor Damage incidents (30 reference claims).",
+     "Injury claim of $1,100 is within the typical range ($397 - $1,262; median $780).",
+     "Property claim of $550 is within the typical range ($401 - $1,242; median $660).",
+     "Vehicle claim of $3,850 is within the typical range ($2,086 - $6,246; median $4,120).",
+     "Total claim amount of $5,500 is within the typical range ($3,278 - $8,118; median $5,655)."
+    ],
+    "confidence": "high"
+   },
+   "fraud": {
+    "confidence": "high",
+    "fraud_score": 0.23,
+    "verdict": "ok",
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned fraud_score = 0.23, which is in the low band (< 0.24) and well below the decision threshold of 0.599.",
+     "Intake forwarded no red flags.",
+     "Per verdict policy, claims with a score below the decision threshold and no corroboration are classified as ok."
+    ],
+    "key_factors": [
+     "fraud_score: 0.23 (band: low)",
+     "no Intake red flags"
+    ],
+    "notes": "Claim C0187 shows very low fraud risk based on the model score (0.23) and absence of Intake red flags. No further investigation required."
+   },
+   "policy": {
+    "notes": "Claim is eligible for coverage but payment is on hold pending receipt of the written explanation for late filing per DOC-1 and DEC-1.",
+    "evidence": [
+     "Claim filed 35 days post-incident (incident: 2015-02-25, filed: 2015-04-01), exceeding the 30-day deadline; per DOC-1, claims filed between 31 and 60 days require a written delay explanation before payment.",
+     "Theft documentation requirements under DOC-2 are met: authorities contacted was Police and police report is available (YES).",
+     "Per check_limits, total claimed is $5,500; applying the $2,000 deductible (LIM-1) leaves a payable amount of $3,500.",
+     "All claim sub-amounts are within limits: vehicle claim of $3,850 is well below the ACV cap of $77,460 (LIM-2), injury claim of $1,100 is within the $16,000 medical payments limit (LIM-3), and total exposure is well within the 250/500 liability limits (LIM-4/LIM-5). No independent appraisal needed."
+    ],
+    "documentation_required": [
+     "Written explanation for the delay in filing (filed 35 days after the incident, per DOC-1)"
+    ],
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "payable_amount": 3500,
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "key_reasons": [
+    "Claim was filed 35 days after the incident, requiring a written delay explanation under rule DOC-1 before funds can be released.",
+    "All claimed damages are substantiated and covered, with an adjusted payable amount of $3,500 after applying the $2,000 deductible per rule LIM-1."
+   ],
+   "recommend_escalation": false,
+   "documents_requested": [
+    "Written explanation for the delay in filing (filed 35 days after incident, per rule DOC-1)"
+   ],
+   "explanation": "Claim C0187 is covered under the policy, with claimed damages totaling $5,500 that align with benchmark ranges and remain within policy limits. However, because the claim was reported 35 days after the 25 February 2015 incident date, rule DOC-1 requires the insured to provide a written explanation for the filing delay before settlement can proceed. Fraud risk is low, and all required theft reporting conditions under rule DOC-2 have been fulfilled. Once the written delay explanation is received, payment of $3,500 can be disbursed after applying the $2,000 deductible per rule LIM-1.",
+   "confidence": "high",
+   "rework_reason": "",
+   "decision": "request_documents"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878932.533,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "collision_type",
+      "classification": "expected",
+      "reason": "Per policy DEF-3, collision_type is expected to be 'unknown' for Vehicle Theft incidents since there is no point of impact."
+     }
+    ],
+    "summary": "Claim C0187 involves a vehicle theft of a 2010 Chevrolet Tahoe on 25 February 2015 in Northbrook, NY, filed 35 days later on 01 April 2015. The total claim is $5,500 ($3,850 vehicle, $1,100 injury, $550 property) under a policy bound on 06 December 2006. Authorities were contacted, a police report is on file, and all validation checks passed without errors or red flags."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0187"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Vehicle Theft",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.26,
+   "error": null
+  },
+  {
+   "t": 1795878932.533,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878932.765,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are reasonable and consistent with benchmark distributions for minor damage vehicle theft incidents.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile ranges for Vehicle Theft / Minor Damage incidents (30 reference claims).",
+     "Injury claim of $1,100 is within the typical range ($397 - $1,262; median $780).",
+     "Property claim of $550 is within the typical range ($401 - $1,242; median $660).",
+     "Vehicle claim of $3,850 is within the typical range ($2,086 - $6,246; median $4,120).",
+     "Total claim amount of $5,500 is within the typical range ($3,278 - $8,118; median $5,655)."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0187"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.23,
+   "error": null
+  },
+  {
+   "t": 1795878942.135,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "fraud_score": 0.23,
+    "verdict": "ok",
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned fraud_score = 0.23, which is in the low band (< 0.24) and well below the decision threshold of 0.599.",
+     "Intake forwarded no red flags.",
+     "Per verdict policy, claims with a score below the decision threshold and no corroboration are classified as ok."
+    ],
+    "key_factors": [
+     "fraud_score: 0.23 (band: low)",
+     "no Intake red flags"
+    ],
+    "notes": "Claim C0187 shows very low fraud risk based on the model score (0.23) and absence of Intake red flags. No further investigation required."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0187"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4565,
+   "cached_calls": 0,
+   "seconds": 9.59,
+   "error": null
+  },
+  {
+   "t": 1795878942.542,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim is eligible for coverage but payment is on hold pending receipt of the written explanation for late filing per DOC-1 and DEC-1.",
+    "evidence": [
+     "Claim filed 35 days post-incident (incident: 2015-02-25, filed: 2015-04-01), exceeding the 30-day deadline; per DOC-1, claims filed between 31 and 60 days require a written delay explanation before payment.",
+     "Theft documentation requirements under DOC-2 are met: authorities contacted was Police and police report is available (YES).",
+     "Per check_limits, total claimed is $5,500; applying the $2,000 deductible (LIM-1) leaves a payable amount of $3,500.",
+     "All claim sub-amounts are within limits: vehicle claim of $3,850 is well below the ACV cap of $77,460 (LIM-2), injury claim of $1,100 is within the $16,000 medical payments limit (LIM-3), and total exposure is well within the 250/500 liability limits (LIM-4/LIM-5). No independent appraisal needed."
+    ],
+    "documentation_required": [
+     "Written explanation for the delay in filing (filed 35 days after the incident, per DOC-1)"
+    ],
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "payable_amount": 3500,
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0187"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "k": 4,
+      "query": "filing deadline 30 days vehicle theft documentation police report"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 3915,
+   "cached_calls": 2,
+   "seconds": 9.91,
+   "error": null
+  },
+  {
+   "t": 1795878942.545,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795878953.782,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "key_reasons": [
+     "Claim was filed 35 days after the incident, requiring a written delay explanation under rule DOC-1 before funds can be released.",
+     "All claimed damages are substantiated and covered, with an adjusted payable amount of $3,500 after applying the $2,000 deductible per rule LIM-1."
+    ],
+    "recommend_escalation": false,
+    "documents_requested": [
+     "Written explanation for the delay in filing (filed 35 days after incident, per rule DOC-1)"
+    ],
+    "explanation": "Claim C0187 is covered under the policy, with claimed damages totaling $5,500 that align with benchmark ranges and remain within policy limits. However, because the claim was reported 35 days after the 25 February 2015 incident date, rule DOC-1 requires the insured to provide a written explanation for the filing delay before settlement can proceed. Fraud risk is low, and all required theft reporting conditions under rule DOC-2 have been fulfilled. Once the written delay explanation is received, payment of $3,500 can be disbursed after applying the $2,000 deductible per rule LIM-1.",
+    "confidence": "high",
+    "rework_reason": "",
+    "decision": "request_documents"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3686,
+   "cached_calls": 0,
+   "seconds": 11.23,
+   "error": null
+  },
+  {
+   "t": 1795878953.782,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878953.785,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "request_documents"
+  }
+ ]
+}

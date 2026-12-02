@@ -1,0 +1,359 @@
+{
+ "claim_id": "C0751",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 76.0,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 37157,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0751 involves a single-vehicle collision resulting in a total claim of $63,900, which is fully covered under the active policy. The incident was reported 20 days after occurrence, meeting the 30-day deadline required by DOC-1, and an official police report is documented as available. All claimed amounts fall within policy terms, including the $51,120 vehicle claim under LIM-2 and the $6,390 injury claim under the LIM-3 Medical Payments sub-limit, with a net payable amount of $63,400 after subtracting the $500 deductible per LIM-1. The damage review verified that claimed costs align with benchmark ranges for this incident severity with no signs of inflation. Finally, the fraud evaluation shows a low risk level with a model score of 0.045 and no red flags.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "status": "complete",
+   "summary": "Claim C0751 is a single-vehicle collision involving a 2001 Accura TL that occurred on January 28, 2015, at approximately 06:00 in Columbus, NY. The incident resulted in minor damage with fire department response and an available police report, and was filed 20 days later on February 17, 2015. The total claim of $63,900 comprises $6,390 in injury claims, $6,390 in property claims, and $51,120 in vehicle claims under a policy in force since December 28, 2004.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are well within normal benchmarks for this incident type and severity; no inflation detected.",
+    "evidence": [
+     "All claimed amounts are within typical ranges for Single Vehicle Collision / Minor Damage incidents (n=94 reference claims).",
+     "Injury claim of $6,390 is within the typical range of $4,178 to $15,624 (median $7,825, -18.3% deviation).",
+     "Property claim of $6,390 is within the typical range of $4,381 to $15,088 (median $7,500, -14.8% deviation).",
+     "Vehicle claim of $51,120 is within the typical range of $28,600 to $63,315 (median $46,220, +10.6% deviation).",
+     "Total claim amount of $63,900 is within the typical range of $40,210 to $89,124 (median $63,000, +1.4% deviation)."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "fraud_score": 0.045,
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "key_factors": [
+     "Low fraud score (0.045) in the 'low' band",
+     "No intake red flags",
+     "Long customer tenure (193 months)",
+     "Police report confirmed available"
+    ],
+    "evidence": [
+     "Fraud classifier returned a fraud score of 0.045, placing the claim in the 'low' risk band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags for this claim.",
+     "Long-standing policy tenure of 193 months (bound 2004-12-28, 3,683 days prior to the incident on 2015-01-28).",
+     "Police report is documented as available (police_report_available: YES)."
+    ],
+    "notes": "Claim C0751 has an exceptionally low fraud score (0.045) and zero red flags from intake. Following evidence policy for low band with no red flags, committing on score alone."
+   },
+   "policy": {
+    "notes": "The policy has been active for over 10 years (bound 2004-12-28), so COV-3 does not apply. A police report is available, and no independent appraisal is required.",
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "evidence": [
+     "The claim was filed 20 days after the incident date, satisfying the 30-day reporting deadline under DOC-1.",
+     "Vehicle claim of $51,120 is within the actual cash value cap of $53,644 under LIM-2.",
+     "Injury claim of $6,390 is within the $12,000 Medical Payments sub-limit for the 100/300 policy tier under LIM-3.",
+     "Total claim amount of $63,900 is within the policy liability limit of $300,000 under LIM-4/LIM-5.",
+     "Policy deductible of $500 is subtracted per LIM-1, making the payable amount $63,400.",
+     "Zero third-party bodily injuries and property damage = NO are consistent with first-party injury and property claims under DEF-2."
+    ],
+    "payable_amount": 63400
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "explanation": "Claim C0751 involves a single-vehicle collision resulting in a total claim of $63,900, which is fully covered under the active policy. The incident was reported 20 days after occurrence, meeting the 30-day deadline required by DOC-1, and an official police report is documented as available. All claimed amounts fall within policy terms, including the $51,120 vehicle claim under LIM-2 and the $6,390 injury claim under the LIM-3 Medical Payments sub-limit, with a net payable amount of $63,400 after subtracting the $500 deductible per LIM-1. The damage review verified that claimed costs align with benchmark ranges for this incident severity with no signs of inflation. Finally, the fraud evaluation shows a low risk level with a model score of 0.045 and no red flags.",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Claim was filed within the 30-day requirement (DOC-1) and includes an available police report.",
+    "All claimed amounts are within policy limits under LIM-2, LIM-3, and LIM-4/LIM-5, yielding a payable amount of $63,400 after the $500 deductible (LIM-1).",
+    "Damage evaluation confirmed all claim components fall within expected benchmark ranges with no inflation.",
+    "Fraud evaluation returned a low risk score of 0.045 with zero red flags or anomalies across intake and policy records."
+   ],
+   "decision": "approve",
+   "rework_reason": "",
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866573.452,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "status": "complete",
+    "summary": "Claim C0751 is a single-vehicle collision involving a 2001 Accura TL that occurred on January 28, 2015, at approximately 06:00 in Columbus, NY. The incident resulted in minor damage with fire department response and an available police report, and was filed 20 days later on February 17, 2015. The total claim of $63,900 comprises $6,390 in injury claims, $6,390 in property claims, and $51,120 in vehicle claims under a policy in force since December 28, 2004.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0751"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12379,
+   "cached_calls": 0,
+   "seconds": 37.35,
+   "error": null
+  },
+  {
+   "t": 1795866573.452,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866582.278,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are well within normal benchmarks for this incident type and severity; no inflation detected.",
+    "evidence": [
+     "All claimed amounts are within typical ranges for Single Vehicle Collision / Minor Damage incidents (n=94 reference claims).",
+     "Injury claim of $6,390 is within the typical range of $4,178 to $15,624 (median $7,825, -18.3% deviation).",
+     "Property claim of $6,390 is within the typical range of $4,381 to $15,088 (median $7,500, -14.8% deviation).",
+     "Vehicle claim of $51,120 is within the typical range of $28,600 to $63,315 (median $46,220, +10.6% deviation).",
+     "Total claim amount of $63,900 is within the typical range of $40,210 to $89,124 (median $63,000, +1.4% deviation)."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0751"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4306,
+   "cached_calls": 0,
+   "seconds": 8.81,
+   "error": null
+  },
+  {
+   "t": 1795866585.133,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.045,
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "key_factors": [
+     "Low fraud score (0.045) in the 'low' band",
+     "No intake red flags",
+     "Long customer tenure (193 months)",
+     "Police report confirmed available"
+    ],
+    "evidence": [
+     "Fraud classifier returned a fraud score of 0.045, placing the claim in the 'low' risk band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags for this claim.",
+     "Long-standing policy tenure of 193 months (bound 2004-12-28, 3,683 days prior to the incident on 2015-01-28).",
+     "Police report is documented as available (police_report_available: YES)."
+    ],
+    "notes": "Claim C0751 has an exceptionally low fraud score (0.045) and zero red flags from intake. Following evidence policy for low band with no red flags, committing on score alone."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0751"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4726,
+   "cached_calls": 0,
+   "seconds": 11.66,
+   "error": null
+  },
+  {
+   "t": 1795866595.893,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "The policy has been active for over 10 years (bound 2004-12-28), so COV-3 does not apply. A police report is available, and no independent appraisal is required.",
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "evidence": [
+     "The claim was filed 20 days after the incident date, satisfying the 30-day reporting deadline under DOC-1.",
+     "Vehicle claim of $51,120 is within the actual cash value cap of $53,644 under LIM-2.",
+     "Injury claim of $6,390 is within the $12,000 Medical Payments sub-limit for the 100/300 policy tier under LIM-3.",
+     "Total claim amount of $63,900 is within the policy liability limit of $300,000 under LIM-4/LIM-5.",
+     "Policy deductible of $500 is subtracted per LIM-1, making the payable amount $63,400.",
+     "Zero third-party bodily injuries and property damage = NO are consistent with first-party injury and property claims under DEF-2."
+    ],
+    "payable_amount": 63400
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0751"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required injury claim medical records property damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline review required minor damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11917,
+   "cached_calls": 0,
+   "seconds": 22.39,
+   "error": null
+  },
+  {
+   "t": 1795866595.909,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866612.058,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "explanation": "Claim C0751 involves a single-vehicle collision resulting in a total claim of $63,900, which is fully covered under the active policy. The incident was reported 20 days after occurrence, meeting the 30-day deadline required by DOC-1, and an official police report is documented as available. All claimed amounts fall within policy terms, including the $51,120 vehicle claim under LIM-2 and the $6,390 injury claim under the LIM-3 Medical Payments sub-limit, with a net payable amount of $63,400 after subtracting the $500 deductible per LIM-1. The damage review verified that claimed costs align with benchmark ranges for this incident severity with no signs of inflation. Finally, the fraud evaluation shows a low risk level with a model score of 0.045 and no red flags.",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Claim was filed within the 30-day requirement (DOC-1) and includes an available police report.",
+     "All claimed amounts are within policy limits under LIM-2, LIM-3, and LIM-4/LIM-5, yielding a payable amount of $63,400 after the $500 deductible (LIM-1).",
+     "Damage evaluation confirmed all claim components fall within expected benchmark ranges with no inflation.",
+     "Fraud evaluation returned a low risk score of 0.045 with zero red flags or anomalies across intake and policy records."
+    ],
+    "decision": "approve",
+    "rework_reason": "",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3829,
+   "cached_calls": 0,
+   "seconds": 16.14,
+   "error": null
+  },
+  {
+   "t": 1795866612.058,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866612.06,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

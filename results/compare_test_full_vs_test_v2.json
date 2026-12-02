@@ -1,0 +1,85 @@
+{
+ "full": {
+  "n_claims": 60,
+  "decisions": {
+   "investigate": 39,
+   "approve": 21
+  },
+  "escalation_rate": 0.0,
+  "fraud_rate_overall": 0.25,
+  "fraud_rate_among_escalated": null,
+  "strict_escalated_excluded": {
+   "n": 60,
+   "agreement": 0.533,
+   "precision": 0.333,
+   "recall": 0.867,
+   "f1": 0.481,
+   "false_positive_rate": 0.578,
+   "false_negative_rate": 0.133,
+   "confusion": {
+    "tp": 13,
+    "fp": 26,
+    "fn": 2,
+    "tn": 19
+   }
+  },
+  "escalation_counted_as_flag": {
+   "n": 60,
+   "agreement": 0.533,
+   "precision": 0.333,
+   "recall": 0.867,
+   "f1": 0.481,
+   "false_positive_rate": 0.578,
+   "false_negative_rate": 0.133,
+   "confusion": {
+    "tp": 13,
+    "fp": 26,
+    "fn": 2,
+    "tn": 19
+   }
+  },
+  "tokens_mean_billed": 54299
+ },
+ "test_v2": {
+  "n_claims": 60,
+  "decisions": {
+   "request_documents": 6,
+   "approve": 28,
+   "investigate": 26
+  },
+  "escalation_rate": 0.0,
+  "fraud_rate_overall": 0.25,
+  "fraud_rate_among_escalated": null,
+  "strict_escalated_excluded": {
+   "n": 60,
+   "agreement": 0.683,
+   "precision": 0.423,
+   "recall": 0.733,
+   "f1": 0.537,
+   "false_positive_rate": 0.333,
+   "false_negative_rate": 0.267,
+   "confusion": {
+    "tp": 11,
+    "fp": 15,
+    "fn": 4,
+    "tn": 30
+   }
+  },
+  "escalation_counted_as_flag": {
+   "n": 60,
+   "agreement": 0.683,
+   "precision": 0.423,
+   "recall": 0.733,
+   "f1": 0.537,
+   "false_positive_rate": 0.333,
+   "false_negative_rate": 0.267,
+   "confusion": {
+    "tp": 11,
+    "fp": 15,
+    "fn": 4,
+    "tn": 30
+   }
+  },
+  "tokens_mean_billed": 32084
+ }
+}

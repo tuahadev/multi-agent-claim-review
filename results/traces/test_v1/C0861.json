@@ -1,0 +1,614 @@
+{
+ "claim_id": "C0861",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 69.6,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 21,
+  "tokens": 20069,
+  "cached_calls": 16,
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0861 involves a multi-vehicle collision resulting in minor damage to a 2006 Nissan Pathfinder, with a total claimed loss of $82,400. Although the fraud screening model produced a very low risk score of 0.039 and the insured has an established 212-month tenure, an investigation is required under rule DEC-1 because the repair costs appear significantly inflated. Specifically, the vehicle damage claim of $65,920 exceeds the typical benchmark median of $44,720 by 47.4% and exceeds the peer claim median of $35,820 by 84.0% for minor incident severity. Furthermore, the claimed vehicle damage exceeds the actual cash value cap of $65,791 by $129 under policy limit rule LIM-2. A physical appraisal inspection should be conducted to verify legitimate repair estimates and adjust the payable vehicle amount prior to settlement.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0861 was filed on February 27, 2015, by a 40-year-old insured for a multi-vehicle side collision that occurred on February 11, 2015, in Northbrook, NY. The collision involved three vehicles and was rated as minor damage, with third-party property damage reported, two witnesses, and a police report available. Total claimed losses equal $82,400, comprising $65,920 in vehicle damage, $8,240 in injury claims, and $8,240 in property damage under a policy active since January 2003.",
+   "anomalies": [],
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked damage figures following the Fraud Agent's OK verdict. Held compatible: the Fraud Agent evaluated fraud risk (classifier score 0.039, tenure 212 months), while the Damage Agent evaluates whether the claimed repair amount is reasonable for the damage sustained. A genuine claim by a low-risk customer can still feature an inflated vehicle repair estimate ($65,920 for minor damage on a 2006 Nissan Pathfinder), which requires adjuster review.",
+    "confidence": "high",
+    "inflated_components": [
+     "vehicle_claim"
+    ],
+    "evidence": [
+     "Vehicle claim of $65,920 is above the typical range (10th-90th percentile: $28,084 - $59,678, median: $44,720) for Multi-vehicle Collision with Minor Damage, representing a +47.4% deviation from the median (typical_range_deviation).",
+     "Injury claim ($8,240 vs typical median $8,340) and property claim ($8,240 vs typical median $7,850) are both within typical ranges (typical_range_deviation).",
+     "Benchmarking against the 5 most similar claims (median vehicle claim: $35,820, range: $25,020 - $53,340) shows the claimed vehicle amount of $65,920 exceeds the similar-claim median by 84.0% and is higher than all 5 comparable claims (find_similar_claims)."
+    ]
+   },
+   "fraud": {
+    "verdict": "ok",
+    "key_factors": [
+     "Very low fraud score (0.039, band: low)",
+     "Tenure of 212 months with carrier",
+     "Collision corroborated by 2 witnesses and police report"
+    ],
+    "notes": "Re-checked fraud assessment against Policy and Damage findings. Policy Agent identified a $129 ACV limit excess under LIM-2, and Damage Agent identified that vehicle damage ($65,920) is above typical benchmarks for minor damage. These issues concern coverage adjustments and claim valuation, not intentional fraud. The fraud classifier already incorporated the claim amounts and incident severity in its calculation, yielding an extremely low fraud score of 0.039. Verdict held compatible as the claim exhibits low fraud risk, while claim amounts can be adjusted per Policy (LIM-2) and Damage findings.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.039, falling well within the low band (uncertain band begins at 0.24, decision threshold 0.599).",
+     "Intake reported no red flags for claim C0861.",
+     "Long-standing policy tenure of 212 months (4,402 days since policy bind date 2003-01-23), with 2 witnesses and police report available (YES).",
+     "Per policy DEF-2, bodily_injuries (0) refers to third parties; an injury claim of $8,240 for the insured is normal and not a contradiction."
+    ],
+    "fraud_score": 0.039,
+    "confidence": "high",
+    "risk_level": "low",
+    "challenge_response": "held_compatible"
+   },
+   "policy": {
+    "confidence": "high",
+    "payable_amount": 81271,
+    "notes": "Re-checked check_limits output. The Fraud Agent evaluated fraud risk and found no fraud indicators (verdict ok). The Policy Agent evaluates policy rules and limits. Per policy guidelines, 'concern' applies when a limit is exceeded. Here, the vehicle claim exceeds the actual cash value cap by $129 under LIM-2. Both verdicts are compatible as they address different dimensions of the claim.",
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Claim filed 16 days after incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $65,920 exceeds the actual cash value cap of $65,791 by $129, which is not payable (LIM-2).",
+     "Policy deductible of $1,000 applies to the claim (LIM-1).",
+     "Injury claim of $8,240 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total claim of $82,400 is within policy liability limits of 500k/1000k (LIM-4/LIM-5).",
+     "Payable amount after $129 ACV excess and $1,000 deductible is $81,271."
+    ],
+    "rules_cited": [
+     "LIM-2",
+     "LIM-1",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "COV-2"
+    ],
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "key_reasons": [
+    "Vehicle claim of $65,920 appears significantly inflated for minor collision damage, exceeding the benchmark median of $44,720 by 47.4% and the similar-claims median of $35,820 by 84.0%.",
+    "Vehicle claim exceeds the vehicle actual cash value cap of $65,791 by $129 under policy rule LIM-2.",
+    "Under rule DEC-1, claims exhibiting inflated amounts require adjuster investigation even when the overall fraud score is low (0.039)."
+   ],
+   "recommend_escalation": false,
+   "explanation": "Claim C0861 involves a multi-vehicle collision resulting in minor damage to a 2006 Nissan Pathfinder, with a total claimed loss of $82,400. Although the fraud screening model produced a very low risk score of 0.039 and the insured has an established 212-month tenure, an investigation is required under rule DEC-1 because the repair costs appear significantly inflated. Specifically, the vehicle damage claim of $65,920 exceeds the typical benchmark median of $44,720 by 47.4% and exceeds the peer claim median of $35,820 by 84.0% for minor incident severity. Furthermore, the claimed vehicle damage exceeds the actual cash value cap of $65,791 by $129 under policy limit rule LIM-2. A physical appraisal inspection should be conducted to verify legitimate repair estimates and adjust the payable vehicle amount prior to settlement.",
+   "confidence": "high",
+   "rework_agent": "none",
+   "decision": "investigate",
+   "escalation_reason": ""
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795871203.256,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0861 was filed on February 27, 2015, by a 40-year-old insured for a multi-vehicle side collision that occurred on February 11, 2015, in Northbrook, NY. The collision involved three vehicles and was rated as minor damage, with third-party property damage reported, two witnesses, and a police report available. Total claimed losses equal $82,400, comprising $65,920 in vehicle damage, $8,240 in injury claims, and $8,240 in property damage under a policy active since January 2003.",
+    "anomalies": [],
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.21,
+   "error": null
+  },
+  {
+   "t": 1795871203.256,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871204.458,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Vehicle claim of $65,920 is above the typical range (10th-90th percentile: $28,084 - $59,678, median: $44,720) for Multi-vehicle Collision with Minor Damage, representing a +47.4% deviation from the median (typical_range_deviation).",
+     "Injury claim ($8,240 vs median $8,340) and property claim ($8,240 vs median $7,850) are both within typical ranges (typical_range_deviation).",
+     "Comparison with 5 most similar claims (median vehicle claim: $35,820, range: $25,020 - $53,340) shows the claimed vehicle amount of $65,920 exceeds the similar-claim median by 84.0% and is higher than all 5 comparable claims (find_similar_claims)."
+    ],
+    "confidence": "high",
+    "inflated_components": [
+     "vehicle_claim"
+    ],
+    "verdict": "concern",
+    "notes": "Vehicle claim appears inflated for a minor damage incident on a 2006 Nissan Pathfinder and exceeds both the 90th percentile of reference claims and all similar incident benchmarks."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 1.16,
+   "error": null
+  },
+  {
+   "t": 1795871204.022,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "key_factors": [
+     "Low fraud score (0.039) in low risk band",
+     "No intake red flags",
+     "Long policy tenure (212 months)",
+     "Presence of police report and 2 witnesses"
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "Fraud score is well below the uncertain threshold (0.24) at 0.039 with no intake red flags, indicating low fraud risk.",
+    "fraud_score": 0.039,
+    "evidence": [
+     "Fraud classifier returned a score of 0.039, falling well within the low band (below threshold 0.24).",
+     "Intake forwarded no red flags for claim C0861.",
+     "Long-standing policy tenure of 212 months (4,402 days since policy bind date 2003-01-23) with 2 witnesses and police report available (YES).",
+     "Per policy DEF-2, bodily_injuries (0) refers to third parties, so the insured injury claim of $8,240 is not contradictory."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.69,
+   "error": null
+  },
+  {
+   "t": 1795871221.066,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 16 days after the incident, satisfying the 30-day reporting deadline (DOC-1).",
+     "Vehicle claim of $65,920 exceeds the actual cash value limit of $65,791 by $129, which is not payable (LIM-2).",
+     "Policy deductible of $1,000 applies to the claim (LIM-1).",
+     "Injury claim of $8,240 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $82,400 is within policy liability limits of 500k/1000k (LIM-4/LIM-5).",
+     "Payable amount after deducting $129 ACV cap excess and $1,000 deductible is $81,271."
+    ],
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "notes": "Claim is covered and documentation is complete, but marked as concern due to the vehicle claim exceeding the actual cash value cap under LIM-2.",
+    "confidence": "high",
+    "verdict": "concern",
+    "payable_amount": 81271
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi-vehicle collision third party property damage documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report documentation requirements filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 17.72,
+   "error": null
+  },
+  {
+   "t": 1795871221.071,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795871221.12,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "payable_amount": 81271,
+    "notes": "Re-checked check_limits output. The Fraud Agent evaluated fraud risk and found no fraud indicators (verdict ok). The Policy Agent evaluates policy rules and limits. Per policy guidelines, 'concern' applies when a limit is exceeded. Here, the vehicle claim exceeds the actual cash value cap by $129 under LIM-2. Both verdicts are compatible as they address different dimensions of the claim.",
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "evidence": [
+     "Multi-vehicle collision is covered under Collision coverage (COV-2).",
+     "Claim filed 16 days after incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $65,920 exceeds the actual cash value cap of $65,791 by $129, which is not payable (LIM-2).",
+     "Policy deductible of $1,000 applies to the claim (LIM-1).",
+     "Injury claim of $8,240 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total claim of $82,400 is within policy liability limits of 500k/1000k (LIM-4/LIM-5).",
+     "Payable amount after $129 ACV excess and $1,000 deductible is $81,271."
+    ],
+    "rules_cited": [
+     "LIM-2",
+     "LIM-1",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "COV-2"
+    ],
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.03,
+   "error": null
+  },
+  {
+   "t": 1795871238.847,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "key_factors": [
+     "Very low fraud score (0.039, band: low)",
+     "Tenure of 212 months with carrier",
+     "Collision corroborated by 2 witnesses and police report"
+    ],
+    "notes": "Re-checked fraud assessment against Policy and Damage findings. Policy Agent identified a $129 ACV limit excess under LIM-2, and Damage Agent identified that vehicle damage ($65,920) is above typical benchmarks for minor damage. These issues concern coverage adjustments and claim valuation, not intentional fraud. The fraud classifier already incorporated the claim amounts and incident severity in its calculation, yielding an extremely low fraud score of 0.039. Verdict held compatible as the claim exhibits low fraud risk, while claim amounts can be adjusted per Policy (LIM-2) and Damage findings.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.039, falling well within the low band (uncertain band begins at 0.24, decision threshold 0.599).",
+     "Intake reported no red flags for claim C0861.",
+     "Long-standing policy tenure of 212 months (4,402 days since policy bind date 2003-01-23), with 2 witnesses and police report available (YES).",
+     "Per policy DEF-2, bodily_injuries (0) refers to third parties; an injury claim of $8,240 for the insured is normal and not a contradiction."
+    ],
+    "fraud_score": 0.039,
+    "confidence": "high",
+    "risk_level": "low",
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4981,
+   "cached_calls": 1,
+   "seconds": 17.73,
+   "error": null
+  },
+  {
+   "t": 1795871255.841,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked damage figures following the Fraud Agent's OK verdict. Held compatible: the Fraud Agent evaluated fraud risk (classifier score 0.039, tenure 212 months), while the Damage Agent evaluates whether the claimed repair amount is reasonable for the damage sustained. A genuine claim by a low-risk customer can still feature an inflated vehicle repair estimate ($65,920 for minor damage on a 2006 Nissan Pathfinder), which requires adjuster review.",
+    "confidence": "high",
+    "inflated_components": [
+     "vehicle_claim"
+    ],
+    "evidence": [
+     "Vehicle claim of $65,920 is above the typical range (10th-90th percentile: $28,084 - $59,678, median: $44,720) for Multi-vehicle Collision with Minor Damage, representing a +47.4% deviation from the median (typical_range_deviation).",
+     "Injury claim ($8,240 vs typical median $8,340) and property claim ($8,240 vs typical median $7,850) are both within typical ranges (typical_range_deviation).",
+     "Benchmarking against the 5 most similar claims (median vehicle claim: $35,820, range: $25,020 - $53,340) shows the claimed vehicle amount of $65,920 exceeds the similar-claim median by 84.0% and is higher than all 5 comparable claims (find_similar_claims)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "k": 5,
+      "claim_id": "C0861"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10531,
+   "cached_calls": 0,
+   "seconds": 16.99,
+   "error": null
+  },
+  {
+   "t": 1795871255.841,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795871255.842,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871272.508,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "key_reasons": [
+     "Vehicle claim of $65,920 appears significantly inflated for minor collision damage, exceeding the benchmark median of $44,720 by 47.4% and the similar-claims median of $35,820 by 84.0%.",
+     "Vehicle claim exceeds the vehicle actual cash value cap of $65,791 by $129 under policy rule LIM-2.",
+     "Under rule DEC-1, claims exhibiting inflated amounts require adjuster investigation even when the overall fraud score is low (0.039)."
+    ],
+    "recommend_escalation": false,
+    "explanation": "Claim C0861 involves a multi-vehicle collision resulting in minor damage to a 2006 Nissan Pathfinder, with a total claimed loss of $82,400. Although the fraud screening model produced a very low risk score of 0.039 and the insured has an established 212-month tenure, an investigation is required under rule DEC-1 because the repair costs appear significantly inflated. Specifically, the vehicle damage claim of $65,920 exceeds the typical benchmark median of $44,720 by 47.4% and exceeds the peer claim median of $35,820 by 84.0% for minor incident severity. Furthermore, the claimed vehicle damage exceeds the actual cash value cap of $65,791 by $129 under policy limit rule LIM-2. A physical appraisal inspection should be conducted to verify legitimate repair estimates and adjust the payable vehicle amount prior to settlement.",
+    "confidence": "high",
+    "rework_agent": "none",
+    "decision": "investigate",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4557,
+   "cached_calls": 0,
+   "seconds": 16.66,
+   "error": null
+  },
+  {
+   "t": 1795871272.509,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871272.51,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

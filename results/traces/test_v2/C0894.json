@@ -1,0 +1,410 @@
+{
+ "claim_id": "C0894",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 22.5,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12982,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0894 is approved for payment in the net amount of $5,500. The incident was reported 15 days after occurrence, satisfying the 30-day reporting standard under DOC-1, and the $1,000 injury claim remains well below the $15,000 threshold that mandates a police report under DOC-3. All claimed costs\u2014$4,000 for vehicle damage, $1,000 for property, and $1,000 for bodily injury\u2014fall within standard benchmarks and policy sub-limits under LIM-2 and LIM-3. Applying the $500 deductible per LIM-1 leaves a net payable sum of $5,500. The fraud model scored the claim at a low-risk 0.131 with no red flags or indications of inflation noted across reviews.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0894 is a minor damage Parked Car claim occurring on 17 February 2015 in Springfield, NY, involving a 2000 Suburu Impreza. The total claim is $6,000 ($4,000 vehicle, $1,000 property, $1,000 injury) with 1 third-party bodily injury and 3 witnesses reported, and no authorities were contacted. The claim was filed 15 days post-incident, all financial components reconcile, and coverage was active under policy limits of 100/300 with a $500 deductible.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "For Parked Car incidents, no collision type applies; 'unknown' is expected.",
+     "classification": "expected",
+     "field": "collision_type"
+    },
+    {
+     "classification": "expected",
+     "reason": "Under policy rules DOC-2 and DOC-3, a police report is only required for theft or injury claims exceeding $15,000. With an injury claim of $1,000 and authorities_contacted recorded as none_contacted, an unknown police report status is routine (present in 29.9% of past Parked Car claims).",
+     "value": "unknown",
+     "field": "police_report_available"
+    },
+    {
+     "value": "unknown",
+     "classification": "data_error",
+     "reason": "Third-party property damage status was not captured (present in 34.3% of past Parked Car claims). Under DEF-2, third-party property damage is independent of the insured's own property claim ($1,000), representing a recording omission with no bearing on coverage.",
+     "field": "property_damage"
+    },
+    {
+     "field": "policy_bind_date",
+     "reason": "The policy bind date of 1990-09-15 conflicts with the insured's age of 31 (implying policy inception at age ~6-7) and months_as_customer of 45 months (~3.75 years). This is a data recording error with no bearing on coverage as both dates well precede the 2015-02-17 incident date.",
+     "value": "1990-09-15",
+     "classification": "data_error"
+    }
+   ],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "evidence": [
+     "All claim components are within typical ranges for Parked Car / Minor Damage claims (n=34 reference claims).",
+     "Injury claim of $1,000 is within typical range ($378 - $1,221, median $655).",
+     "Property claim of $1,000 is within typical range ($309 - $1,382, median $750).",
+     "Vehicle claim of $4,000 is within typical range ($1,716 - $5,288, median $3,555).",
+     "Total claim amount of $6,000 is within typical range ($2,640 - $7,229, median $5,250)."
+    ],
+    "notes": "All claimed amounts are plausible and consistent with benchmarks for minor damage parked car incidents.",
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "fraud_score": 0.131,
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.131, placing it in the low band (below the uncertain range of 0.24-0.80) and well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold without independent corroboration warrants a verdict of ok."
+    ],
+    "verdict": "ok",
+    "notes": "Score alone is reliable per policy guidelines for low-band scores with no intake red flags.",
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score of 0.131 in the low band",
+     "Absence of Intake red flags",
+     "Minor damage parked car claim with consistent reporting"
+    ]
+   },
+   "policy": {
+    "payable_amount": 5500,
+    "notes": "Claim meets all coverage and documentation requirements. Net payable amount is $5,500 after the $500 deductible.",
+    "confidence": "high",
+    "evidence": [
+     "Claim reported 15 days after incident, meeting the 30-day deadline (DOC-1).",
+     "Injury claim of $1,000 is below the $15,000 police report documentation threshold (DOC-3).",
+     "Vehicle claim of $4,000 is within actual cash value limit of $51,498 with no appraisal needed (LIM-2).",
+     "Injury claim of $1,000 is within medical payments sub-limit of $12,000 (LIM-3).",
+     "Total exposure of $6,000 is well within the 100/300 liability limits (LIM-4/LIM-5).",
+     "Deductible of $500 applied per LIM-1, leaving payable amount of $5,500."
+    ],
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Timely reporting within 15 days complies with DOC-1.",
+    "Injury claim of $1,000 does not trigger the police report requirement under DOC-3.",
+    "All damage components are within historical benchmarks and policy limits (LIM-2, LIM-3).",
+    "Payable amount is $5,500 after applying the $500 policy deductible under LIM-1.",
+    "Fraud assessment reflects low risk with a score of 0.131 and no investigative triggers."
+   ],
+   "rework_reason": "",
+   "confidence": "high",
+   "decision": "approve",
+   "rework_agent": "none",
+   "explanation": "Claim C0894 is approved for payment in the net amount of $5,500. The incident was reported 15 days after occurrence, satisfying the 30-day reporting standard under DOC-1, and the $1,000 injury claim remains well below the $15,000 threshold that mandates a police report under DOC-3. All claimed costs\u2014$4,000 for vehicle damage, $1,000 for property, and $1,000 for bodily injury\u2014fall within standard benchmarks and policy sub-limits under LIM-2 and LIM-3. Applying the $500 deductible per LIM-1 leaves a net payable sum of $5,500. The fraud model scored the claim at a low-risk 0.131 with no red flags or indications of inflation noted across reviews.",
+   "escalation_reason": "",
+   "documents_requested": []
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880853.477,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0894 is a minor damage Parked Car claim occurring on 17 February 2015 in Springfield, NY, involving a 2000 Suburu Impreza. The total claim is $6,000 ($4,000 vehicle, $1,000 property, $1,000 injury) with 1 third-party bodily injury and 3 witnesses reported, and no authorities were contacted. The claim was filed 15 days post-incident, all financial components reconcile, and coverage was active under policy limits of 100/300 with a $500 deductible.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "For Parked Car incidents, no collision type applies; 'unknown' is expected.",
+      "classification": "expected",
+      "field": "collision_type"
+     },
+     {
+      "classification": "expected",
+      "reason": "Under policy rules DOC-2 and DOC-3, a police report is only required for theft or injury claims exceeding $15,000. With an injury claim of $1,000 and authorities_contacted recorded as none_contacted, an unknown police report status is routine (present in 29.9% of past Parked Car claims).",
+      "value": "unknown",
+      "field": "police_report_available"
+     },
+     {
+      "value": "unknown",
+      "classification": "data_error",
+      "reason": "Third-party property damage status was not captured (present in 34.3% of past Parked Car claims). Under DEF-2, third-party property damage is independent of the insured's own property claim ($1,000), representing a recording omission with no bearing on coverage.",
+      "field": "property_damage"
+     },
+     {
+      "field": "policy_bind_date",
+      "reason": "The policy bind date of 1990-09-15 conflicts with the insured's age of 31 (implying policy inception at age ~6-7) and months_as_customer of 45 months (~3.75 years). This is a data recording error with no bearing on coverage as both dates well precede the 2015-02-17 incident date.",
+      "value": "1990-09-15",
+      "classification": "data_error"
+     }
+    ],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0894"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.23,
+   "error": null
+  },
+  {
+   "t": 1795880853.477,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880853.839,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "evidence": [
+     "All claim components are within typical ranges for Parked Car / Minor Damage claims (n=34 reference claims).",
+     "Injury claim of $1,000 is within typical range ($378 - $1,221, median $655).",
+     "Property claim of $1,000 is within typical range ($309 - $1,382, median $750).",
+     "Vehicle claim of $4,000 is within typical range ($1,716 - $5,288, median $3,555).",
+     "Total claim amount of $6,000 is within typical range ($2,640 - $7,229, median $5,250)."
+    ],
+    "notes": "All claimed amounts are plausible and consistent with benchmarks for minor damage parked car incidents.",
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0894"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.28,
+   "error": null
+  },
+  {
+   "t": 1795880865.211,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.131,
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.131, placing it in the low band (below the uncertain range of 0.24-0.80) and well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold without independent corroboration warrants a verdict of ok."
+    ],
+    "verdict": "ok",
+    "notes": "Score alone is reliable per policy guidelines for low-band scores with no intake red flags.",
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score of 0.131 in the low band",
+     "Absence of Intake red flags",
+     "Minor damage parked car claim with consistent reporting"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0894"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4989,
+   "cached_calls": 0,
+   "seconds": 11.58,
+   "error": null
+  },
+  {
+   "t": 1795880863.275,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 5500,
+    "notes": "Claim meets all coverage and documentation requirements. Net payable amount is $5,500 after the $500 deductible.",
+    "confidence": "high",
+    "evidence": [
+     "Claim reported 15 days after incident, meeting the 30-day deadline (DOC-1).",
+     "Injury claim of $1,000 is below the $15,000 police report documentation threshold (DOC-3).",
+     "Vehicle claim of $4,000 is within actual cash value limit of $51,498 with no appraisal needed (LIM-2).",
+     "Injury claim of $1,000 is within medical payments sub-limit of $12,000 (LIM-3).",
+     "Total exposure of $6,000 is well within the 100/300 liability limits (LIM-4/LIM-5).",
+     "Deductible of $500 applied per LIM-1, leaving payable amount of $5,500."
+    ],
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0894"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required bodily injury documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline notice incident timely filing"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4079,
+   "cached_calls": 3,
+   "seconds": 9.57,
+   "error": null
+  },
+  {
+   "t": 1795880865.213,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880875.769,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Timely reporting within 15 days complies with DOC-1.",
+     "Injury claim of $1,000 does not trigger the police report requirement under DOC-3.",
+     "All damage components are within historical benchmarks and policy limits (LIM-2, LIM-3).",
+     "Payable amount is $5,500 after applying the $500 policy deductible under LIM-1.",
+     "Fraud assessment reflects low risk with a score of 0.131 and no investigative triggers."
+    ],
+    "rework_reason": "",
+    "confidence": "high",
+    "decision": "approve",
+    "rework_agent": "none",
+    "explanation": "Claim C0894 is approved for payment in the net amount of $5,500. The incident was reported 15 days after occurrence, satisfying the 30-day reporting standard under DOC-1, and the $1,000 injury claim remains well below the $15,000 threshold that mandates a police report under DOC-3. All claimed costs\u2014$4,000 for vehicle damage, $1,000 for property, and $1,000 for bodily injury\u2014fall within standard benchmarks and policy sub-limits under LIM-2 and LIM-3. Applying the $500 deductible per LIM-1 leaves a net payable sum of $5,500. The fraud model scored the claim at a low-risk 0.131 with no red flags or indications of inflation noted across reviews.",
+    "escalation_reason": "",
+    "documents_requested": []
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3914,
+   "cached_calls": 0,
+   "seconds": 10.55,
+   "error": null
+  },
+  {
+   "t": 1795880875.77,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880875.772,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

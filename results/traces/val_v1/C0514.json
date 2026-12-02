@@ -1,0 +1,376 @@
+{
+ "claim_id": "C0514",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 77.4,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 39297,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0514 involves an unwitnessed single-vehicle collision resulting in a total loss claim of $60,600 on a 2001 Honda Civic. While the claim complies with all policy coverage limits and reporting deadlines under rules LIM-1 through LIM-5 and DOC-1, the fraud evaluation identified a medium risk level with an elevated fraud score of 0.574. Notably, 4 of the 5 most similar historical claims were confirmed to be fraudulent, representing an 80% match rate compared to the baseline of approximately 25%. Under decision guideline DEC-1, claims presenting medium or elevated fraud risk require further review rather than direct approval. We recommend referring the file to the Special Investigation Unit to verify the circumstances of the loss before disbursing the net payable amount of $58,600.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0514 involves a single-vehicle collision on January 9, 2015 in Arlington, NY, where the insured's 2001 Honda Civic sustained total loss damage. An ambulance was dispatched, but no third-party bodily injuries or property damage occurred per policy DEF-2, and police presence was not required under DOC-3 as the injury claim of $5,050 does not exceed $15,000. The claim was timely filed on January 15, 2015 for a total of $60,600 ($45,450 vehicle, $10,100 property, and $5,050 injury), and all intake data validation checks passed with zero errors.",
+   "anomalies": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claim amounts are consistent with historical benchmarks for single vehicle total loss incidents.",
+    "evidence": [
+     "Typical range check against 92 past Single Vehicle Collision / Total Loss claims shows all components are within typical (10th-90th percentile) ranges.",
+     "Injury claim of $5,050 falls within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $10,100 falls within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $45,450 falls within typical range ($32,774 to $56,952; median $45,295).",
+     "Total claim amount of $60,600 is within typical range ($45,010 to $81,232; median $60,520) with only a 0.1% deviation from the median."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "fraud_score": 0.574,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.574, placing it in the uncertain band [0.24, 0.8] just below the decision threshold of 0.599.",
+     "SHAP analysis indicates the score is primarily driven upward by insured_hobbies='cross-fit' (+3.107 SHAP) and months_as_customer=479 (+0.644 SHAP), while age=60 (-0.744 SHAP) and incident_severity='Total Loss' (-0.619 SHAP) lower risk.",
+     "find_similar_fraud_cases identified that 4 of 5 past similar claims resulted in fraud (80% vs. the ~25% baseline rate), specifically C0683, C0064, C0620, and C0445."
+    ],
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies: cross-fit (SHAP +3.107)",
+     "months_as_customer: 479 (SHAP +0.644)",
+     "age: 60 (SHAP -0.744)",
+     "incident_severity: Total Loss (SHAP -0.619)",
+     "similar past claims: 4 of 5 fraud"
+    ],
+    "confidence": "medium",
+    "notes": "The classifier score falls in the uncertain band, but 80% of closely matching historical profiles were fraudulent, justifying an investigation concern."
+   },
+   "policy": {
+    "documentation_required": [],
+    "notes": "Claim C0514 meets all policy conditions and limit checks. No further documentation or appraisal is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 58600,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $45,450 is within the actual cash value limit of $53,644 (LIM-2).",
+     "Injury claim of $5,050 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $60,600 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies, leaving a payable amount of $58,600 (LIM-1).",
+     "The claim was filed 6 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Because the injury claim of $5,050 does not exceed $15,000, no police report is required under DOC-3."
+    ]
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Fraud risk is rated medium with an elevated score of 0.574.",
+    "Historical pattern matching reveals 4 of 5 similar claims were fraudulent (80% vs. 25% baseline).",
+    "Policy DEC-1 requires investigation for claims with medium fraud risk or uncertain profile matches."
+   ],
+   "escalation_reason": "",
+   "explanation": "Claim C0514 involves an unwitnessed single-vehicle collision resulting in a total loss claim of $60,600 on a 2001 Honda Civic. While the claim complies with all policy coverage limits and reporting deadlines under rules LIM-1 through LIM-5 and DOC-1, the fraud evaluation identified a medium risk level with an elevated fraud score of 0.574. Notably, 4 of the 5 most similar historical claims were confirmed to be fraudulent, representing an 80% match rate compared to the baseline of approximately 25%. Under decision guideline DEC-1, claims presenting medium or elevated fraud risk require further review rather than direct approval. We recommend referring the file to the Special Investigation Unit to verify the circumstances of the loss before disbursing the net payable amount of $58,600.",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "decision": "investigate",
+   "rework_agent": "none",
+   "rework_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876505.269,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0514 involves a single-vehicle collision on January 9, 2015 in Arlington, NY, where the insured's 2001 Honda Civic sustained total loss damage. An ambulance was dispatched, but no third-party bodily injuries or property damage occurred per policy DEF-2, and police presence was not required under DOC-3 as the injury claim of $5,050 does not exceed $15,000. The claim was timely filed on January 15, 2015 for a total of $60,600 ($45,450 vehicle, $10,100 property, and $5,050 injury), and all intake data validation checks passed with zero errors.",
+    "anomalies": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "collision_type",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11811,
+   "cached_calls": 0,
+   "seconds": 42.84,
+   "error": null
+  },
+  {
+   "t": 1795876505.269,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876514.815,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claim amounts are consistent with historical benchmarks for single vehicle total loss incidents.",
+    "evidence": [
+     "Typical range check against 92 past Single Vehicle Collision / Total Loss claims shows all components are within typical (10th-90th percentile) ranges.",
+     "Injury claim of $5,050 falls within typical range ($4,716 to $14,988; median $7,290).",
+     "Property claim of $10,100 falls within typical range ($4,741 to $14,082; median $7,040).",
+     "Vehicle claim of $45,450 falls within typical range ($32,774 to $56,952; median $45,295).",
+     "Total claim amount of $60,600 is within typical range ($45,010 to $81,232; median $60,520) with only a 0.1% deviation from the median."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4570,
+   "cached_calls": 0,
+   "seconds": 9.54,
+   "error": null
+  },
+  {
+   "t": 1795876525.216,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.574,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.574, placing it in the uncertain band [0.24, 0.8] just below the decision threshold of 0.599.",
+     "SHAP analysis indicates the score is primarily driven upward by insured_hobbies='cross-fit' (+3.107 SHAP) and months_as_customer=479 (+0.644 SHAP), while age=60 (-0.744 SHAP) and incident_severity='Total Loss' (-0.619 SHAP) lower risk.",
+     "find_similar_fraud_cases identified that 4 of 5 past similar claims resulted in fraud (80% vs. the ~25% baseline rate), specifically C0683, C0064, C0620, and C0445."
+    ],
+    "verdict": "concern",
+    "key_factors": [
+     "insured_hobbies: cross-fit (SHAP +3.107)",
+     "months_as_customer: 479 (SHAP +0.644)",
+     "age: 60 (SHAP -0.744)",
+     "incident_severity: Total Loss (SHAP -0.619)",
+     "similar past claims: 4 of 5 fraud"
+    ],
+    "confidence": "medium",
+    "notes": "The classifier score falls in the uncertain band, but 80% of closely matching historical profiles were fraudulent, justifying an investigation concern."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8406,
+   "cached_calls": 0,
+   "seconds": 19.93,
+   "error": null
+  },
+  {
+   "t": 1795876526.572,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "notes": "Claim C0514 meets all policy conditions and limit checks. No further documentation or appraisal is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "payable_amount": 58600,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $45,450 is within the actual cash value limit of $53,644 (LIM-2).",
+     "Injury claim of $5,050 is within the medical payments sub-limit of $12,000 (LIM-3).",
+     "Total claim exposure of $60,600 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies, leaving a payable amount of $58,600 (LIM-1).",
+     "The claim was filed 6 days after the incident, satisfying the 30-day reporting deadline under DOC-1.",
+     "Because the injury claim of $5,050 does not exceed $15,000, no police report is required under DOC-3."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0514"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "single vehicle collision police report property claim documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property claim coverage personal property total loss deadline review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10789,
+   "cached_calls": 0,
+   "seconds": 21.28,
+   "error": null
+  },
+  {
+   "t": 1795876526.575,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876539.855,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Fraud risk is rated medium with an elevated score of 0.574.",
+     "Historical pattern matching reveals 4 of 5 similar claims were fraudulent (80% vs. 25% baseline).",
+     "Policy DEC-1 requires investigation for claims with medium fraud risk or uncertain profile matches."
+    ],
+    "escalation_reason": "",
+    "explanation": "Claim C0514 involves an unwitnessed single-vehicle collision resulting in a total loss claim of $60,600 on a 2001 Honda Civic. While the claim complies with all policy coverage limits and reporting deadlines under rules LIM-1 through LIM-5 and DOC-1, the fraud evaluation identified a medium risk level with an elevated fraud score of 0.574. Notably, 4 of the 5 most similar historical claims were confirmed to be fraudulent, representing an 80% match rate compared to the baseline of approximately 25%. Under decision guideline DEC-1, claims presenting medium or elevated fraud risk require further review rather than direct approval. We recommend referring the file to the Special Investigation Unit to verify the circumstances of the loss before disbursing the net payable amount of $58,600.",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "decision": "investigate",
+    "rework_agent": "none",
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3721,
+   "cached_calls": 0,
+   "seconds": 13.27,
+   "error": null
+  },
+  {
+   "t": 1795876539.855,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876539.857,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

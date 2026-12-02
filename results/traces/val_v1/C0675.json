@@ -1,0 +1,404 @@
+{
+ "claim_id": "C0675",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 49.2,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 18532,
+  "cached_calls": 7,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Under policy rule DOC-2, vehicle theft claims require a confirmed police report on file before payment can be released. Although the insured contacted the police following the incident, police report availability is currently listed as unknown, requiring the claim to be set to investigate per rule DEC-1. The total claim of $4,200 ($2,940 vehicle, $840 injury, and $420 property) is within normal benchmark ranges and policy limits, resulting in a net payable amount of $3,700 after applying the $500 deductible under rule LIM-1. Additionally, the fraud screening model indicates very low risk (score of 0.065), driven by the trivial severity and modest claim amount relative to premium. Adjusters should maintain the claim in investigation status until the official police report is obtained and verified.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0675 was filed on 2015-03-04 for a vehicle theft involving a 2008 Jeep Wrangler that occurred on 2015-02-21 in Hillsdale, SC, resulting in trivial damage. The insured claims a total of $4,200 ($840 injury, $420 property, and $2,940 vehicle) under an Illinois policy bound on 2002-05-27 with 250/500 limits and a $500 deductible. Police were contacted and two witnesses were present, but whether a police report exists is unconfirmed.",
+   "status": "complete",
+   "red_flags": [
+    "Under policy rule DOC-2, a police report is required for vehicle theft claims, but police report availability is recorded as unknown despite police being contacted."
+   ],
+   "anomalies": [
+    {
+     "value": "unknown",
+     "classification": "expected",
+     "field": "collision_type",
+     "reason": "For a Vehicle Theft incident, no vehicular collision occurred, so an unknown collision type is expected."
+    },
+    {
+     "field": "police_report_available",
+     "reason": "Under policy rule DOC-2, a police report is required for theft claims, but police_report_available is recorded as unknown despite police having been contacted.",
+     "value": "unknown",
+     "classification": "red_flag"
+    },
+    {
+     "field": "months_as_customer",
+     "reason": "The recorded tenure of 4 months conflicts with policy_bind_date 2002-05-27, which indicates 4,653 days (over 12 years) of tenure prior to the incident date.",
+     "classification": "data_error",
+     "value": "4"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are reasonable and consistent with benchmark ranges for vehicle theft involving trivial damage.",
+    "evidence": [
+     "All claim components are within the typical 10th-90th percentile range for Vehicle Theft with Trivial Damage (n=29 reference claims).",
+     "Total claim of $4,200 is within the typical range ($3,112 to $7,160, median $5,000).",
+     "Injury claim of $840 is within the typical range ($288 to $1,204, median $640); non-zero first-party injury claim with bodily_injuries = 0 is consistent with policy DEF-2.",
+     "Property claim of $420 is within the typical range ($290 to $1,180, median $640).",
+     "Vehicle claim of $2,940 is within the typical range ($2,240 to $5,072, median $3,840)."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "fraud": {
+    "fraud_score": 0.065,
+    "evidence": [
+     "Fraud classifier returned a score of 0.065, placing the claim firmly in the 'low' band (decision threshold 0.599, uncertain band 0.24-0.80).",
+     "SHAP explanation shows all top factors reduce fraud risk: incident_severity 'Trivial Damage' (SHAP -1.188), claim_to_premium_ratio 3.039 (SHAP -0.849), insured_hobbies 'exercise' (SHAP -0.690), property_damage 'NO' (SHAP -0.526), and months_as_customer 4 (SHAP -0.411).",
+     "0 of 5 most similar historical claims were fraudulent (0% vs ~25% baseline), with similar theft/trivial damage cases (C0398, C0519, C0922) all confirmed not fraud.",
+     "Regarding Intake red flag under rule DOC-2 (unconfirmed police report on vehicle theft), this documentation gap does not elevate the underlying fraud likelihood given the consistent low-risk indicators."
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "notes": "While rule DOC-2 compliance should be resolved by verifying police report documentation, there is no statistical or profile evidence of fraud.",
+    "key_factors": [
+     "incident_severity = Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio = 3.039 (SHAP -0.849)",
+     "insured_hobbies = exercise (SHAP -0.690)",
+     "property_damage = NO (SHAP -0.526)",
+     "months_as_customer = 4 (SHAP -0.411)"
+    ]
+   },
+   "policy": {
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-2",
+     "DEC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "notes": "Claim fits policy coverage, but payment must be withheld pending receipt of the required police report under DOC-2.",
+    "evidence": [
+     "Under DOC-2, vehicle theft claims require both authorities_contacted = Police and police_report_available = YES. Although police were contacted, police_report_available is unknown, requiring payment to be withheld until provided.",
+     "Per check_limits, claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4/LIM-5), and after applying the $500 deductible (LIM-1), payable amount is $3,700.00."
+    ],
+    "payable_amount": 3700,
+    "documentation_required": [
+     "Police report (police_report_available must be YES per DOC-2)"
+    ]
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Rule DOC-2 requires a confirmed police report for vehicle theft claims, but availability is currently unconfirmed.",
+    "Rule DEC-1 requires claims with missing mandatory documentation to be investigated rather than approved.",
+    "Claimed amounts ($4,200 total, $3,700 net of the $500 deductible under LIM-1) are within limits and benchmarks, with low fraud risk (score 0.065)."
+   ],
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "explanation": "Under policy rule DOC-2, vehicle theft claims require a confirmed police report on file before payment can be released. Although the insured contacted the police following the incident, police report availability is currently listed as unknown, requiring the claim to be set to investigate per rule DEC-1. The total claim of $4,200 ($2,940 vehicle, $840 injury, and $420 property) is within normal benchmark ranges and policy limits, resulting in a net payable amount of $3,700 after applying the $500 deductible under rule LIM-1. Additionally, the fraud screening model indicates very low risk (score of 0.065), driven by the trivial severity and modest claim amount relative to premium. Adjusters should maintain the claim in investigation status until the official police report is obtained and verified.",
+   "decision": "investigate",
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879394.831,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0675 was filed on 2015-03-04 for a vehicle theft involving a 2008 Jeep Wrangler that occurred on 2015-02-21 in Hillsdale, SC, resulting in trivial damage. The insured claims a total of $4,200 ($840 injury, $420 property, and $2,940 vehicle) under an Illinois policy bound on 2002-05-27 with 250/500 limits and a $500 deductible. Police were contacted and two witnesses were present, but whether a police report exists is unconfirmed.",
+    "status": "complete",
+    "red_flags": [
+     "Under policy rule DOC-2, a police report is required for vehicle theft claims, but police report availability is recorded as unknown despite police being contacted."
+    ],
+    "anomalies": [
+     {
+      "value": "unknown",
+      "classification": "expected",
+      "field": "collision_type",
+      "reason": "For a Vehicle Theft incident, no vehicular collision occurred, so an unknown collision type is expected."
+     },
+     {
+      "field": "police_report_available",
+      "reason": "Under policy rule DOC-2, a police report is required for theft claims, but police_report_available is recorded as unknown despite police having been contacted.",
+      "value": "unknown",
+      "classification": "red_flag"
+     },
+     {
+      "field": "months_as_customer",
+      "reason": "The recorded tenure of 4 months conflicts with policy_bind_date 2002-05-27, which indicates 4,653 days (over 12 years) of tenure prior to the incident date.",
+      "classification": "data_error",
+      "value": "4"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Vehicle Theft"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.16,
+   "error": null
+  },
+  {
+   "t": 1795879394.831,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879395.133,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are reasonable and consistent with benchmark ranges for vehicle theft involving trivial damage.",
+    "evidence": [
+     "All claim components are within the typical 10th-90th percentile range for Vehicle Theft with Trivial Damage (n=29 reference claims).",
+     "Total claim of $4,200 is within the typical range ($3,112 to $7,160, median $5,000).",
+     "Injury claim of $840 is within the typical range ($288 to $1,204, median $640); non-zero first-party injury claim with bodily_injuries = 0 is consistent with policy DEF-2.",
+     "Property claim of $420 is within the typical range ($290 to $1,180, median $640).",
+     "Vehicle claim of $2,940 is within the typical range ($2,240 to $5,072, median $3,840)."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.29,
+   "error": null
+  },
+  {
+   "t": 1795879418.297,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.065,
+    "evidence": [
+     "Fraud classifier returned a score of 0.065, placing the claim firmly in the 'low' band (decision threshold 0.599, uncertain band 0.24-0.80).",
+     "SHAP explanation shows all top factors reduce fraud risk: incident_severity 'Trivial Damage' (SHAP -1.188), claim_to_premium_ratio 3.039 (SHAP -0.849), insured_hobbies 'exercise' (SHAP -0.690), property_damage 'NO' (SHAP -0.526), and months_as_customer 4 (SHAP -0.411).",
+     "0 of 5 most similar historical claims were fraudulent (0% vs ~25% baseline), with similar theft/trivial damage cases (C0398, C0519, C0922) all confirmed not fraud.",
+     "Regarding Intake red flag under rule DOC-2 (unconfirmed police report on vehicle theft), this documentation gap does not elevate the underlying fraud likelihood given the consistent low-risk indicators."
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "high",
+    "notes": "While rule DOC-2 compliance should be resolved by verifying police report documentation, there is no statistical or profile evidence of fraud.",
+    "key_factors": [
+     "incident_severity = Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio = 3.039 (SHAP -0.849)",
+     "insured_hobbies = exercise (SHAP -0.690)",
+     "property_damage = NO (SHAP -0.526)",
+     "months_as_customer = 4 (SHAP -0.411)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8879,
+   "cached_calls": 0,
+   "seconds": 23.44,
+   "error": null
+  },
+  {
+   "t": 1795879429.544,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-2",
+     "DEC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "notes": "Claim fits policy coverage, but payment must be withheld pending receipt of the required police report under DOC-2.",
+    "evidence": [
+     "Under DOC-2, vehicle theft claims require both authorities_contacted = Police and police_report_available = YES. Although police were contacted, police_report_available is unknown, requiring payment to be withheld until provided.",
+     "Per check_limits, claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4/LIM-5), and after applying the $500 deductible (LIM-1), payable amount is $3,700.00."
+    ],
+    "payable_amount": 3700,
+    "documentation_required": [
+     "Police report (police_report_available must be YES per DOC-2)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "vehicle theft documentation police report DOC-2"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0675"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 5527,
+   "cached_calls": 1,
+   "seconds": 34.62,
+   "error": null
+  },
+  {
+   "t": 1795879429.547,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795879443.729,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Rule DOC-2 requires a confirmed police report for vehicle theft claims, but availability is currently unconfirmed.",
+     "Rule DEC-1 requires claims with missing mandatory documentation to be investigated rather than approved.",
+     "Claimed amounts ($4,200 total, $3,700 net of the $500 deductible under LIM-1) are within limits and benchmarks, with low fraud risk (score 0.065)."
+    ],
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "explanation": "Under policy rule DOC-2, vehicle theft claims require a confirmed police report on file before payment can be released. Although the insured contacted the police following the incident, police report availability is currently listed as unknown, requiring the claim to be set to investigate per rule DEC-1. The total claim of $4,200 ($2,940 vehicle, $840 injury, and $420 property) is within normal benchmark ranges and policy limits, resulting in a net payable amount of $3,700 after applying the $500 deductible under rule LIM-1. Additionally, the fraud screening model indicates very low risk (score of 0.065), driven by the trivial severity and modest claim amount relative to premium. Adjusters should maintain the claim in investigation status until the official police report is obtained and verified.",
+    "decision": "investigate",
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4126,
+   "cached_calls": 0,
+   "seconds": 14.18,
+   "error": null
+  },
+  {
+   "t": 1795879443.73,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879443.731,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

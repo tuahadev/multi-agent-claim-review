@@ -1,0 +1,675 @@
+{
+ "claim_id": "C0916",
+ "outcome": "final",
+ "final_decision": "request_documents",
+ "supervisor_recommendation": "request_documents",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 84.4,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 21,
+  "tokens": 53870,
+  "cached_calls": 7,
+  "tool_calls": 14,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "The claim is covered under the policy and presents minimal fraud risk (fraud score 0.058), with total claimed damages of $3,600 confirmed to be within typical benchmarks. However, because the claim was filed 47 days after the incident date of 25 February 2015, rule DOC-1 requires the insured to submit a written explanation for the delay. Furthermore, rule DOC-2 requires confirmation that authorities were contacted for vehicle theft, as the record reflects none were contacted at the scene despite a police report being indicated. Once the requested documents are received, the claim is payable at $3,100 after applying the $500 policy deductible under LIM-1.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0916 covers a vehicle theft of a 1999 Honda Civic on 2015-02-25 in Hillsdale, NY, resulting in trivial damage and a total claim of $3,600 ($2,800 vehicle, $400 property, $400 injury). A police report is available, satisfying policy DOC-2 for theft claims, although authorities were not contacted at the scene. The policy was in force (bound 2013-07-01, 604 days before incident), and the claim was filed on 2015-04-13, 47 days post-incident.",
+   "red_flags": [
+    "The claim was filed 47 days after the incident date (incident date: 2015-02-25, filed date: 2015-04-13).",
+    "One third-party bodily injury (bodily_injuries = 1) was recorded for a vehicle theft categorized as trivial damage."
+   ],
+   "anomalies": [
+    {
+     "field": "collision_type",
+     "value": "unknown",
+     "reason": "For a Vehicle Theft incident, no collision occurred, making collision_type 'unknown' expected.",
+     "classification": "expected"
+    },
+    {
+     "reason": "Per policy DEF-2, property_damage describes third-party property damage; an 'unknown' value indicates an intake recording omission with no bearing on claim assessment.",
+     "classification": "data_error",
+     "value": "unknown",
+     "field": "property_damage"
+    }
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "evidence": [
+     "Claimed amounts were evaluated against 29 reference claims for Vehicle Theft / Trivial Damage via typical_range_deviation; all components are comfortably within the typical 10th-90th percentile range and below median amounts.",
+     "Injury claim: $400 is within the typical range of $288 - $1,204 (median $640, -37.5% deviation).",
+     "Property claim: $400 is within the typical range of $290 - $1,180 (median $640, -37.5% deviation).",
+     "Vehicle claim: $2,800 is within the typical range of $2,240 - $5,072 (median $3,840, -27.1% deviation).",
+     "Total claim amount: $3,600 is within the typical range of $3,112 - $7,160 (median $5,000, -28.0% deviation)."
+    ],
+    "notes": "Re-checked claimed amounts against typical benchmarks. All components remain well within expected ranges for Vehicle Theft with Trivial Damage, with zero inflated components. The Policy Agent's concern pertains strictly to policy documentation and filing requirements (DOC-1 and DOC-2), not damage valuation or inflation. Therefore, both conclusions are compatible."
+   },
+   "fraud": {
+    "verdict": "ok",
+    "risk_level": "low",
+    "key_factors": [
+     "incident_severity = Trivial Damage",
+     "claim_to_premium_ratio = 3.90",
+     "insured_hobbies = golf",
+     "insured_relationship = husband",
+     "policy_annual_premium = 922.85"
+    ],
+    "notes": "Re-examined the claim following Policy Agent's concern verdict. The Policy Agent's concern is based on administrative documentation requirements under DOC-1 (written explanation for 47-day filing delay) and DOC-2 (verification of police notification since authorities_contacted = none_contacted). From a fraud perspective, the claim presents minimal fraud risk (fraud score 0.058 vs 0.599 threshold, 0/5 similar fraud cases). The two verdicts address distinct aspects of the claim (fraud risk vs policy documentation compliance) and are compatible.",
+    "evidence": [
+     "Fraud score is 0.058, well below the decision threshold of 0.599 and categorized in the low band (uncertain band: [0.24, 0.80]).",
+     "Verdict rule applied: The score is below the decision threshold (0.058 < 0.599) and not in the uncertain band; per the verdict policy ('ok: every other case'), the claim is evaluated as ok.",
+     "Top SHAP factors decrease fraud risk: incident_severity = 'Trivial Damage' (SHAP -1.188), claim_to_premium_ratio = 3.90 (SHAP -0.832), insured_hobbies = 'golf' (SHAP -0.491), insured_relationship = 'husband' (SHAP -0.424), and policy_annual_premium = $922.85 (SHAP -0.330).",
+     "Historical similarity analysis shows 0 of 5 most similar past claims were fraudulent (0% vs ~25% baseline).",
+     "Intake red flags (47-day filing delay and 1 third-party bodily injury) do not indicate fraud corroboration under low band scoring; policy was in force 604 days before incident and a police report is available."
+    ],
+    "confidence": "high",
+    "fraud_score": 0.058,
+    "challenge_response": "held_compatible"
+   },
+   "policy": {
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEC-1"
+    ],
+    "documentation_required": [
+     "Written explanation for filing delay (31-60 days post-incident under DOC-1)",
+     "Proof that police were contacted for vehicle theft (authorities_contacted = none_contacted under DOC-2)"
+    ],
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked policy documentation rules DOC-1, DOC-2, and DEC-1 alongside Damage and Fraud agents' findings. The Damage Agent found repair/theft amounts typical (ok) and the Fraud Agent found fraud risk minimal (ok). However, under policy rules DOC-1 and DOC-2, payment cannot be released until the insured provides a written explanation for the 47-day delay and documentation showing police were contacted for the vehicle theft. These conclusions are compatible as they evaluate distinct aspects (damage sizing/fraud risk vs policy compliance and documentation holds).",
+    "payable_amount": 3100,
+    "verdict": "concern",
+    "evidence": [
+     "Claim filed 47 days post-incident (incident date 2015-02-25, filed 2015-04-13), requiring a written explanation for the delay prior to payment per DOC-1 (31-60 days).",
+     "Under DOC-2, vehicle theft requires both a police report and authorities_contacted = Police; authorities_contacted is recorded as none_contacted, so payment is withheld until documented.",
+     "All claim amounts are within policy limits: vehicle claim $2,800 <= $49,438 ACV (LIM-2), injury claim $400 <= $12,000 medical payments sub-limit (LIM-3), and total exposure within 100/300 liability limits (LIM-4/LIM-5).",
+     "After applying the $500 deductible under LIM-1, the payable amount is $3,100 once required documentation is provided."
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "explanation": "The claim is covered under the policy and presents minimal fraud risk (fraud score 0.058), with total claimed damages of $3,600 confirmed to be within typical benchmarks. However, because the claim was filed 47 days after the incident date of 25 February 2015, rule DOC-1 requires the insured to submit a written explanation for the delay. Furthermore, rule DOC-2 requires confirmation that authorities were contacted for vehicle theft, as the record reflects none were contacted at the scene despite a police report being indicated. Once the requested documents are received, the claim is payable at $3,100 after applying the $500 policy deductible under LIM-1.",
+   "decision": "request_documents",
+   "rework_reason": "",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Filing occurred 47 days post-incident, triggering the DOC-1 requirement for a written delay explanation (31-60 days).",
+    "Theft incident records authorities_contacted as none_contacted, requiring documented proof of police notification under DOC-2.",
+    "All claimed amounts ($2,800 vehicle, $400 property, $400 injury) are within benchmark ranges with no inflation identified.",
+    "Fraud risk is minimal (fraud score 0.058) with no suspicious indicators identified."
+   ],
+   "documents_requested": [
+    "Written explanation for the 47-day filing delay (DOC-1)",
+    "Proof and documentation confirming police were contacted regarding the vehicle theft (DOC-2)"
+   ]
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "policy",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795880853.499,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0916 covers a vehicle theft of a 1999 Honda Civic on 2015-02-25 in Hillsdale, NY, resulting in trivial damage and a total claim of $3,600 ($2,800 vehicle, $400 property, $400 injury). A police report is available, satisfying policy DOC-2 for theft claims, although authorities were not contacted at the scene. The policy was in force (bound 2013-07-01, 604 days before incident), and the claim was filed on 2015-04-13, 47 days post-incident.",
+    "red_flags": [
+     "The claim was filed 47 days after the incident date (incident date: 2015-02-25, filed date: 2015-04-13).",
+     "One third-party bodily injury (bodily_injuries = 1) was recorded for a vehicle theft categorized as trivial damage."
+    ],
+    "anomalies": [
+     {
+      "field": "collision_type",
+      "value": "unknown",
+      "reason": "For a Vehicle Theft incident, no collision occurred, making collision_type 'unknown' expected.",
+      "classification": "expected"
+     },
+     {
+      "reason": "Per policy DEF-2, property_damage describes third-party property damage; an 'unknown' value indicates an intake recording omission with no bearing on claim assessment.",
+      "classification": "data_error",
+      "value": "unknown",
+      "field": "property_damage"
+     }
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Vehicle Theft"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Vehicle Theft"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.23,
+   "error": null
+  },
+  {
+   "t": 1795880853.499,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880853.821,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are below the median and well within typical bounds for Vehicle Theft with Trivial Damage. No inflated components identified.",
+    "evidence": [
+     "Claimed amounts were compared against 29 reference claims for Vehicle Theft / Trivial Damage via typical_range_deviation, and all components fall comfortably within the typical range (10th-90th percentile).",
+     "Injury claim: $400 is within typical range of $288 - $1,204 (median $640, -37.5% deviation).",
+     "Property claim: $400 is within typical range of $290 - $1,180 (median $640, -37.5% deviation).",
+     "Vehicle claim: $2,800 is within typical range of $2,240 - $5,072 (median $3,840, -27.1% deviation).",
+     "Total claim amount: $3,600 is within typical range of $3,112 - $7,160 (median $5,000, -28.0% deviation)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.25,
+   "error": null
+  },
+  {
+   "t": 1795880872.797,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud score is 0.058, well below the decision threshold of 0.599 and in the low band (uncertain band: [0.24, 0.80]).",
+     "Verdict rule applied: The score is below the decision threshold (0.058 < 0.599) and not in the uncertain band; per the verdict policy ('ok: every other case'), the claim is evaluated as ok.",
+     "Top SHAP factors all decrease fraud risk: incident_severity = 'Trivial Damage' (SHAP -1.188), claim_to_premium_ratio = 3.90 (SHAP -0.832), insured_hobbies = 'golf' (SHAP -0.491), insured_relationship = 'husband' (SHAP -0.424), and policy_annual_premium = $922.85 (SHAP -0.330).",
+     "Similar cases analysis: 0 of 5 past similar claims resulted in fraud (0%), significantly below the ~25% historical baseline.",
+     "Intake red flags evaluated: policy in force 604 days prior to incident (bound 2013-07-01 vs incident 2015-02-25), and a police report is available for this theft claim (satisfying policy DOC-2)."
+    ],
+    "risk_level": "low",
+    "notes": "Despite the 47-day filing delay and 1 third-party bodily injury, the fraud score is extremely low (0.058 vs 0.599 threshold) and zero out of five similar past cases were fraudulent. No indicators support fraud.",
+    "verdict": "ok",
+    "confidence": "high",
+    "key_factors": [
+     "incident_severity: Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio: 3.90 (SHAP -0.832)",
+     "insured_hobbies: golf (SHAP -0.491)",
+     "insured_relationship: husband (SHAP -0.424)",
+     "policy_annual_premium: $922.85 (SHAP -0.330)"
+    ],
+    "fraud_score": 0.058
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "k": 5,
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9529,
+   "cached_calls": 0,
+   "seconds": 19.14,
+   "error": null
+  },
+  {
+   "t": 1795880871.233,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [
+     "Written explanation for filing delay (filed 47 days post-incident, per DOC-1)",
+     "Proof or documentation of police contact for vehicle theft (authorities_contacted is recorded as none_contacted, per DOC-2)"
+    ],
+    "notes": "Payment is on hold pending receipt of the written delay explanation and verification of police notification for the vehicle theft.",
+    "evidence": [
+     "Claim filed 47 days post-incident (incident date 2015-02-25, filed 2015-04-13), requiring a written explanation for the delay before payment under DOC-1 (31-60 days).",
+     "Under DOC-2, a vehicle theft claim requires both a police report and authorities_contacted = Police; here authorities_contacted = none_contacted, so payment is withheld until documented.",
+     "All claim amounts fall within policy caps: vehicle claim $2,800 <= $49,438 ACV (LIM-2), injury claim $400 <= $12,000 medical payments sub-limit (LIM-3), and total exposure within 100/300 limits (LIM-4/LIM-5).",
+     "Deductible of $500 applied under LIM-1, yielding payable amount of $3,100 after limits once required documentation is submitted."
+    ],
+    "payable_amount": 3100,
+    "verdict": "concern",
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "claim filing deadline 30 days vehicle theft documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-3 injury claim documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10730,
+   "cached_calls": 1,
+   "seconds": 17.51,
+   "error": null
+  },
+  {
+   "t": 1795880872.8,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795880890.668,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEC-1"
+    ],
+    "documentation_required": [
+     "Written explanation for filing delay (31-60 days post-incident under DOC-1)",
+     "Proof that police were contacted for vehicle theft (authorities_contacted = none_contacted under DOC-2)"
+    ],
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked policy documentation rules DOC-1, DOC-2, and DEC-1 alongside Damage and Fraud agents' findings. The Damage Agent found repair/theft amounts typical (ok) and the Fraud Agent found fraud risk minimal (ok). However, under policy rules DOC-1 and DOC-2, payment cannot be released until the insured provides a written explanation for the 47-day delay and documentation showing police were contacted for the vehicle theft. These conclusions are compatible as they evaluate distinct aspects (damage sizing/fraud risk vs policy compliance and documentation holds).",
+    "payable_amount": 3100,
+    "verdict": "concern",
+    "evidence": [
+     "Claim filed 47 days post-incident (incident date 2015-02-25, filed 2015-04-13), requiring a written explanation for the delay prior to payment per DOC-1 (31-60 days).",
+     "Under DOC-2, vehicle theft requires both a police report and authorities_contacted = Police; authorities_contacted is recorded as none_contacted, so payment is withheld until documented.",
+     "All claim amounts are within policy limits: vehicle claim $2,800 <= $49,438 ACV (LIM-2), injury claim $400 <= $12,000 medical payments sub-limit (LIM-3), and total exposure within 100/300 liability limits (LIM-4/LIM-5).",
+     "After applying the $500 deductible under LIM-1, the payable amount is $3,100 once required documentation is provided."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "theft documentation police report authorities contacted filing delay"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12802,
+   "cached_calls": 0,
+   "seconds": 17.86,
+   "error": null
+  },
+  {
+   "t": 1795880905.615,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "evidence": [
+     "Claimed amounts were evaluated against 29 reference claims for Vehicle Theft / Trivial Damage via typical_range_deviation; all components are comfortably within the typical 10th-90th percentile range and below median amounts.",
+     "Injury claim: $400 is within the typical range of $288 - $1,204 (median $640, -37.5% deviation).",
+     "Property claim: $400 is within the typical range of $290 - $1,180 (median $640, -37.5% deviation).",
+     "Vehicle claim: $2,800 is within the typical range of $2,240 - $5,072 (median $3,840, -27.1% deviation).",
+     "Total claim amount: $3,600 is within the typical range of $3,112 - $7,160 (median $5,000, -28.0% deviation)."
+    ],
+    "notes": "Re-checked claimed amounts against typical benchmarks. All components remain well within expected ranges for Vehicle Theft with Trivial Damage, with zero inflated components. The Policy Agent's concern pertains strictly to policy documentation and filing requirements (DOC-1 and DOC-2), not damage valuation or inflation. Therefore, both conclusions are compatible."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7755,
+   "cached_calls": 0,
+   "seconds": 14.94,
+   "error": null
+  },
+  {
+   "t": 1795880921.259,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "risk_level": "low",
+    "key_factors": [
+     "incident_severity = Trivial Damage",
+     "claim_to_premium_ratio = 3.90",
+     "insured_hobbies = golf",
+     "insured_relationship = husband",
+     "policy_annual_premium = 922.85"
+    ],
+    "notes": "Re-examined the claim following Policy Agent's concern verdict. The Policy Agent's concern is based on administrative documentation requirements under DOC-1 (written explanation for 47-day filing delay) and DOC-2 (verification of police notification since authorities_contacted = none_contacted). From a fraud perspective, the claim presents minimal fraud risk (fraud score 0.058 vs 0.599 threshold, 0/5 similar fraud cases). The two verdicts address distinct aspects of the claim (fraud risk vs policy documentation compliance) and are compatible.",
+    "evidence": [
+     "Fraud score is 0.058, well below the decision threshold of 0.599 and categorized in the low band (uncertain band: [0.24, 0.80]).",
+     "Verdict rule applied: The score is below the decision threshold (0.058 < 0.599) and not in the uncertain band; per the verdict policy ('ok: every other case'), the claim is evaluated as ok.",
+     "Top SHAP factors decrease fraud risk: incident_severity = 'Trivial Damage' (SHAP -1.188), claim_to_premium_ratio = 3.90 (SHAP -0.832), insured_hobbies = 'golf' (SHAP -0.491), insured_relationship = 'husband' (SHAP -0.424), and policy_annual_premium = $922.85 (SHAP -0.330).",
+     "Historical similarity analysis shows 0 of 5 most similar past claims were fraudulent (0% vs ~25% baseline).",
+     "Intake red flags (47-day filing delay and 1 third-party bodily injury) do not indicate fraud corroboration under low band scoring; policy was in force 604 days before incident and a police report is available."
+    ],
+    "confidence": "high",
+    "fraud_score": 0.058,
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0916"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7883,
+   "cached_calls": 0,
+   "seconds": 15.64,
+   "error": null
+  },
+  {
+   "t": 1795880921.259,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795880921.261,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880937.709,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "explanation": "The claim is covered under the policy and presents minimal fraud risk (fraud score 0.058), with total claimed damages of $3,600 confirmed to be within typical benchmarks. However, because the claim was filed 47 days after the incident date of 25 February 2015, rule DOC-1 requires the insured to submit a written explanation for the delay. Furthermore, rule DOC-2 requires confirmation that authorities were contacted for vehicle theft, as the record reflects none were contacted at the scene despite a police report being indicated. Once the requested documents are received, the claim is payable at $3,100 after applying the $500 policy deductible under LIM-1.",
+    "decision": "request_documents",
+    "rework_reason": "",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Filing occurred 47 days post-incident, triggering the DOC-1 requirement for a written delay explanation (31-60 days).",
+     "Theft incident records authorities_contacted as none_contacted, requiring documented proof of police notification under DOC-2.",
+     "All claimed amounts ($2,800 vehicle, $400 property, $400 injury) are within benchmark ranges with no inflation identified.",
+     "Fraud risk is minimal (fraud score 0.058) with no suspicious indicators identified."
+    ],
+    "documents_requested": [
+     "Written explanation for the 47-day filing delay (DOC-1)",
+     "Proof and documentation confirming police were contacted regarding the vehicle theft (DOC-2)"
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5171,
+   "cached_calls": 0,
+   "seconds": 16.44,
+   "error": null
+  },
+  {
+   "t": 1795880937.709,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880937.71,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "request_documents"
+  }
+ ]
+}

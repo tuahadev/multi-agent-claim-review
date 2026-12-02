@@ -1,0 +1,662 @@
+{
+ "claim_id": "C0589",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 132.1,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 21,
+  "tokens": 69858,
+  "cached_calls": 0,
+  "tool_calls": 15,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0589 involves a multi-vehicle side collision resulting in a total loss claim of $65,100, which adjusts to a net payable amount of $64,100 after applying the $1,000 deductible under rule LIM-1. All claimed amounts fall within applicable coverage limits (LIM-2 through LIM-5) and align closely with standard damage benchmarks. Additionally, the fraud evaluation indicated a low risk score of 0.081, supported by the availability of a formal police report and 75 months of customer tenure. However, the loss occurred on 18 January 2015 and was not filed until 25 February 2015, an elapsed reporting time of 38 days. Under policy rule DOC-1, claims filed within the 31- to 60-day window require a written explanation for the delay prior to payment, necessitating an investigation to obtain and review this mandatory documentation.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0589 involves a multi-vehicle side collision on 18 January 2015 in Springfield, WV, involving two vehicles and resulting in a total loss to the insured's 2011 Saab 93 along with two third-party bodily injuries. The insured claims a total of $65,100 ($52,080 vehicle, $6,510 injury, and $6,510 property) under an active policy bound on 02 December 2011 (1,143 days prior to the loss). A police report is available, though the claim was reported 38 days after the event.",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "reason": "Third-party property damage status is unknown, which is standard and occurs in 36% of multi-vehicle collision claims per reference data and policy DEF-2.",
+     "value": "unknown",
+     "field": "property_damage"
+    },
+    {
+     "field": "insured_relationship",
+     "reason": "Insured relationship is recorded as 'husband' while insured sex is 'FEMALE', representing a demographic recording inconsistency with no impact on coverage.",
+     "value": "husband",
+     "classification": "data_error"
+    }
+   ],
+   "status": "complete",
+   "red_flags": [
+    "The claim was filed 38 days after the incident date (2015-01-18 to 2015-02-25), representing a delayed report."
+   ]
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "Injury claim of $6,510 is within typical range ($3,922 to $14,900; median $7,120; deviation -8.6%) for Multi-vehicle Collision / Total Loss claims.",
+     "Property claim of $6,510 is within typical range ($4,296 to $14,260; median $7,470; deviation -12.9%).",
+     "Vehicle claim of $52,080 is within typical range ($28,316 to $59,526; median $44,010; deviation +18.3%).",
+     "Total claim amount of $65,100 is within typical range ($39,784 to $84,064; median $60,750; deviation +7.2% across 103 reference claims)."
+    ],
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "notes": "Re-evaluated damage amounts against typical ranges. All components (injury, property, vehicle, and total) remain comfortably within typical 10th-90th percentile ranges for a multi-vehicle total loss. The Policy Agent's concern relates to procedural policy and documentation requirements (DOC-1 late filing window and DEF-3 property damage recording), which are outside the scope of damage valuation. Both assessments are compatible.",
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "challenge_response": "held_compatible",
+    "fraud_score": 0.081,
+    "key_factors": [
+     "Low fraud score of 0.081 (low band)",
+     "Total loss incident severity and side collision profile reducing fraud probability",
+     "Low fraud rate among similar historical cases (20% vs 25% baseline)",
+     "Established policy tenure of 75 months and police report availability"
+    ],
+    "notes": "Re-examined the fraud assessment in light of Policy Agent's concern verdict. The Policy Agent's findings focus on procedural policy conditions (DOC-1 requiring written explanation for filing delay between 31-60 days, and DEF-3 regarding unknown third-party property damage). These administrative requirements do not alter the low likelihood of fraud (score 0.081). Both assessments are compatible as they evaluate distinct aspects: policy documentation compliance versus fraud risk. Verdict held as ok with high confidence.",
+    "verdict": "ok",
+    "confidence": "high",
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.081, firmly in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "SHAP analysis demonstrates significant risk-reducing factors including incident_severity='Total Loss' (SHAP -0.619), insured_relationship='husband' (SHAP -0.424), and collision_type='Side Collision' (SHAP -0.373).",
+     "Historical comparison via find_similar_fraud_cases identified 1 out of 5 similar claims as fraudulent (20%), lower than the baseline rate of 25%.",
+     "The 38-day filing delay flagged by Intake and Policy Agent is an administrative/documentation issue under DOC-1 rather than an indicator of fraudulent intent, supported by the presence of a formal police report and established customer tenure (75 months / 1,143 days)."
+    ]
+   },
+   "policy": {
+    "documentation_required": [
+     "Written explanation for filing delay (38 days after incident)"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "verdict": "concern",
+    "evidence": [
+     "Claim was filed 38 days after the incident date (2015-01-18 to 2015-02-25), falling within the 31-60 day window under DOC-1, requiring a written explanation for the delay before payment.",
+     "Vehicle claim of $52,080 is within the actual cash value limit of $80,688 (LIM-2).",
+     "Injury claim of $6,510 is within the $20,000 medical payments sub-limit (LIM-3); police report is available (DOC-3).",
+     "Total exposure of $65,100 is within 500k/1000k liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in payable amount after limits of $64,100."
+    ],
+    "notes": "Re-checked policy rules and limits. Damage Agent evaluated loss amounts against benchmarks (finding them typical) and Fraud Agent assessed fraud indicators (finding low risk). However, under DOC-1, claims reported between 31 and 60 days after the incident require a written explanation for the delay prior to payment. The verdict of concern is held as compatible with the other agents' findings since they evaluate distinct dimensions of the claim.",
+    "payable_amount": 64100
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "explanation": "Claim C0589 involves a multi-vehicle side collision resulting in a total loss claim of $65,100, which adjusts to a net payable amount of $64,100 after applying the $1,000 deductible under rule LIM-1. All claimed amounts fall within applicable coverage limits (LIM-2 through LIM-5) and align closely with standard damage benchmarks. Additionally, the fraud evaluation indicated a low risk score of 0.081, supported by the availability of a formal police report and 75 months of customer tenure. However, the loss occurred on 18 January 2015 and was not filed until 25 February 2015, an elapsed reporting time of 38 days. Under policy rule DOC-1, claims filed within the 31- to 60-day window require a written explanation for the delay prior to payment, necessitating an investigation to obtain and review this mandatory documentation.",
+   "key_reasons": [
+    "The claim was filed 38 days after the incident, triggering policy rule DOC-1 which mandates a written explanation for delays between 31 and 60 days before payment.",
+    "The required written explanation for the delayed filing has not yet been submitted or verified.",
+    "All damage amounts are within policy limits (LIM-1 to LIM-5) and fraud risk is low (score 0.081), so investigation is required strictly to satisfy documentation compliance."
+   ],
+   "confidence": "high",
+   "rework_agent": "none",
+   "decision": "investigate"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "policy",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866278.013,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0589 involves a multi-vehicle side collision on 18 January 2015 in Springfield, WV, involving two vehicles and resulting in a total loss to the insured's 2011 Saab 93 along with two third-party bodily injuries. The insured claims a total of $65,100 ($52,080 vehicle, $6,510 injury, and $6,510 property) under an active policy bound on 02 December 2011 (1,143 days prior to the loss). A police report is available, though the claim was reported 38 days after the event.",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "reason": "Third-party property damage status is unknown, which is standard and occurs in 36% of multi-vehicle collision claims per reference data and policy DEF-2.",
+      "value": "unknown",
+      "field": "property_damage"
+     },
+     {
+      "field": "insured_relationship",
+      "reason": "Insured relationship is recorded as 'husband' while insured sex is 'FEMALE', representing a demographic recording inconsistency with no impact on coverage.",
+      "value": "husband",
+      "classification": "data_error"
+     }
+    ],
+    "status": "complete",
+    "red_flags": [
+     "The claim was filed 38 days after the incident date (2015-01-18 to 2015-02-25), representing a delayed report."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11152,
+   "cached_calls": 0,
+   "seconds": 38.79,
+   "error": null
+  },
+  {
+   "t": 1795866278.013,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866288.868,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "All claim components are well within the 10th-90th percentile ranges for comparable multi-vehicle total loss incidents. No amounts appear inflated.",
+    "inflated_components": [],
+    "evidence": [
+     "Injury claim of $6,510 is within typical range ($3,922 to $14,900; median $7,120) for Multi-vehicle Collision / Total Loss claims.",
+     "Property claim of $6,510 is within typical range ($4,296 to $14,260; median $7,470).",
+     "Vehicle claim of $52,080 is within typical range ($28,316 to $59,526; median $44,010).",
+     "Total claim amount of $65,100 is within typical range ($39,784 to $84,064; median $60,750; deviation +7.2% from median across 103 reference claims)."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4626,
+   "cached_calls": 0,
+   "seconds": 10.85,
+   "error": null
+  },
+  {
+   "t": 1795866296.051,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.081, placing the claim in the 'low' band (threshold 0.599, uncertain band [0.24, 0.8]).",
+     "SHAP analysis indicates top factors lowering risk are incident_severity='Total Loss' (SHAP -0.619), insured_relationship='husband' (SHAP -0.424), and collision_type='Side Collision' (SHAP -0.373), outweighing risk increases from age=25 (SHAP +0.459) and witnesses=3 (SHAP +0.343).",
+     "find_similar_fraud_cases identified 1 out of 5 similar past cases as fraudulent (20%), which is below the 25% baseline fraud rate.",
+     "While Intake forwarded a red flag for delayed reporting (38 days between incident on 2015-01-18 and filing on 2015-02-25), a police report is available and policy tenure is established at 75 months (1,143 days)."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "fraud_score": 0.081,
+    "notes": "The claim displays very low fraud risk overall. The intake delay flag (38 days) is mitigated by the presence of a police report, established policy tenure, low model score (0.081), and low fraud rate in comparable past claims (1 in 5).",
+    "risk_level": "low",
+    "key_factors": [
+     "incident_severity: Total Loss (SHAP -0.619)",
+     "age: 25 (SHAP +0.459)",
+     "insured_relationship: husband (SHAP -0.424)",
+     "collision_type: Side Collision (SHAP -0.373)",
+     "witnesses: 3 (SHAP +0.343)",
+     "delayed reporting: 38 days incident to filed"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0589",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8251,
+   "cached_calls": 0,
+   "seconds": 18.03,
+   "error": null
+  },
+  {
+   "t": 1795866296.513,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [
+     "Written explanation for the 38-day filing delay (DOC-1)",
+     "Information on third-party property damage recorded as unknown (DEF-3)"
+    ],
+    "verdict": "concern",
+    "rules_cited": [
+     "DOC-1",
+     "DEF-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Claim was filed 38 days after the incident (2015-01-18 to 2015-02-25), falling into the 31-60 day window under DOC-1 requiring a written explanation before payment.",
+     "Property damage is recorded as unknown, which per DEF-3 must be obtained before payment.",
+     "Policy limits checks passed: vehicle claim of $52,080 is within the ACV limit of $80,688 (LIM-2); injury claim of $6,510 is within the $20,000 medical sub-limit (LIM-3); and total exposure of $65,100 is within 500k/1000k liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in a net payable amount of $64,100."
+    ],
+    "confidence": "high",
+    "payable_amount": 64100,
+    "notes": "Claim is covered under Collision coverage (COV-2) and within financial limits, but requires review/documentation under DOC-1 and DEF-3 before payout."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline late reporting 30 days bodily injury documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "driver statements multi-vehicle collision DOC-4"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8894,
+   "cached_calls": 0,
+   "seconds": 18.49,
+   "error": null
+  },
+  {
+   "t": 1795866296.515,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795866322.033,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "documentation_required": [
+     "Written explanation for filing delay (38 days after incident)"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "verdict": "concern",
+    "evidence": [
+     "Claim was filed 38 days after the incident date (2015-01-18 to 2015-02-25), falling within the 31-60 day window under DOC-1, requiring a written explanation for the delay before payment.",
+     "Vehicle claim of $52,080 is within the actual cash value limit of $80,688 (LIM-2).",
+     "Injury claim of $6,510 is within the $20,000 medical payments sub-limit (LIM-3); police report is available (DOC-3).",
+     "Total exposure of $65,100 is within 500k/1000k liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applied under LIM-1, resulting in payable amount after limits of $64,100."
+    ],
+    "notes": "Re-checked policy rules and limits. Damage Agent evaluated loss amounts against benchmarks (finding them typical) and Fraud Agent assessed fraud indicators (finding low risk). However, under DOC-1, claims reported between 31 and 60 days after the incident require a written explanation for the delay prior to payment. The verdict of concern is held as compatible with the other agents' findings since they evaluate distinct dimensions of the claim.",
+    "payable_amount": 64100
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline 30 days unknown property damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party property damage documentation DEF-3"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 17472,
+   "cached_calls": 0,
+   "seconds": 25.52,
+   "error": null
+  },
+  {
+   "t": 1795866338.142,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Injury claim of $6,510 is within typical range ($3,922 to $14,900; median $7,120; deviation -8.6%) for Multi-vehicle Collision / Total Loss claims.",
+     "Property claim of $6,510 is within typical range ($4,296 to $14,260; median $7,470; deviation -12.9%).",
+     "Vehicle claim of $52,080 is within typical range ($28,316 to $59,526; median $44,010; deviation +18.3%).",
+     "Total claim amount of $65,100 is within typical range ($39,784 to $84,064; median $60,750; deviation +7.2% across 103 reference claims)."
+    ],
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "notes": "Re-evaluated damage amounts against typical ranges. All components (injury, property, vehicle, and total) remain comfortably within typical 10th-90th percentile ranges for a multi-vehicle total loss. The Policy Agent's concern relates to procedural policy and documentation requirements (DOC-1 late filing window and DEF-3 property damage recording), which are outside the scope of damage valuation. Both assessments are compatible.",
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7402,
+   "cached_calls": 0,
+   "seconds": 16.11,
+   "error": null
+  },
+  {
+   "t": 1795866354.424,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "fraud_score": 0.081,
+    "key_factors": [
+     "Low fraud score of 0.081 (low band)",
+     "Total loss incident severity and side collision profile reducing fraud probability",
+     "Low fraud rate among similar historical cases (20% vs 25% baseline)",
+     "Established policy tenure of 75 months and police report availability"
+    ],
+    "notes": "Re-examined the fraud assessment in light of Policy Agent's concern verdict. The Policy Agent's findings focus on procedural policy conditions (DOC-1 requiring written explanation for filing delay between 31-60 days, and DEF-3 regarding unknown third-party property damage). These administrative requirements do not alter the low likelihood of fraud (score 0.081). Both assessments are compatible as they evaluate distinct aspects: policy documentation compliance versus fraud risk. Verdict held as ok with high confidence.",
+    "verdict": "ok",
+    "confidence": "high",
+    "risk_level": "low",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.081, firmly in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "SHAP analysis demonstrates significant risk-reducing factors including incident_severity='Total Loss' (SHAP -0.619), insured_relationship='husband' (SHAP -0.424), and collision_type='Side Collision' (SHAP -0.373).",
+     "Historical comparison via find_similar_fraud_cases identified 1 out of 5 similar claims as fraudulent (20%), lower than the baseline rate of 25%.",
+     "The 38-day filing delay flagged by Intake and Policy Agent is an administrative/documentation issue under DOC-1 rather than an indicator of fraudulent intent, supported by the presence of a formal police report and established customer tenure (75 months / 1,143 days)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0589"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7370,
+   "cached_calls": 0,
+   "seconds": 16.28,
+   "error": null
+  },
+  {
+   "t": 1795866354.424,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866354.426,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866371.322,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "explanation": "Claim C0589 involves a multi-vehicle side collision resulting in a total loss claim of $65,100, which adjusts to a net payable amount of $64,100 after applying the $1,000 deductible under rule LIM-1. All claimed amounts fall within applicable coverage limits (LIM-2 through LIM-5) and align closely with standard damage benchmarks. Additionally, the fraud evaluation indicated a low risk score of 0.081, supported by the availability of a formal police report and 75 months of customer tenure. However, the loss occurred on 18 January 2015 and was not filed until 25 February 2015, an elapsed reporting time of 38 days. Under policy rule DOC-1, claims filed within the 31- to 60-day window require a written explanation for the delay prior to payment, necessitating an investigation to obtain and review this mandatory documentation.",
+    "key_reasons": [
+     "The claim was filed 38 days after the incident, triggering policy rule DOC-1 which mandates a written explanation for delays between 31 and 60 days before payment.",
+     "The required written explanation for the delayed filing has not yet been submitted or verified.",
+     "All damage amounts are within policy limits (LIM-1 to LIM-5) and fraud risk is low (score 0.081), so investigation is required strictly to satisfy documentation compliance."
+    ],
+    "confidence": "high",
+    "rework_agent": "none",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4691,
+   "cached_calls": 0,
+   "seconds": 16.89,
+   "error": null
+  },
+  {
+   "t": 1795866371.323,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866371.326,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

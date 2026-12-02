@@ -1,0 +1,375 @@
+{
+ "claim_id": "C0556",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 52.4,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 30814,
+  "cached_calls": 0,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0556 is fully covered under the policy and meets all documentation requirements, including timely filing within 18 days under rule DOC-1 and verification of a police report for vehicle theft under rule DOC-2. The claimed damage amounts total $4,950, which are well within typical historical benchmarks and applicable sub-limits, including rule LIM-2 for vehicle actual cash value and rule LIM-3 for medical payments. After applying the mandatory $2,000 policy deductible pursuant to rule LIM-1, the net payable amount is $2,950. Fraud screening indicates a very low risk score of 0.036, supported by an established 185-month customer tenure and three independent witnesses. In accordance with policy DEC-1, this claim is recommended for approval.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0556 is a Vehicle Theft claim for a 2011 Ford F150 occurring on 2015-01-31 in Arlington, WV, reported with trivial damage, 3 witnesses, and 2 third-party bodily injuries. The insured filed the claim 18 days after the incident on 2015-02-18 for a total of $4,950 ($900 injury, $450 property, $3,600 vehicle). The policy has been active since 2000-03-04, police were contacted, and an official police report is available.",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "classification": "data_error",
+     "value": "unknown",
+     "field": "property_damage",
+     "reason": "Third-party property damage status was not captured (policy DEF-2). Lookup indicates unknown occurs in 33.9% of Vehicle Theft claims and represents a routine recording gap with no bearing on own-vehicle coverage."
+    },
+    {
+     "field": "collision_type",
+     "reason": "Collision type is unknown because no collision occurred in a Vehicle Theft incident.",
+     "classification": "expected",
+     "value": "unknown"
+    }
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "All claimed amounts fall within the typical 10th-90th percentile range for Vehicle Theft claims with Trivial Damage (n=29 reference claims).",
+     "Injury claim of $900 is within the typical range of $288 to $1,204 (median $640).",
+     "Property claim of $450 is within the typical range of $290 to $1,180 (median $640).",
+     "Vehicle claim of $3,600 is within the typical range of $2,240 to $5,072 (median $3,840).",
+     "Total claim amount of $4,950 is within the typical range of $3,112 to $7,160 (median $5,000)."
+    ],
+    "confidence": "high",
+    "notes": "Claimed amounts are well-aligned with historical benchmarks for similar incident types and severity. No indications of inflated damages."
+   },
+   "fraud": {
+    "notes": "Claim C0556 exhibits low fraud risk based on model scoring and claim profile. No further fraud investigation is warranted.",
+    "fraud_score": 0.036,
+    "key_factors": [
+     "Fraud score of 0.036 is firmly in the low band",
+     "Long customer tenure (185 months)",
+     "Police report available and 3 witnesses present",
+     "No red flags reported by Intake"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned score of 0.036 in the 'low' band (threshold 0.599, uncertain band [0.24, 0.8]).",
+     "No red flags were forwarded by Intake.",
+     "Tenured policyholder (185 months / 5,446 days active policy prior to incident) with a modest total claim amount of $4,950.",
+     "Police report is confirmed available (police_report_available: YES) with 3 witnesses recorded."
+    ],
+    "verdict": "ok",
+    "risk_level": "low"
+   },
+   "policy": {
+    "payable_amount": 2950,
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": [],
+    "notes": "Policy has been active for 185 months (bound 2000-03-04), so new-policy review period (COV-3) does not apply. Third-party bodily injuries (2) are documented, and all policy conditions are met.",
+    "evidence": [
+     "Claim filed 18 days after incident date (2015-01-31 to 2015-02-18), complying with the 30-day deadline under DOC-1.",
+     "Vehicle theft documentation is complete under DOC-2: authorities contacted was Police and police_report_available is YES.",
+     "Policy deductible of $2,000 applies under LIM-1, reducing claimed total of $4,950 to $2,950 payable.",
+     "Vehicle claim ($3,600) is within the vehicle ACV limit of $80,688 (LIM-2); no independent appraisal required.",
+     "Injury claim ($900) is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 documentation threshold (DOC-3).",
+     "Total claim exposure ($4,950) is within the 500k/1000k liability limits under LIM-4/LIM-5."
+    ]
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Documentation is complete with an available police report (DOC-2) and timely reporting within 18 days (DOC-1)",
+    "Claimed amounts ($4,950 total) align with damage benchmarks, yielding a net payable amount of $2,950 after the $2,000 deductible (LIM-1)",
+    "Fraud model assigned a very low risk score of 0.036 with 3 witnesses and 185 months of customer tenure"
+   ],
+   "rework_reason": "",
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "explanation": "Claim C0556 is fully covered under the policy and meets all documentation requirements, including timely filing within 18 days under rule DOC-1 and verification of a police report for vehicle theft under rule DOC-2. The claimed damage amounts total $4,950, which are well within typical historical benchmarks and applicable sub-limits, including rule LIM-2 for vehicle actual cash value and rule LIM-3 for medical payments. After applying the mandatory $2,000 policy deductible pursuant to rule LIM-1, the net payable amount is $2,950. Fraud screening indicates a very low risk score of 0.036, supported by an established 185-month customer tenure and three independent witnesses. In accordance with policy DEC-1, this claim is recommended for approval.",
+   "confidence": "high",
+   "decision": "approve"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866261.798,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0556 is a Vehicle Theft claim for a 2011 Ford F150 occurring on 2015-01-31 in Arlington, WV, reported with trivial damage, 3 witnesses, and 2 third-party bodily injuries. The insured filed the claim 18 days after the incident on 2015-02-18 for a total of $4,950 ($900 injury, $450 property, $3,600 vehicle). The policy has been active since 2000-03-04, police were contacted, and an official police report is available.",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "classification": "data_error",
+      "value": "unknown",
+      "field": "property_damage",
+      "reason": "Third-party property damage status was not captured (policy DEF-2). Lookup indicates unknown occurs in 33.9% of Vehicle Theft claims and represents a routine recording gap with no bearing on own-vehicle coverage."
+     },
+     {
+      "field": "collision_type",
+      "reason": "Collision type is unknown because no collision occurred in a Vehicle Theft incident.",
+      "classification": "expected",
+      "value": "unknown"
+     }
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0556"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Vehicle Theft"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7350,
+   "cached_calls": 0,
+   "seconds": 22.58,
+   "error": null
+  },
+  {
+   "t": 1795866261.798,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866273.315,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "All claimed amounts fall within the typical 10th-90th percentile range for Vehicle Theft claims with Trivial Damage (n=29 reference claims).",
+     "Injury claim of $900 is within the typical range of $288 to $1,204 (median $640).",
+     "Property claim of $450 is within the typical range of $290 to $1,180 (median $640).",
+     "Vehicle claim of $3,600 is within the typical range of $2,240 to $5,072 (median $3,840).",
+     "Total claim amount of $4,950 is within the typical range of $3,112 to $7,160 (median $5,000)."
+    ],
+    "confidence": "high",
+    "notes": "Claimed amounts are well-aligned with historical benchmarks for similar incident types and severity. No indications of inflated damages."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0556"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4401,
+   "cached_calls": 0,
+   "seconds": 11.51,
+   "error": null
+  },
+  {
+   "t": 1795866272.533,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0556 exhibits low fraud risk based on model scoring and claim profile. No further fraud investigation is warranted.",
+    "fraud_score": 0.036,
+    "key_factors": [
+     "Fraud score of 0.036 is firmly in the low band",
+     "Long customer tenure (185 months)",
+     "Police report available and 3 witnesses present",
+     "No red flags reported by Intake"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned score of 0.036 in the 'low' band (threshold 0.599, uncertain band [0.24, 0.8]).",
+     "No red flags were forwarded by Intake.",
+     "Tenured policyholder (185 months / 5,446 days active policy prior to incident) with a modest total claim amount of $4,950.",
+     "Police report is confirmed available (police_report_available: YES) with 3 witnesses recorded."
+    ],
+    "verdict": "ok",
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0556"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4599,
+   "cached_calls": 0,
+   "seconds": 10.73,
+   "error": null
+  },
+  {
+   "t": 1795866283.13,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 2950,
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "documentation_required": [],
+    "notes": "Policy has been active for 185 months (bound 2000-03-04), so new-policy review period (COV-3) does not apply. Third-party bodily injuries (2) are documented, and all policy conditions are met.",
+    "evidence": [
+     "Claim filed 18 days after incident date (2015-01-31 to 2015-02-18), complying with the 30-day deadline under DOC-1.",
+     "Vehicle theft documentation is complete under DOC-2: authorities contacted was Police and police_report_available is YES.",
+     "Policy deductible of $2,000 applies under LIM-1, reducing claimed total of $4,950 to $2,950 payable.",
+     "Vehicle claim ($3,600) is within the vehicle ACV limit of $80,688 (LIM-2); no independent appraisal required.",
+     "Injury claim ($900) is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 documentation threshold (DOC-3).",
+     "Total claim exposure ($4,950) is within the 500k/1000k liability limits under LIM-4/LIM-5."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0556"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "vehicle theft documentation police report bodily injury proof"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline review period vehicle theft coverage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11232,
+   "cached_calls": 0,
+   "seconds": 21.32,
+   "error": null
+  },
+  {
+   "t": 1795866283.131,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866291.555,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Documentation is complete with an available police report (DOC-2) and timely reporting within 18 days (DOC-1)",
+     "Claimed amounts ($4,950 total) align with damage benchmarks, yielding a net payable amount of $2,950 after the $2,000 deductible (LIM-1)",
+     "Fraud model assigned a very low risk score of 0.036 with 3 witnesses and 185 months of customer tenure"
+    ],
+    "rework_reason": "",
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "explanation": "Claim C0556 is fully covered under the policy and meets all documentation requirements, including timely filing within 18 days under rule DOC-1 and verification of a police report for vehicle theft under rule DOC-2. The claimed damage amounts total $4,950, which are well within typical historical benchmarks and applicable sub-limits, including rule LIM-2 for vehicle actual cash value and rule LIM-3 for medical payments. After applying the mandatory $2,000 policy deductible pursuant to rule LIM-1, the net payable amount is $2,950. Fraud screening indicates a very low risk score of 0.036, supported by an established 185-month customer tenure and three independent witnesses. In accordance with policy DEC-1, this claim is recommended for approval.",
+    "confidence": "high",
+    "decision": "approve"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3232,
+   "cached_calls": 0,
+   "seconds": 8.42,
+   "error": null
+  },
+  {
+   "t": 1795866291.557,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866291.56,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

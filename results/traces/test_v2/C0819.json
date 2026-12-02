@@ -1,0 +1,369 @@
+{
+ "claim_id": "C0819",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 18.1,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12567,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0819 is fully covered under the policy terms and eligible for approval. The claim was reported 23 days after the single-vehicle collision, satisfying the 30-day reporting requirement under DOC-1. All claimed amounts are consistent with historical benchmarks for this incident type, with the $44,720 vehicle damage and $5,590 injury claim falling well within the vehicle ACV cap under LIM-2 and the medical payments limit under LIM-3. With no fraud indicators and a low-risk fraud assessment, the total payable amount is $59,490 after applying the $2,000 policy deductible pursuant to LIM-1.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0819 was filed on 18 March 2015 for a single-vehicle side collision that occurred on 23 February 2015 in Columbus, SC, involving a 2009 Dodge RAM. The insured claimed a total of $61,490 ($44,720 vehicle damage, $11,180 property damage, and $5,590 injury damage) on a policy bound on 23 August 2005. Validation checks passed with no errors, and the unrecorded police report is normal for this claim type and amount under policy documentation rules DOC-2 and DOC-3.",
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected",
+     "reason": "Police report availability is unrecorded ('unknown'), which occurs in 35% of single vehicle collision claims. Under policy rules DOC-2 and DOC-3, a police report is only required for theft claims or when the injury claim exceeds $15,000; here the injury claim is $5,590."
+    }
+   ],
+   "red_flags": [],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are reasonable and well within typical historical benchmarks for this incident type and severity.",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Single Vehicle Collision / Minor Damage incidents (94 reference claims).",
+     "injury_claim of $5,590 is within the typical range of $4,178 to $15,624 (median $7,825; -28.6% deviation).",
+     "property_claim of $11,180 is within the typical range of $4,381 to $15,088 (median $7,500; +49.1% deviation).",
+     "vehicle_claim of $44,720 is within the typical range of $28,600 to $63,315 (median $46,220; -3.2% deviation).",
+     "total_claim_amount of $61,490 is within the typical range of $40,210 to $89,124 (median $63,000; -2.4% deviation)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "key_factors": [
+     "Fraud score of 0.04 in low risk band",
+     "Long tenure: customer for 356 months, policy bound 3,471 days prior to incident",
+     "No Intake red flags"
+    ],
+    "confidence": "high",
+    "risk_level": "low",
+    "fraud_score": 0.04,
+    "verdict": "ok",
+    "notes": "Score is in the low band with no red flags; committed on score alone per evidence policy step 2.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.04 (band: low), which is well below the decision threshold of 0.599 and outside the uncertain band [0.24, 0.8].",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold with no corroboration evaluates to verdict 'ok'."
+    ]
+   },
+   "policy": {
+    "payable_amount": 59490,
+    "documentation_required": [],
+    "evidence": [
+     "Claim filed 23 days after incident, meeting the 30-day filing deadline under DOC-1.",
+     "Vehicle claim of $44,720 is within the ACV cap of $74,362 under LIM-2; appraisal not required.",
+     "Injury claim of $5,590 is within the $16,000 medical payments sub-limit under LIM-3 and under the $15,000 threshold for requiring a police report under DOC-3.",
+     "Total exposure of $61,490 is well within the 250/500 liability limit under LIM-4/LIM-5.",
+     "Policy deductible of $2,000 applied under LIM-1, yielding a payable amount of $59,490."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "notes": "The claim is covered and within all applicable limits. No documentation is missing or withheld.",
+    "verdict": "ok"
+   }
+  },
+  "supervisor": {
+   "decision": "approve",
+   "rework_agent": "none",
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "explanation": "Claim C0819 is fully covered under the policy terms and eligible for approval. The claim was reported 23 days after the single-vehicle collision, satisfying the 30-day reporting requirement under DOC-1. All claimed amounts are consistent with historical benchmarks for this incident type, with the $44,720 vehicle damage and $5,590 injury claim falling well within the vehicle ACV cap under LIM-2 and the medical payments limit under LIM-3. With no fraud indicators and a low-risk fraud assessment, the total payable amount is $59,490 after applying the $2,000 policy deductible pursuant to LIM-1.",
+   "key_reasons": [
+    "Claim filed timely within 23 days of incident, satisfying rule DOC-1",
+    "All damage components are within historical benchmarks and covered limits (LIM-2, LIM-3, LIM-4/LIM-5)",
+    "Fraud risk is rated low with a score of 0.04 and no red flags identified",
+    "Net payable amount of $59,490 calculated after applying the $2,000 deductible under LIM-1"
+   ],
+   "documents_requested": [],
+   "escalation_reason": "",
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880660.149,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0819 was filed on 18 March 2015 for a single-vehicle side collision that occurred on 23 February 2015 in Columbus, SC, involving a 2009 Dodge RAM. The insured claimed a total of $61,490 ($44,720 vehicle damage, $11,180 property damage, and $5,590 injury damage) on a policy bound on 23 August 2005. Validation checks passed with no errors, and the unrecorded police report is normal for this claim type and amount under policy documentation rules DOC-2 and DOC-3.",
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected",
+      "reason": "Police report availability is unrecorded ('unknown'), which occurs in 35% of single vehicle collision claims. Under policy rules DOC-2 and DOC-3, a police report is only required for theft claims or when the injury claim exceeds $15,000; here the injury claim is $5,590."
+     }
+    ],
+    "red_flags": [],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0819"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "days_incident_to_filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.29,
+   "error": null
+  },
+  {
+   "t": 1795880660.149,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880660.455,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are reasonable and well within typical historical benchmarks for this incident type and severity.",
+    "evidence": [
+     "All claim components fall within the typical 10th-90th percentile range for Single Vehicle Collision / Minor Damage incidents (94 reference claims).",
+     "injury_claim of $5,590 is within the typical range of $4,178 to $15,624 (median $7,825; -28.6% deviation).",
+     "property_claim of $11,180 is within the typical range of $4,381 to $15,088 (median $7,500; +49.1% deviation).",
+     "vehicle_claim of $44,720 is within the typical range of $28,600 to $63,315 (median $46,220; -3.2% deviation).",
+     "total_claim_amount of $61,490 is within the typical range of $40,210 to $89,124 (median $63,000; -2.4% deviation)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0819"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.27,
+   "error": null
+  },
+  {
+   "t": 1795880670.231,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Fraud score of 0.04 in low risk band",
+     "Long tenure: customer for 356 months, policy bound 3,471 days prior to incident",
+     "No Intake red flags"
+    ],
+    "confidence": "high",
+    "risk_level": "low",
+    "fraud_score": 0.04,
+    "verdict": "ok",
+    "notes": "Score is in the low band with no red flags; committed on score alone per evidence policy step 2.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.04 (band: low), which is well below the decision threshold of 0.599 and outside the uncertain band [0.24, 0.8].",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold with no corroboration evaluates to verdict 'ok'."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0819"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4873,
+   "cached_calls": 0,
+   "seconds": 9.94,
+   "error": null
+  },
+  {
+   "t": 1795880669.952,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 59490,
+    "documentation_required": [],
+    "evidence": [
+     "Claim filed 23 days after incident, meeting the 30-day filing deadline under DOC-1.",
+     "Vehicle claim of $44,720 is within the ACV cap of $74,362 under LIM-2; appraisal not required.",
+     "Injury claim of $5,590 is within the $16,000 medical payments sub-limit under LIM-3 and under the $15,000 threshold for requiring a police report under DOC-3.",
+     "Total exposure of $61,490 is well within the 250/500 liability limit under LIM-4/LIM-5.",
+     "Policy deductible of $2,000 applied under LIM-1, yielding a payable amount of $59,490."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "notes": "The claim is covered and within all applicable limits. No documentation is missing or withheld.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0819"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party property damage documentation requirements police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline review period documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4322,
+   "cached_calls": 3,
+   "seconds": 9.57,
+   "error": null
+  },
+  {
+   "t": 1795880670.233,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880677.958,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "approve",
+    "rework_agent": "none",
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "explanation": "Claim C0819 is fully covered under the policy terms and eligible for approval. The claim was reported 23 days after the single-vehicle collision, satisfying the 30-day reporting requirement under DOC-1. All claimed amounts are consistent with historical benchmarks for this incident type, with the $44,720 vehicle damage and $5,590 injury claim falling well within the vehicle ACV cap under LIM-2 and the medical payments limit under LIM-3. With no fraud indicators and a low-risk fraud assessment, the total payable amount is $59,490 after applying the $2,000 policy deductible pursuant to LIM-1.",
+    "key_reasons": [
+     "Claim filed timely within 23 days of incident, satisfying rule DOC-1",
+     "All damage components are within historical benchmarks and covered limits (LIM-2, LIM-3, LIM-4/LIM-5)",
+     "Fraud risk is rated low with a score of 0.04 and no red flags identified",
+     "Net payable amount of $59,490 calculated after applying the $2,000 deductible under LIM-1"
+    ],
+    "documents_requested": [],
+    "escalation_reason": "",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3372,
+   "cached_calls": 0,
+   "seconds": 7.72,
+   "error": null
+  },
+  {
+   "t": 1795880677.973,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880677.975,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

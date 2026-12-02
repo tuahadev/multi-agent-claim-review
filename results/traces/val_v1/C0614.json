@@ -1,0 +1,506 @@
+{
+ "claim_id": "C0614",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [
+  {
+   "agent": "intake",
+   "reason": "The intake report was unavailable due to an error. Please complete the full intake assessment and verify narrative consistency against the record.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  }
+ ],
+ "seconds": 1389.2,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 7,
+  "llm_calls": 18,
+  "tokens": 54464,
+  "cached_calls": 0,
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 1
+ },
+ "explanation": "Claim C0614 involves a minor parked car incident with a total claimed amount of $4,900. All required documentation is in order, as the claim was reported within 19 days per rule DOC-1 and does not require a formal police report under rule DOC-3. Each claimed component\u2014$3,920 for vehicle repairs, $490 for property, and $490 for medical costs\u2014falls squarely within expected historical ranges for minor damage. Applying the $2,000 deductible per rule LIM-1 yields a net payable amount of $2,900. Furthermore, the fraud model assessed the claim as low risk at 0.389, with the primary risk-reducing factors being the minor incident severity and a modest claim-to-premium ratio. With coverage confirmed and no investigation triggers met, the claim is recommended for approval.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "summary": "Claim C0614 involves a single-vehicle parked car incident in Northbend, NY on January 28, 2015, resulting in minor damage. The insured filed the claim 19 days later on February 16, 2015, claiming $4,900 ($3,920 vehicle, $490 property, $490 injury) under a policy with 100/300 limits and a $2,000 deductible. Police were contacted but no police report was taken, which is permissible under policy rules DOC-2 and DOC-3 given the incident type and claim amount.",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "reason": "For Parked Car incident types, collision_type is not applicable and routinely recorded as unknown.",
+     "field": "collision_type",
+     "value": "unknown"
+    },
+    {
+     "classification": "expected",
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage tracks third-party property damage, which is unrecorded/unknown in 34.3% of Parked Car claims and does not affect coverage or conflict with the first-party property claim."
+    },
+    {
+     "reason": "Policy bind date of 1990-10-09 conflicts with months_as_customer (131 months, ~10.9 years) and insured age (33 in 2015, implying age 8-9 at bind date); however, coverage was in effect long before the 2015 incident under either timeline.",
+     "classification": "data_error",
+     "field": "policy_bind_date",
+     "value": "1990-10-09"
+    }
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Total claim amount of $4,900 is within the typical range ($2,640 - $7,229, median $5,250) for Parked Car / Minor Damage incidents.",
+     "Vehicle claim of $3,920 is within the typical range ($1,716 - $5,288, median $3,555).",
+     "Injury claim of $490 is within the typical range ($378 - $1,221, median $655).",
+     "Property claim of $490 is within the typical range ($309 - $1,382, median $750)."
+    ],
+    "verdict": "ok",
+    "notes": "All claim components fall comfortably within the 10th to 90th percentile ranges for similar incident type and severity. Amounts are plausible."
+   },
+   "fraud": {
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "claim_to_premium_ratio = 4.53 (SHAP -0.819)",
+     "insured_hobbies = yachting (SHAP +0.812)",
+     "similar past cases fraud rate = 20% (1 of 5)"
+    ],
+    "evidence": [
+     "Fraud classifier score is 0.389, falling in the uncertain band [0.24, 0.80] and below the decision threshold of 0.599.",
+     "SHAP analysis indicates the primary factors reducing fraud risk are incident_severity = Minor Damage (SHAP -1.059) and claim_to_premium_ratio = 4.53 (SHAP -0.819).",
+     "Factors elevating the score are non-incident demographic attributes: insured_hobbies = yachting (SHAP +0.812) and insured_education_level = MD (SHAP +0.318).",
+     "Similar case analysis found 1 of 5 (20%) similar past claims resulted in fraud, which is below the historical baseline of approximately 25%."
+    ],
+    "confidence": "medium",
+    "verdict": "ok",
+    "notes": "Claim C0614 represents a low fraud risk. Although the model score of 0.389 is in the uncertain range, deeper inspection confirms that the risk elevation stems from hobby/education features rather than suspicious claim circumstances, and similar past claims exhibit a fraud rate lower than baseline. No SIU investigation warranted.",
+    "fraud_score": 0.389,
+    "risk_level": "low"
+   },
+   "policy": {
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Claim filed 19 days after incident, within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $3,920 is well below the ACV limit of $77,460 (LIM-2); no appraisal required.",
+     "Injury claim of $490 is within the medical payments sub-limit of $12,000 (LIM-3); no police report required under DOC-3 as injury claim is <= $15,000.",
+     "Total exposure of $4,900 is within policy liability limits of 100k/300k (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), leaving payable amount of $2,900."
+    ],
+    "confidence": "high",
+    "payable_amount": 2900,
+    "verdict": "ok",
+    "notes": "Parked car claim with minor damage. All claimed amounts are within policy limits and deductible is applied. No documentation deficiencies found."
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "explanation": "Claim C0614 involves a minor parked car incident with a total claimed amount of $4,900. All required documentation is in order, as the claim was reported within 19 days per rule DOC-1 and does not require a formal police report under rule DOC-3. Each claimed component\u2014$3,920 for vehicle repairs, $490 for property, and $490 for medical costs\u2014falls squarely within expected historical ranges for minor damage. Applying the $2,000 deductible per rule LIM-1 yields a net payable amount of $2,900. Furthermore, the fraud model assessed the claim as low risk at 0.389, with the primary risk-reducing factors being the minor incident severity and a modest claim-to-premium ratio. With coverage confirmed and no investigation triggers met, the claim is recommended for approval.",
+   "key_reasons": [
+    "All claimed amounts fall within policy coverage limits and typical damage benchmarks for a minor parked car incident.",
+    "Deductible of $2,000 applies under rule LIM-1, resulting in a net payable amount of $2,900.",
+    "Documentation requirements are fully satisfied under rules DOC-1 and DOC-3 without requiring a police report.",
+    "Fraud evaluation determined low risk with a score of 0.389 and no indicators warranting investigation."
+   ],
+   "decision": "approve",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "rework_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878151.37,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": false,
+   "output": null,
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "policy_bind_date"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 5927,
+   "cached_calls": 0,
+   "seconds": 1257.21,
+   "error": "LLM call failed: ReadTimeout: The read operation timed out"
+  },
+  {
+   "t": 1795878151.37,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake failed; continuing without it"
+   ]
+  },
+  {
+   "t": 1795878160.636,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Total claim amount of $4,900 is within the typical range ($2,640 - $7,229, median $5,250) for Parked Car / Minor Damage incidents.",
+     "Vehicle claim of $3,920 is within the typical range ($1,716 - $5,288, median $3,555).",
+     "Injury claim of $490 is within the typical range ($378 - $1,221, median $655).",
+     "Property claim of $490 is within the typical range ($309 - $1,382, median $750)."
+    ],
+    "verdict": "ok",
+    "notes": "All claim components fall comfortably within the 10th to 90th percentile ranges for similar incident type and severity. Amounts are plausible."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4019,
+   "cached_calls": 0,
+   "seconds": 9.26,
+   "error": null
+  },
+  {
+   "t": 1795878179.933,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "claim_to_premium_ratio = 4.53 (SHAP -0.819)",
+     "insured_hobbies = yachting (SHAP +0.812)",
+     "similar past cases fraud rate = 20% (1 of 5)"
+    ],
+    "evidence": [
+     "Fraud classifier score is 0.389, falling in the uncertain band [0.24, 0.80] and below the decision threshold of 0.599.",
+     "SHAP analysis indicates the primary factors reducing fraud risk are incident_severity = Minor Damage (SHAP -1.059) and claim_to_premium_ratio = 4.53 (SHAP -0.819).",
+     "Factors elevating the score are non-incident demographic attributes: insured_hobbies = yachting (SHAP +0.812) and insured_education_level = MD (SHAP +0.318).",
+     "Similar case analysis found 1 of 5 (20%) similar past claims resulted in fraud, which is below the historical baseline of approximately 25%."
+    ],
+    "confidence": "medium",
+    "verdict": "ok",
+    "notes": "Claim C0614 represents a low fraud risk. Although the model score of 0.389 is in the uncertain range, deeper inspection confirms that the risk elevation stems from hobby/education features rather than suspicious claim circumstances, and similar past claims exhibit a fraud rate lower than baseline. No SIU investigation warranted.",
+    "fraud_score": 0.389,
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8778,
+   "cached_calls": 0,
+   "seconds": 28.55,
+   "error": null
+  },
+  {
+   "t": 1795878169.77,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Claim filed 19 days after incident, within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $3,920 is well below the ACV limit of $77,460 (LIM-2); no appraisal required.",
+     "Injury claim of $490 is within the medical payments sub-limit of $12,000 (LIM-3); no police report required under DOC-3 as injury claim is <= $15,000.",
+     "Total exposure of $4,900 is within policy liability limits of 100k/300k (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), leaving payable amount of $2,900."
+    ],
+    "confidence": "high",
+    "payable_amount": 2900,
+    "verdict": "ok",
+    "notes": "Parked car claim with minor damage. All claimed amounts are within policy limits and deductible is applied. No documentation deficiencies found."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required parked car minor damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline general documentation requirements proof of loss"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10285,
+   "cached_calls": 0,
+   "seconds": 18.37,
+   "error": null
+  },
+  {
+   "t": 1795878179.936,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795878218.755,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "rework_agent": "intake",
+    "escalation_reason": "",
+    "decision": "investigate",
+    "confidence": "medium",
+    "rework_reason": "The intake report was unavailable due to an error. Please complete the full intake assessment and verify narrative consistency against the record.",
+    "key_reasons": [
+     "Intake report is unavailable due to an error, leaving intake verification incomplete",
+     "Fraud screening score of 0.389 falls within the uncertain range",
+     "DEC-1 requires further investigation when documentation is incomplete or uncertain"
+    ],
+    "explanation": "The claim involves minor damage to a parked vehicle totaling $4,900 ($3,920 vehicle, $490 property, and $490 injury), with a net payable amount of $2,900 after applying the $2,000 deductible under rule LIM-1. Policy limits and reporting deadlines are satisfied under rules DOC-1, LIM-2, and LIM-3, and damage amounts are consistent with historical benchmarks. However, the intake assessment was unavailable due to a system error, leaving intake verification incomplete. Additionally, the fraud screening produced a score of 0.389 in the uncertain range, although primary risk indicators remain low. In accordance with rule DEC-1, the claim is held for investigation pending completion of intake rework."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 6822,
+   "cached_calls": 0,
+   "seconds": 38.82,
+   "error": null
+  },
+  {
+   "t": 1795878218.756,
+   "type": "route",
+   "from": "supervisor",
+   "to": "rework",
+   "reasons": [
+    "supervisor asked intake to re-check: The intake report was unavailable due to an error. Please complete the full intake assessment and verify narrative consistency against the record."
+   ]
+  },
+  {
+   "t": 1795878264.519,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "rework",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "summary": "Claim C0614 involves a single-vehicle parked car incident in Northbend, NY on January 28, 2015, resulting in minor damage. The insured filed the claim 19 days later on February 16, 2015, claiming $4,900 ($3,920 vehicle, $490 property, $490 injury) under a policy with 100/300 limits and a $2,000 deductible. Police were contacted but no police report was taken, which is permissible under policy rules DOC-2 and DOC-3 given the incident type and claim amount.",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "reason": "For Parked Car incident types, collision_type is not applicable and routinely recorded as unknown.",
+      "field": "collision_type",
+      "value": "unknown"
+     },
+     {
+      "classification": "expected",
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage tracks third-party property damage, which is unrecorded/unknown in 34.3% of Parked Car claims and does not affect coverage or conflict with the first-party property claim."
+     },
+     {
+      "reason": "Policy bind date of 1990-10-09 conflicts with months_as_customer (131 months, ~10.9 years) and insured age (33 in 2015, implying age 8-9 at bind date); however, coverage was in effect long before the 2015 incident under either timeline.",
+      "classification": "data_error",
+      "field": "policy_bind_date",
+      "value": "1990-10-09"
+     }
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0614"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13902,
+   "cached_calls": 0,
+   "seconds": 45.76,
+   "error": null
+  },
+  {
+   "t": 1795878264.519,
+   "type": "rework",
+   "agent": "intake",
+   "reason": "The intake report was unavailable due to an error. Please complete the full intake assessment and verify narrative consistency against the record.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  },
+  {
+   "t": 1795878283.341,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "explanation": "Claim C0614 involves a minor parked car incident with a total claimed amount of $4,900. All required documentation is in order, as the claim was reported within 19 days per rule DOC-1 and does not require a formal police report under rule DOC-3. Each claimed component\u2014$3,920 for vehicle repairs, $490 for property, and $490 for medical costs\u2014falls squarely within expected historical ranges for minor damage. Applying the $2,000 deductible per rule LIM-1 yields a net payable amount of $2,900. Furthermore, the fraud model assessed the claim as low risk at 0.389, with the primary risk-reducing factors being the minor incident severity and a modest claim-to-premium ratio. With coverage confirmed and no investigation triggers met, the claim is recommended for approval.",
+    "key_reasons": [
+     "All claimed amounts fall within policy coverage limits and typical damage benchmarks for a minor parked car incident.",
+     "Deductible of $2,000 applies under rule LIM-1, resulting in a net payable amount of $2,900.",
+     "Documentation requirements are fully satisfied under rules DOC-1 and DOC-3 without requiring a police report.",
+     "Fraud evaluation determined low risk with a score of 0.389 and no indicators warranting investigation."
+    ],
+    "decision": "approve",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4731,
+   "cached_calls": 0,
+   "seconds": 18.82,
+   "error": null
+  },
+  {
+   "t": 1795878283.341,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878283.343,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

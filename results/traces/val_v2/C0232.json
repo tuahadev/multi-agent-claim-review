@@ -1,0 +1,370 @@
+{
+ "claim_id": "C0232",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 22.9,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 8664,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0232 arises from a four-vehicle collision resulting in a total loss of the insured's 2006 Toyota Highlander. The claim was reported 17 days post-incident, satisfying timeliness requirements under DOC-1, and an official police report is on file meeting DOC-3. All claimed damage components ($55,280 vehicle, $6,910 property, and $6,910 injury) fall within peer ranges and comply with policy limits, including the vehicle actual cash value cap under LIM-2 and the medical sub-limit under LIM-3. The fraud assessment identified a very low risk score of 0.047 with no suspicious indicators or red flags. After applying the $500 policy deductible pursuant to LIM-1, the net payable amount is $68,600.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0232 was filed on March 7, 2015, for a multi-vehicle side collision that occurred on February 18, 2015, in Springfield, WV, involving four vehicles and two third-party bodily injuries. The insured's 2006 Toyota Highlander was assessed as a total loss, and a police report is available. The insured is claiming $69,100 in total ($55,280 vehicle, $6,910 property, and $6,910 injury) under an active policy with 250/500 limits and a $500 deductible.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "property_damage",
+     "classification": "expected",
+     "reason": "Per DEF-2, property_damage indicates whether third-party property was damaged; 'unknown' is common for multi-vehicle collisions (present in 36% of past claims) and does not prevent assessment."
+    }
+   ],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "No components appear inflated. All amounts are plausible for a multi-vehicle total loss collision.",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $6,910 is within the typical range of $3,922 to $14,900 (median: $7,120, -2.9% deviation).",
+     "Property claim of $6,910 is within the typical range of $4,296 to $14,260 (median: $7,470, -7.5% deviation).",
+     "Vehicle claim of $55,280 is within the typical range of $28,316 to $59,526 (median: $44,010, +25.6% deviation).",
+     "Total claim amount of $69,100 is within the typical range of $39,784 to $84,064 (median: $60,750, +13.7% deviation) and equals the sum of its subcomponents."
+    ],
+    "inflated_components": []
+   },
+   "fraud": {
+    "notes": "Claim C0232 exhibits low fraud risk with a score of 0.047 and no Intake red flags.",
+    "confidence": "high",
+    "fraud_score": 0.047,
+    "evidence": [
+     "score_fraud returned a fraud score of 0.047 (band: low), well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per Verdict Rule ('ok: every other case. A score below the threshold with no corroboration is ok') and Evidence Policy (band 'low' and no red flags allows committing on score alone), the claim qualifies for verdict 'ok'."
+    ],
+    "risk_level": "low",
+    "verdict": "ok",
+    "key_factors": [
+     "Low fraud score (0.047 vs threshold 0.599)",
+     "Long tenure (235 months as customer, policy bound 1990-09-22, 8915 days before incident)",
+     "Police report available"
+    ]
+   },
+   "policy": {
+    "documentation_required": [],
+    "payable_amount": 68600,
+    "notes": "All policy conditions, documentation requirements, and coverage limits are satisfied.",
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Claim filed 17 days after incident, meeting DOC-1 30-day requirement.",
+     "Vehicle claim of $55,280 is within actual cash value (ACV) cap of $65,791 (LIM-2); no appraisal required.",
+     "Injury claim of $6,910 is within the $16,000 medical payments sub-limit (LIM-3) and police report is available (DOC-3).",
+     "Total claimed amount of $69,100 is within 250/500 liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applies (LIM-1), resulting in a net payable amount of $68,600."
+    ]
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0232 arises from a four-vehicle collision resulting in a total loss of the insured's 2006 Toyota Highlander. The claim was reported 17 days post-incident, satisfying timeliness requirements under DOC-1, and an official police report is on file meeting DOC-3. All claimed damage components ($55,280 vehicle, $6,910 property, and $6,910 injury) fall within peer ranges and comply with policy limits, including the vehicle actual cash value cap under LIM-2 and the medical sub-limit under LIM-3. The fraud assessment identified a very low risk score of 0.047 with no suspicious indicators or red flags. After applying the $500 policy deductible pursuant to LIM-1, the net payable amount is $68,600.",
+   "decision": "approve",
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "rework_reason": "",
+   "key_reasons": [
+    "Claim filed within 17 days and supported by an available police report, satisfying DOC-1 and DOC-3.",
+    "All claimed damages fall within benchmark ranges and comply with coverage limits under LIM-2, LIM-3, and LIM-4/LIM-5.",
+    "Fraud risk is rated very low (score 0.047) with no anomalies or red flags identified.",
+    "Net payable amount is approved at $68,600 after applying the $500 deductible per LIM-1."
+   ],
+   "confidence": "high",
+   "documents_requested": [],
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878932.624,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0232 was filed on March 7, 2015, for a multi-vehicle side collision that occurred on February 18, 2015, in Springfield, WV, involving four vehicles and two third-party bodily injuries. The insured's 2006 Toyota Highlander was assessed as a total loss, and a police report is available. The insured is claiming $69,100 in total ($55,280 vehicle, $6,910 property, and $6,910 injury) under an active policy with 250/500 limits and a $500 deductible.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "property_damage",
+      "classification": "expected",
+      "reason": "Per DEF-2, property_damage indicates whether third-party property was damaged; 'unknown' is common for multi-vehicle collisions (present in 36% of past claims) and does not prevent assessment."
+     }
+    ],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0232"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.31,
+   "error": null
+  },
+  {
+   "t": 1795878932.624,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878932.918,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "No components appear inflated. All amounts are plausible for a multi-vehicle total loss collision.",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Multi-vehicle Collision / Total Loss incidents across 103 reference claims.",
+     "Injury claim of $6,910 is within the typical range of $3,922 to $14,900 (median: $7,120, -2.9% deviation).",
+     "Property claim of $6,910 is within the typical range of $4,296 to $14,260 (median: $7,470, -7.5% deviation).",
+     "Vehicle claim of $55,280 is within the typical range of $28,316 to $59,526 (median: $44,010, +25.6% deviation).",
+     "Total claim amount of $69,100 is within the typical range of $39,784 to $84,064 (median: $60,750, +13.7% deviation) and equals the sum of its subcomponents."
+    ],
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0232"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.2,
+   "error": null
+  },
+  {
+   "t": 1795878943.682,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0232 exhibits low fraud risk with a score of 0.047 and no Intake red flags.",
+    "confidence": "high",
+    "fraud_score": 0.047,
+    "evidence": [
+     "score_fraud returned a fraud score of 0.047 (band: low), well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per Verdict Rule ('ok: every other case. A score below the threshold with no corroboration is ok') and Evidence Policy (band 'low' and no red flags allows committing on score alone), the claim qualifies for verdict 'ok'."
+    ],
+    "risk_level": "low",
+    "verdict": "ok",
+    "key_factors": [
+     "Low fraud score (0.047 vs threshold 0.599)",
+     "Long tenure (235 months as customer, policy bound 1990-09-22, 8915 days before incident)",
+     "Police report available"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0232"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4924,
+   "cached_calls": 0,
+   "seconds": 10.86,
+   "error": null
+  },
+  {
+   "t": 1795878933.245,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "payable_amount": 68600,
+    "notes": "All policy conditions, documentation requirements, and coverage limits are satisfied.",
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Claim filed 17 days after incident, meeting DOC-1 30-day requirement.",
+     "Vehicle claim of $55,280 is within actual cash value (ACV) cap of $65,791 (LIM-2); no appraisal required.",
+     "Injury claim of $6,910 is within the $16,000 medical payments sub-limit (LIM-3) and police report is available (DOC-3).",
+     "Total claimed amount of $69,100 is within 250/500 liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applies (LIM-1), resulting in a net payable amount of $68,600."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0232"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi-vehicle collision third party bodily injury property damage documentation appraisal"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline days incident to filed authorities contacted police report"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.36,
+   "error": null
+  },
+  {
+   "t": 1795878943.685,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795878955.216,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0232 arises from a four-vehicle collision resulting in a total loss of the insured's 2006 Toyota Highlander. The claim was reported 17 days post-incident, satisfying timeliness requirements under DOC-1, and an official police report is on file meeting DOC-3. All claimed damage components ($55,280 vehicle, $6,910 property, and $6,910 injury) fall within peer ranges and comply with policy limits, including the vehicle actual cash value cap under LIM-2 and the medical sub-limit under LIM-3. The fraud assessment identified a very low risk score of 0.047 with no suspicious indicators or red flags. After applying the $500 policy deductible pursuant to LIM-1, the net payable amount is $68,600.",
+    "decision": "approve",
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "rework_reason": "",
+    "key_reasons": [
+     "Claim filed within 17 days and supported by an available police report, satisfying DOC-1 and DOC-3.",
+     "All claimed damages fall within benchmark ranges and comply with coverage limits under LIM-2, LIM-3, and LIM-4/LIM-5.",
+     "Fraud risk is rated very low (score 0.047) with no anomalies or red flags identified.",
+     "Net payable amount is approved at $68,600 after applying the $500 deductible per LIM-1."
+    ],
+    "confidence": "high",
+    "documents_requested": [],
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3740,
+   "cached_calls": 0,
+   "seconds": 11.53,
+   "error": null
+  },
+  {
+   "t": 1795878955.217,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878955.218,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

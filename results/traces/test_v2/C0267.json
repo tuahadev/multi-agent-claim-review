@@ -1,0 +1,673 @@
+{
+ "claim_id": "C0267",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 147.9,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 23,
+  "tokens": 63050,
+  "cached_calls": 9,
+  "tool_calls": 17,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0267 involves a 3-vehicle rear collision resulting in minor damage, with a total claimed amount of $78,300, including $15,660 in bodily injury. The Damage specialist identified the injury claim as inflated, noting it exceeds the 90th percentile ($14,484) and every peer benchmark for minor damage collisions. Furthermore, under rule DOC-3, injury claims exceeding $15,000 require a police report, but police report availability is recorded as unknown and only fire services responded. While the fraud model assessed a low risk score of 0.184, rule DEC-1 requires an adjuster investigation whenever damage components are flagged as inflated.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "summary": "Claim C0267 was filed on 13 March 2015 for a 3-vehicle rear collision occurring on 24 February 2015 in Springfield, SC involving a 2009 BMW X5 with minor damage. No third-party bodily injuries or property damage were reported, and the fire service was contacted. The insured claimed a total of $78,300 ($15,660 injury, $7,830 property, and $54,810 vehicle) under a policy bound on 25 August 2011 with 500/1000 limits and a $2,000 deductible.",
+   "red_flags": [
+    "Police report availability is unknown despite an injury claim of $15,660, which violates documentation requirement DOC-3 requiring a police report for injury claims over $15,000."
+   ],
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "Under policy rule DOC-3, a police report is required for injury claims exceeding $15,000. Here, the injury claim is $15,660, but police_report_available is recorded as unknown and the only authority contacted was Fire.",
+     "field": "police_report_available",
+     "classification": "red_flag"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "notes": "Re-evaluated findings against the Fraud Agent's 'ok' verdict. Both assessments are compatible: the fraud classifier evaluates probability of outright fraud (scoring 0.184), whereas the Damage Agent evaluates amount reasonableness. An injury claim of $15,660 remains demonstrably inflated above the 90th percentile and above all 5 similar collision benchmarks for minor damage, requiring review and substantiation.",
+    "confidence": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Typical range deviation analysis against 89 Multi-vehicle Collision / Minor Damage claims shows injury_claim of $15,660 exceeds the 90th percentile ($14,484) and is 87.8% above the median ($8,340).",
+     "Comparison with 5 highly similar claims (Multi-vehicle collision, Minor damage, 3 vehicles) shows a median injury claim of $11,940 (range $4,780 to $12,660); C0267's claimed $15,660 exceeds every similar benchmark claim.",
+     "Property claim ($7,830 vs p10-p90 $4,386-$13,520), vehicle claim ($54,810 vs p10-p90 $28,084-$59,678), and total claim ($78,300 vs p10-p90 $39,504-$84,604) fall within typical ranges."
+    ],
+    "challenge_response": "held_compatible"
+   },
+   "fraud": {
+    "key_factors": [
+     "claim_to_premium_ratio (119.79, SHAP +1.523)",
+     "incident_severity Minor Damage (SHAP -1.059)",
+     "policy_annual_premium $653.66 (SHAP -0.586)",
+     "property_damage NO (SHAP -0.526)"
+    ],
+    "confidence": "high",
+    "notes": "Re-checked fraud evaluation in light of Policy Agent's DOC-3 finding (holding injury payment pending police report) and Damage Agent's finding (injury amount above peer benchmark). Held compatible (held_compatible) as the agents assess different aspects: Policy assesses contract terms and documentation holds, Damage assesses loss quantum benchmarks, and Fraud assesses deceptive risk. With fraud score 0.184 in the low band and only 2 of 5 past similar claims fraudulent, the fraud verdict strictly remains 'ok' with risk level medium.",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.184 in the 'low' band (uncertain band is [0.24, 0.80]), well below the decision threshold of 0.599.",
+     "Applying the verdict rule literally: the score is not at or above the decision threshold (0.184 < 0.599), and is not in the uncertain band ([0.24, 0.80]). Per the rule ('ok: every other case'), the verdict is ok.",
+     "find_similar_fraud_cases found that 2 of 5 similar past cases were fraud (C0188, C0763), which is below the majority threshold (3 or more of 5).",
+     "explain_fraud_score shows substantial risk-reducing factors including incident severity 'Minor Damage' (SHAP -1.059), annual premium $653.66 (SHAP -0.586), and property_damage 'NO' (SHAP -0.526), counteracting the claim-to-premium ratio of 119.79 (SHAP +1.523).",
+     "The red flag from Intake regarding DOC-3 (police report unknown for injury claim of $15,660 > $15,000) was noted, but does not override the low-band fraud score under the verdict rule."
+    ],
+    "risk_level": "medium",
+    "fraud_score": 0.184,
+    "verdict": "ok"
+   },
+   "policy": {
+    "notes": "Re-checked policy documentation rules (DOC-3, DEC-1) and check_limits results. The Fraud Agent assessed fraud risk (score 0.184, verdict ok), while the Policy Agent evaluates contractual terms and documentation prerequisites. Under DOC-3 and DEC-1, payment of the $15,660 injury claim must be held until the police report or equivalent medical records are provided. This is a documentation hold ('Request documents') rather than an investigation or rejection, so the policy verdict of 'concern' is fully compatible with the fraud verdict of 'ok'.",
+    "confidence": "high",
+    "payable_amount": 76300,
+    "evidence": [
+     "Incident is a covered multi-vehicle collision under Collision coverage (COV-2), filed 17 days after the incident.",
+     "check_limits confirms all claimed amounts are within limits: vehicle claim of $54,810 <= ACV cap of $74,362 (LIM-2), injury claim of $15,660 <= $20,000 medical payments sub-limit (LIM-3), and total exposure within liability limits (LIM-4/LIM-5). Applying the $2,000 deductible (LIM-1) yields a payable amount of $76,300.",
+     "Under DOC-3, an injury claim exceeding $15,000 requires a police report. With an injury claim of $15,660 and police_report_available listed as 'unknown', payment of the $15,660 injury component must be withheld pending receipt of a police report or equivalent medical documentation (DOC-3, DEC-1)."
+    ],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEC-1"
+    ],
+    "challenge_response": "held_compatible",
+    "documentation_required": [
+     "Police report or equivalent medical documentation for the injury claim exceeding $15,000 per DOC-3"
+    ],
+    "verdict": "concern"
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "key_reasons": [
+    "The Damage specialist determined the $15,660 injury claim is inflated, exceeding the 90th percentile benchmark ($14,484) and all comparable minor-damage collision claims.",
+    "Rule DOC-3 requires a police report for injury claims exceeding $15,000, but police report availability is unverified and only fire services were contacted.",
+    "Per rule DEC-1, claims with inflated damage components require referral to an adjuster for investigation and substantiation despite a low statistical fraud score."
+   ],
+   "explanation": "Claim C0267 involves a 3-vehicle rear collision resulting in minor damage, with a total claimed amount of $78,300, including $15,660 in bodily injury. The Damage specialist identified the injury claim as inflated, noting it exceeds the 90th percentile ($14,484) and every peer benchmark for minor damage collisions. Furthermore, under rule DOC-3, injury claims exceeding $15,000 require a police report, but police report availability is recorded as unknown and only fire services responded. While the fraud model assessed a low risk score of 0.184, rule DEC-1 requires an adjuster investigation whenever damage components are flagged as inflated.",
+   "decision": "investigate",
+   "rework_reason": "",
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "confidence": "high"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795879814.328,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "summary": "Claim C0267 was filed on 13 March 2015 for a 3-vehicle rear collision occurring on 24 February 2015 in Springfield, SC involving a 2009 BMW X5 with minor damage. No third-party bodily injuries or property damage were reported, and the fire service was contacted. The insured claimed a total of $78,300 ($15,660 injury, $7,830 property, and $54,810 vehicle) under a policy bound on 25 August 2011 with 500/1000 limits and a $2,000 deductible.",
+    "red_flags": [
+     "Police report availability is unknown despite an injury claim of $15,660, which violates documentation requirement DOC-3 requiring a police report for injury claims over $15,000."
+    ],
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "Under policy rule DOC-3, a police report is required for injury claims exceeding $15,000. Here, the injury claim is $15,660, but police_report_available is recorded as unknown and the only authority contacted was Fire.",
+      "field": "police_report_available",
+      "classification": "red_flag"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.12,
+   "error": null
+  },
+  {
+   "t": 1795879814.328,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879814.707,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claimed injury amount of $15,660 exceeds the 90th percentile ($14,484) and is 87.8% above the median ($8,340) for Multi-vehicle Collision / Minor Damage claims (n=89 reference claims).",
+     "Comparison with 5 similar claims (Multi-vehicle collision, Minor damage, 3 vehicles) shows a median injury claim of $11,940 (range $4,780 - $12,660); this claim's injury amount of $15,660 exceeds all 5 benchmarks.",
+     "Vehicle claim ($54,810 vs p10-p90 $28,084-$59,678), property claim ($7,830 vs p10-p90 $4,386-$13,520), and total claim ($78,300 vs p10-p90 $39,504-$84,604) remain within typical ranges."
+    ],
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "confidence": "high",
+    "verdict": "concern",
+    "notes": "Injury claim appears inflated for a minor damage collision and warrants review."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.36,
+   "error": null
+  },
+  {
+   "t": 1795879880.945,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.184 in the 'low' band (uncertain band is [0.24, 0.80]), well below the decision threshold of 0.599.",
+     "Applying the verdict rule literally: the score is not at or above the decision threshold (0.184 < 0.599), and is not in the uncertain band below the threshold (0.184 < 0.24). Therefore, under the rule ('ok: every other case'), the verdict is ok.",
+     "find_similar_fraud_cases found 2 of 5 similar past cases were fraud (claims C0188 and C0763), which does not constitute a majority (3 or more of 5).",
+     "Intake red flag noted DOC-3 documentation issue (police report availability is unknown with injury claim of $15,660, exceeding $15,000), but fraud model indicates low likelihood of fraud with strong risk-lowering factors including incident severity 'Minor Damage' (SHAP -1.059)."
+    ],
+    "verdict": "ok",
+    "notes": "While Intake flagged DOC-3 compliance due to unknown police report on a $15,660 injury claim, the fraud classifier indicates low risk (score 0.184) and similar past cases show only 2 of 5 were fraud. Following the literal verdict rule, verdict is ok with medium risk level due to the documentation gap and high claim-to-premium ratio.",
+    "confidence": "high",
+    "fraud_score": 0.184,
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity: Minor Damage (SHAP -1.059)",
+     "policy_annual_premium: 653.66 (SHAP -0.586)",
+     "property_damage: NO (SHAP -0.526)",
+     "claim_to_premium_ratio: 119.79 (SHAP +1.523)",
+     "insured_hobbies: video-games (SHAP +0.359)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 15333,
+   "cached_calls": 0,
+   "seconds": 66.59,
+   "error": null
+  },
+  {
+   "t": 1795879827.239,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 76300,
+    "notes": "Payment of the injury component ($15,660) is placed on hold until required police report or medical documentation is provided per DOC-3 and DEC-1.",
+    "evidence": [
+     "Incident is a covered Multi-vehicle Collision under Collision coverage (COV-2), filed 17 days after the incident.",
+     "Claimed amounts are within policy limits: vehicle claim of $54,810 is within the ACV cap of $74,362 (LIM-2), and injury claim of $15,660 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $78,300 is well within policy limits (LIM-4/LIM-5). Applying the $2,000 policy deductible (LIM-1) yields a payable amount of $76,300.",
+     "Under DOC-3, an injury claim exceeding $15,000 requires a police report. Because police_report_available is 'unknown', payment of the $15,660 injury component must be withheld pending receipt of a police report or equivalent medical documentation.",
+     "Under DOC-4, 0 witnesses on a multi-vehicle collision prompts routine driver statements, which does not delay payment."
+    ],
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "DOC-3",
+     "DOC-4",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEC-1"
+    ],
+    "documentation_required": [
+     "Police report or equivalent medical documentation for the injury claim (DOC-3)"
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required injury collision DOC-3"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline multi vehicle collision documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4530,
+   "cached_calls": 3,
+   "seconds": 12.81,
+   "error": null
+  },
+  {
+   "t": 1795879880.948,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795879898.041,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "notes": "Re-checked policy documentation rules (DOC-3, DEC-1) and check_limits results. The Fraud Agent assessed fraud risk (score 0.184, verdict ok), while the Policy Agent evaluates contractual terms and documentation prerequisites. Under DOC-3 and DEC-1, payment of the $15,660 injury claim must be held until the police report or equivalent medical records are provided. This is a documentation hold ('Request documents') rather than an investigation or rejection, so the policy verdict of 'concern' is fully compatible with the fraud verdict of 'ok'.",
+    "confidence": "high",
+    "payable_amount": 76300,
+    "evidence": [
+     "Incident is a covered multi-vehicle collision under Collision coverage (COV-2), filed 17 days after the incident.",
+     "check_limits confirms all claimed amounts are within limits: vehicle claim of $54,810 <= ACV cap of $74,362 (LIM-2), injury claim of $15,660 <= $20,000 medical payments sub-limit (LIM-3), and total exposure within liability limits (LIM-4/LIM-5). Applying the $2,000 deductible (LIM-1) yields a payable amount of $76,300.",
+     "Under DOC-3, an injury claim exceeding $15,000 requires a police report. With an injury claim of $15,660 and police_report_available listed as 'unknown', payment of the $15,660 injury component must be withheld pending receipt of a police report or equivalent medical documentation (DOC-3, DEC-1)."
+    ],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEC-1"
+    ],
+    "challenge_response": "held_compatible",
+    "documentation_required": [
+     "Police report or equivalent medical documentation for the injury claim exceeding $15,000 per DOC-3"
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-3 police report injury claim documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 11359,
+   "cached_calls": 0,
+   "seconds": 17.09,
+   "error": null
+  },
+  {
+   "t": 1795879932.768,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "claim_to_premium_ratio (119.79, SHAP +1.523)",
+     "incident_severity Minor Damage (SHAP -1.059)",
+     "policy_annual_premium $653.66 (SHAP -0.586)",
+     "property_damage NO (SHAP -0.526)"
+    ],
+    "confidence": "high",
+    "notes": "Re-checked fraud evaluation in light of Policy Agent's DOC-3 finding (holding injury payment pending police report) and Damage Agent's finding (injury amount above peer benchmark). Held compatible (held_compatible) as the agents assess different aspects: Policy assesses contract terms and documentation holds, Damage assesses loss quantum benchmarks, and Fraud assesses deceptive risk. With fraud score 0.184 in the low band and only 2 of 5 past similar claims fraudulent, the fraud verdict strictly remains 'ok' with risk level medium.",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.184 in the 'low' band (uncertain band is [0.24, 0.80]), well below the decision threshold of 0.599.",
+     "Applying the verdict rule literally: the score is not at or above the decision threshold (0.184 < 0.599), and is not in the uncertain band ([0.24, 0.80]). Per the rule ('ok: every other case'), the verdict is ok.",
+     "find_similar_fraud_cases found that 2 of 5 similar past cases were fraud (C0188, C0763), which is below the majority threshold (3 or more of 5).",
+     "explain_fraud_score shows substantial risk-reducing factors including incident severity 'Minor Damage' (SHAP -1.059), annual premium $653.66 (SHAP -0.586), and property_damage 'NO' (SHAP -0.526), counteracting the claim-to-premium ratio of 119.79 (SHAP +1.523).",
+     "The red flag from Intake regarding DOC-3 (police report unknown for injury claim of $15,660 > $15,000) was noted, but does not override the low-band fraud score under the verdict rule."
+    ],
+    "risk_level": "medium",
+    "fraud_score": 0.184,
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 16317,
+   "cached_calls": 0,
+   "seconds": 34.72,
+   "error": null
+  },
+  {
+   "t": 1795879945.958,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "notes": "Re-evaluated findings against the Fraud Agent's 'ok' verdict. Both assessments are compatible: the fraud classifier evaluates probability of outright fraud (scoring 0.184), whereas the Damage Agent evaluates amount reasonableness. An injury claim of $15,660 remains demonstrably inflated above the 90th percentile and above all 5 similar collision benchmarks for minor damage, requiring review and substantiation.",
+    "confidence": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Typical range deviation analysis against 89 Multi-vehicle Collision / Minor Damage claims shows injury_claim of $15,660 exceeds the 90th percentile ($14,484) and is 87.8% above the median ($8,340).",
+     "Comparison with 5 highly similar claims (Multi-vehicle collision, Minor damage, 3 vehicles) shows a median injury claim of $11,940 (range $4,780 to $12,660); C0267's claimed $15,660 exceeds every similar benchmark claim.",
+     "Property claim ($7,830 vs p10-p90 $4,386-$13,520), vehicle claim ($54,810 vs p10-p90 $28,084-$59,678), and total claim ($78,300 vs p10-p90 $39,504-$84,604) fall within typical ranges."
+    ],
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "k": 5,
+      "claim_id": "C0267"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10461,
+   "cached_calls": 0,
+   "seconds": 13.19,
+   "error": null
+  },
+  {
+   "t": 1795879945.958,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795879945.961,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879962.088,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "key_reasons": [
+     "The Damage specialist determined the $15,660 injury claim is inflated, exceeding the 90th percentile benchmark ($14,484) and all comparable minor-damage collision claims.",
+     "Rule DOC-3 requires a police report for injury claims exceeding $15,000, but police report availability is unverified and only fire services were contacted.",
+     "Per rule DEC-1, claims with inflated damage components require referral to an adjuster for investigation and substantiation despite a low statistical fraud score."
+    ],
+    "explanation": "Claim C0267 involves a 3-vehicle rear collision resulting in minor damage, with a total claimed amount of $78,300, including $15,660 in bodily injury. The Damage specialist identified the injury claim as inflated, noting it exceeds the 90th percentile ($14,484) and every peer benchmark for minor damage collisions. Furthermore, under rule DOC-3, injury claims exceeding $15,000 require a police report, but police report availability is recorded as unknown and only fire services responded. While the fraud model assessed a low risk score of 0.184, rule DEC-1 requires an adjuster investigation whenever damage components are flagged as inflated.",
+    "decision": "investigate",
+    "rework_reason": "",
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5050,
+   "cached_calls": 0,
+   "seconds": 16.12,
+   "error": null
+  },
+  {
+   "t": 1795879962.089,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879962.091,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

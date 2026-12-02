@@ -1,0 +1,394 @@
+{
+ "claim_id": "C0389",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 30.0,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 17232,
+  "cached_calls": 9,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "The claim is covered under policy terms and all specialist reports returned an OK verdict with no indications of fraud or inflated costs. The incident was timely reported 17 days after occurrence, satisfying DOC-1. Vehicle damages of $40,620 are well within the vehicle's actual cash value limit of $74,362 (LIM-2), and the injury claim of $6,770 falls within the $20,000 medical sub-limit (LIM-3) while staying below the $15,000 threshold that mandates a police report (DOC-3). After applying the $1,000 policy deductible pursuant to LIM-1, the net payable amount is $53,160.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "police_report_available",
+     "classification": "expected",
+     "reason": "Police reports are only mandatory for theft claims (DOC-2) and injury claims exceeding $15,000 (DOC-3). In this Single Vehicle Collision, the injury claim is $6,770, below the DOC-3 threshold, and reference data confirms 'unknown' occurs in 35.0% of single vehicle collision claims."
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0389 is a single-vehicle front collision occurring on 04 January 2015 in Northbrook, WV, involving a 2009 Suburu Legacy with major damage. The total claimed amount is $54,160, comprising $6,770 in injury claims, $6,770 in property damage, and $40,620 in vehicle damage, with an ambulance dispatched to the scene. The claim was filed on 21 January 2015 under a policy bound on 28 October 2007 with 500/1000 limits and a $1,000 deductible.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed amounts compared against 91 reference claims of Single Vehicle Collision with Major Damage.",
+     "Injury claim of $6,770 is within the typical range ($4,650 to $14,940; median $8,080; -16.2% deviation).",
+     "Property claim of $6,770 is within the typical range ($5,160 to $17,180; median $8,960; -24.4% deviation).",
+     "Vehicle claim of $40,620 is within the typical range ($32,550 to $66,570; median $48,440; -16.1% deviation).",
+     "Total claim amount of $54,160 is within the typical range ($45,540 to $92,730; median $64,200; -15.6% deviation)."
+    ],
+    "notes": "All claimed components fall well within the typical 10th-90th percentile ranges for Single Vehicle Collision incidents resulting in Major Damage. No signs of inflation."
+   },
+   "fraud": {
+    "verdict": "ok",
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_hobbies: sleeping (-1.149 SHAP)",
+     "insured_relationship: own-child (-0.329 SHAP)",
+     "policy_csl: 500/1000 (-0.310 SHAP)",
+     "incident_type: Single Vehicle Collision (-0.257 SHAP)"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.518, which falls into the uncertain band [0.24, 0.8] and is below the decision threshold of 0.599 (score_fraud).",
+     "Under the verdict rule, a claim in the uncertain band below the decision threshold is 'concern' only if independent corroboration exists (>= 3 of 5 similar cases fraud or Intake red flags pointing to fraud); otherwise, it is 'ok'.",
+     "find_similar_fraud_cases returned 2 of 5 past similar cases were fraud, which does not meet the 3 of 5 majority corroboration threshold.",
+     "Intake forwarded no red flags; the policy was bound on 28 October 2007, 2,625 days (126 months) prior to the incident on 04 January 2015.",
+     "explain_fraud_score identified incident_severity=Major Damage (+2.547 SHAP) as the primary risk-increasing factor, offset by insured_hobbies=sleeping (-1.149 SHAP), insured_relationship=own-child (-0.329 SHAP), policy_csl=500/1000 (-0.310 SHAP), and incident_type=Single Vehicle Collision (-0.257 SHAP)."
+    ],
+    "fraud_score": 0.518,
+    "notes": "Claim C0389 evaluated with fraud score 0.518 below the 0.599 decision threshold. With no Intake red flags and only 2/5 similar claims identified as fraud, there is no corroborating evidence of fraud, leading to an 'ok' verdict under policy guidelines."
+   },
+   "policy": {
+    "notes": "Single-vehicle collision with third-party bodily injury and property damage noted per DEF-2. All claim components are within policy limits and documentation requirements are satisfied.",
+    "payable_amount": 53160,
+    "confidence": "high",
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 17 days after the incident, satisfying the 30-day reporting requirement under DOC-1.",
+     "Vehicle claim of $40,620 is within the vehicle ACV limit of $74,362 (LIM-2) and requires no independent appraisal.",
+     "Injury claim of $6,770 is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 threshold requiring a mandatory police report under DOC-3.",
+     "Total exposure of $54,160 is well within policy liability and umbrella limits of $3,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies pursuant to LIM-1, resulting in a net payable amount of $53,160."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-2"
+    ]
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "key_reasons": [
+    "All specialist reviews (Intake, Policy, Damage, and Fraud) returned OK verdicts with no red flags.",
+    "Damage amounts are fully substantiated and align with benchmark costs for major damage single-vehicle collisions.",
+    "Net payable amount is $53,160 following the application of the $1,000 policy deductible under LIM-1."
+   ],
+   "recommend_escalation": false,
+   "explanation": "The claim is covered under policy terms and all specialist reports returned an OK verdict with no indications of fraud or inflated costs. The incident was timely reported 17 days after occurrence, satisfying DOC-1. Vehicle damages of $40,620 are well within the vehicle's actual cash value limit of $74,362 (LIM-2), and the injury claim of $6,770 falls within the $20,000 medical sub-limit (LIM-3) while staying below the $15,000 threshold that mandates a police report (DOC-3). After applying the $1,000 policy deductible pursuant to LIM-1, the net payable amount is $53,160.",
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "rework_reason": "",
+   "decision": "approve"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880056.732,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "police_report_available",
+      "classification": "expected",
+      "reason": "Police reports are only mandatory for theft claims (DOC-2) and injury claims exceeding $15,000 (DOC-3). In this Single Vehicle Collision, the injury claim is $6,770, below the DOC-3 threshold, and reference data confirms 'unknown' occurs in 35.0% of single vehicle collision claims."
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0389 is a single-vehicle front collision occurring on 04 January 2015 in Northbrook, WV, involving a 2009 Suburu Legacy with major damage. The total claimed amount is $54,160, comprising $6,770 in injury claims, $6,770 in property damage, and $40,620 in vehicle damage, with an ambulance dispatched to the scene. The claim was filed on 21 January 2015 under a policy bound on 28 October 2007 with 500/1000 limits and a $1,000 deductible.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.25,
+   "error": null
+  },
+  {
+   "t": 1795880056.732,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880057.095,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed amounts compared against 91 reference claims of Single Vehicle Collision with Major Damage.",
+     "Injury claim of $6,770 is within the typical range ($4,650 to $14,940; median $8,080; -16.2% deviation).",
+     "Property claim of $6,770 is within the typical range ($5,160 to $17,180; median $8,960; -24.4% deviation).",
+     "Vehicle claim of $40,620 is within the typical range ($32,550 to $66,570; median $48,440; -16.1% deviation).",
+     "Total claim amount of $54,160 is within the typical range ($45,540 to $92,730; median $64,200; -15.6% deviation)."
+    ],
+    "notes": "All claimed components fall well within the typical 10th-90th percentile ranges for Single Vehicle Collision incidents resulting in Major Damage. No signs of inflation."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.34,
+   "error": null
+  },
+  {
+   "t": 1795880077.655,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_hobbies: sleeping (-1.149 SHAP)",
+     "insured_relationship: own-child (-0.329 SHAP)",
+     "policy_csl: 500/1000 (-0.310 SHAP)",
+     "incident_type: Single Vehicle Collision (-0.257 SHAP)"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Fraud score is 0.518, which falls into the uncertain band [0.24, 0.8] and is below the decision threshold of 0.599 (score_fraud).",
+     "Under the verdict rule, a claim in the uncertain band below the decision threshold is 'concern' only if independent corroboration exists (>= 3 of 5 similar cases fraud or Intake red flags pointing to fraud); otherwise, it is 'ok'.",
+     "find_similar_fraud_cases returned 2 of 5 past similar cases were fraud, which does not meet the 3 of 5 majority corroboration threshold.",
+     "Intake forwarded no red flags; the policy was bound on 28 October 2007, 2,625 days (126 months) prior to the incident on 04 January 2015.",
+     "explain_fraud_score identified incident_severity=Major Damage (+2.547 SHAP) as the primary risk-increasing factor, offset by insured_hobbies=sleeping (-1.149 SHAP), insured_relationship=own-child (-0.329 SHAP), policy_csl=500/1000 (-0.310 SHAP), and incident_type=Single Vehicle Collision (-0.257 SHAP)."
+    ],
+    "fraud_score": 0.518,
+    "notes": "Claim C0389 evaluated with fraud score 0.518 below the 0.599 decision threshold. With no Intake red flags and only 2/5 similar claims identified as fraud, there is no corroborating evidence of fraud, leading to an 'ok' verdict under policy guidelines."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8710,
+   "cached_calls": 0,
+   "seconds": 20.88,
+   "error": null
+  },
+  {
+   "t": 1795880067.828,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Single-vehicle collision with third-party bodily injury and property damage noted per DEF-2. All claim components are within policy limits and documentation requirements are satisfied.",
+    "payable_amount": 53160,
+    "confidence": "high",
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 17 days after the incident, satisfying the 30-day reporting requirement under DOC-1.",
+     "Vehicle claim of $40,620 is within the vehicle ACV limit of $74,362 (LIM-2) and requires no independent appraisal.",
+     "Injury claim of $6,770 is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 threshold requiring a mandatory police report under DOC-3.",
+     "Total exposure of $54,160 is well within policy liability and umbrella limits of $3,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $1,000 applies pursuant to LIM-1, resulting in a net payable amount of $53,160."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DEF-2"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0389"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required bodily injury third party property damage police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline documentation review requirement"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4751,
+   "cached_calls": 3,
+   "seconds": 10.97,
+   "error": null
+  },
+  {
+   "t": 1795880077.658,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880086.448,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "key_reasons": [
+     "All specialist reviews (Intake, Policy, Damage, and Fraud) returned OK verdicts with no red flags.",
+     "Damage amounts are fully substantiated and align with benchmark costs for major damage single-vehicle collisions.",
+     "Net payable amount is $53,160 following the application of the $1,000 policy deductible under LIM-1."
+    ],
+    "recommend_escalation": false,
+    "explanation": "The claim is covered under policy terms and all specialist reports returned an OK verdict with no indications of fraud or inflated costs. The incident was timely reported 17 days after occurrence, satisfying DOC-1. Vehicle damages of $40,620 are well within the vehicle's actual cash value limit of $74,362 (LIM-2), and the injury claim of $6,770 falls within the $20,000 medical sub-limit (LIM-3) while staying below the $15,000 threshold that mandates a police report (DOC-3). After applying the $1,000 policy deductible pursuant to LIM-1, the net payable amount is $53,160.",
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "rework_reason": "",
+    "decision": "approve"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3771,
+   "cached_calls": 0,
+   "seconds": 8.79,
+   "error": null
+  },
+  {
+   "t": 1795880086.449,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880086.451,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

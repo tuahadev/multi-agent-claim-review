@@ -1,0 +1,628 @@
+{
+ "claim_id": "C0817",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 184.9,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 70412,
+  "cached_calls": 0,
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0817 involves a single-vehicle collision with total claimed losses of $74,800, comprising $54,400 in vehicle damage, $13,600 in bodily injury, and $6,800 in property damage. An investigation is recommended under rule DEC-1 because the claim carries high fraud risk with a fraud score of 0.767, driven largely by a high claim-to-premium ratio of 70.86 and major damage severity, with 4 of 5 similar historical cases confirmed fraudulent. Furthermore, under policy rule LIM-3, the $13,600 injury claim exceeds the $12,000 medical payments sub-limit by $1,600, capping the eligible injury payout. Subject to the outcome of the investigation, the maximum payable amount after applying the $1,600 sub-limit reduction and the $500 deductible under rule LIM-1 is $72,700.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0817 was filed on 23 January 2015 for a single-vehicle rear collision that occurred on 03 January 2015 in Columbus, SC, involving a 2009 Ford Fusion. The incident resulted in major vehicle damage and one third-party bodily injury, with total claimed losses of $74,800 ($54,400 vehicle, $13,600 injury, and $6,800 property). The policy has been active since November 2004 with 100/300 limits and a $500 deductible, and the claim data is complete and usable for downstream assessment.",
+   "status": "complete",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "reason": "Under policy rule DOC-3, a police report is required when injury_claim exceeds $15,000, and under DOC-2 for theft; neither applies here as injury_claim is $13,600 and incident_type is Single Vehicle Collision. Reference data indicates that unknown police report status occurs in 35.0% of single vehicle collision claims, making this routine.",
+     "classification": "expected",
+     "value": "unknown"
+    },
+    {
+     "reason": "Per policy DEF-2, this field denotes third-party property damage and is independent of the insured's property claim. Reference data shows 35.7% of single vehicle collision claims record unknown for this field, indicating routine non-capture rather than an actionable defect.",
+     "field": "property_damage",
+     "classification": "expected",
+     "value": "unknown"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations against the 91 reference claims. All components remain within the 10th-90th percentile benchmark ranges, so from a damage perspective the claimed amounts are plausible (verdict: ok). Held compatible with Policy Agent and Fraud Agent: Policy Agent's concern relates to contractual sub-limits (LIM-3 cap on medical payments) rather than damage plausibility, and Fraud Agent's concern pertains to statistical fraud risk models. Both assessments can coexist with a finding that the physical claimed amounts are not inflated.",
+    "evidence": [
+     "All claimed amounts fall within the typical 10th-90th percentile ranges for Single Vehicle Collision with Major Damage (based on 91 reference claims).",
+     "Injury claim of $13,600 is within the typical range of $4,650 to $14,940 (median $8,080; +68.3% vs median).",
+     "Property claim of $6,800 is within the typical range of $5,160 to $17,180 (median $8,960; -24.1% vs median).",
+     "Vehicle claim of $54,400 is within the typical range of $32,550 to $66,570 (median $48,440; +12.3% vs median).",
+     "Total claim amount of $74,800 is within the typical range of $45,540 to $92,730 (median $64,200; +16.5% vs median)."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "fraud_score": 0.767,
+    "risk_level": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Fraud score is 0.767, falling in the uncertain band [0.24, 0.8] above the threshold of 0.599 (evaluated per Evidence Policy Step 4).",
+     "SHAP analysis identifies top upward risk drivers: incident_severity = Major Damage (SHAP +2.547), claim_to_premium_ratio = 70.86 (SHAP +0.529), and property_damage = unknown (SHAP +0.270). Downward risk drivers are insured_relationship = husband (SHAP -0.424) and incident_type = Single Vehicle Collision (SHAP -0.257).",
+     "Historical case comparison via find_similar_fraud_cases shows 4 of 5 (80%) most similar past cases were fraudulent (C0079, C0277, C0188, C0135) compared to the ~25% baseline.",
+     "Claim totals $74,800 ($54,400 vehicle, $13,600 injury with 1 third-party bodily injury per policy DEF-2, and $6,800 property) against annual premium of $1,055.60 (ratio 70.86).",
+     "Damage Agent confirmed claim amounts align with 10th-90th percentile benchmarks for major single-vehicle collisions; this assesses damage plausibility, which is compatible with elevated fraud risk."
+    ],
+    "notes": "Re-examined fraud assessment in light of Damage Agent's findings. The Damage Agent confirmed that claimed amounts ($74,800 total) fall within standard historical benchmarks for major damage single-vehicle collisions. However, damage amount plausibility does not negate fraud risk, as fraudulent or staged claims can feature typical damage totals. Given the uncertain band score of 0.767, significant SHAP risk drivers (major damage and 70.86 claim-to-premium ratio), and an 80% fraud rate among similar past claims (vs 25% baseline), high fraud risk remains. Held verdict as 'concern' under 'held_compatible' since damage benchmarking and fraud risk evaluation address different aspects of the claim.",
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "claim_to_premium_ratio = 70.86 (SHAP +0.529)",
+     "property_damage = unknown (SHAP +0.270)",
+     "80% fraud rate among 5 most similar historical claims"
+    ],
+    "confidence": "medium",
+    "challenge_response": "held_compatible"
+   },
+   "policy": {
+    "documentation_required": [],
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Re-checked policy limits and compared against the Damage Agent's findings. Held compatible: the Damage Agent assessed statistical plausibility against loss benchmarks (finding amounts typical), whereas the Policy Agent evaluates contractual limits. Under policy rule guidance, exceeding a sub-limit requires a verdict of concern. DOC-3 does not apply as injury claim ($13,600) is below $15,000.",
+    "payable_amount": 72700,
+    "evidence": [
+     "Under LIM-3, for policy_csl 100/300, the medical payments sub-limit is $12,000; the injury claim of $13,600 exceeds this sub-limit by $1,600, which is not payable.",
+     "Under LIM-1, a $500 deductible applies to the claim.",
+     "Under LIM-2, the vehicle claim of $54,400 is within the vehicle actual cash value cap of $74,362.",
+     "Payable amount after limits and deductible is $72,700 (claimed $74,800 minus $1,600 excess injury and $500 deductible)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ]
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "rework_reason": "",
+   "confidence": "high",
+   "explanation": "Claim C0817 involves a single-vehicle collision with total claimed losses of $74,800, comprising $54,400 in vehicle damage, $13,600 in bodily injury, and $6,800 in property damage. An investigation is recommended under rule DEC-1 because the claim carries high fraud risk with a fraud score of 0.767, driven largely by a high claim-to-premium ratio of 70.86 and major damage severity, with 4 of 5 similar historical cases confirmed fraudulent. Furthermore, under policy rule LIM-3, the $13,600 injury claim exceeds the $12,000 medical payments sub-limit by $1,600, capping the eligible injury payout. Subject to the outcome of the investigation, the maximum payable amount after applying the $1,600 sub-limit reduction and the $500 deductible under rule LIM-1 is $72,700.",
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "decision": "investigate",
+   "key_reasons": [
+    "Fraud score of 0.767 indicates high risk, with 4 of 5 (80%) most similar historical claims identified as fraudulent.",
+    "The fraud model highlighted significant risk drivers including a claim-to-premium ratio of 70.86 and major incident severity.",
+    "Under policy rule LIM-3, the bodily injury claim of $13,600 exceeds the $12,000 medical payments sub-limit by $1,600.",
+    "Application of the LIM-3 sub-limit cap and LIM-1 $500 deductible reduces the maximum potential payable amount from $74,800 to $72,700."
+   ]
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866748.107,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0817 was filed on 23 January 2015 for a single-vehicle rear collision that occurred on 03 January 2015 in Columbus, SC, involving a 2009 Ford Fusion. The incident resulted in major vehicle damage and one third-party bodily injury, with total claimed losses of $74,800 ($54,400 vehicle, $13,600 injury, and $6,800 property). The policy has been active since November 2004 with 100/300 limits and a $500 deductible, and the claim data is complete and usable for downstream assessment.",
+    "status": "complete",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "reason": "Under policy rule DOC-3, a police report is required when injury_claim exceeds $15,000, and under DOC-2 for theft; neither applies here as injury_claim is $13,600 and incident_type is Single Vehicle Collision. Reference data indicates that unknown police report status occurs in 35.0% of single vehicle collision claims, making this routine.",
+      "classification": "expected",
+      "value": "unknown"
+     },
+     {
+      "reason": "Per policy DEF-2, this field denotes third-party property damage and is independent of the insured's property claim. Reference data shows 35.7% of single vehicle collision claims record unknown for this field, indicating routine non-capture rather than an actionable defect.",
+      "field": "property_damage",
+      "classification": "expected",
+      "value": "unknown"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13020,
+   "cached_calls": 0,
+   "seconds": 53.27,
+   "error": null
+  },
+  {
+   "t": 1795866748.107,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866757.564,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "evidence": [
+     "All claimed amounts fall within the typical 10th-90th percentile ranges for Single Vehicle Collision with Major Damage (based on 91 reference claims).",
+     "Injury claim of $13,600 is within the typical range of $4,650 to $14,940 (median $8,080).",
+     "Property claim of $6,800 is within the typical range of $5,160 to $17,180 (median $8,960).",
+     "Vehicle claim of $54,400 is within the typical range of $32,550 to $66,570 (median $48,440).",
+     "Total claim amount of $74,800 is within the typical range of $45,540 to $92,730 (median $64,200)."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "Claimed amounts are consistent with historical benchmarks for similar severity single-vehicle collisions."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4387,
+   "cached_calls": 0,
+   "seconds": 9.45,
+   "error": null
+  },
+  {
+   "t": 1795866775.396,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud score is 0.767, falling in the uncertain band [0.24, 0.8] above the decision threshold of 0.599 (evaluated per Evidence Policy Step 4).",
+     "SHAP analysis indicates top upward risk drivers: incident_severity = Major Damage (SHAP +2.547), claim_to_premium_ratio = 70.86 (SHAP +0.529), and property_damage = unknown (SHAP +0.270). Downward risk factors are insured_relationship = husband (SHAP -0.424) and incident_type = Single Vehicle Collision (SHAP -0.257).",
+     "Historical comparison shows 4 of 5 (80%) most similar cases were fraud compared to the 25% baseline (cases C0079, C0277, C0188, C0135).",
+     "Claim totals $74,800 ($54,400 vehicle, $13,600 injury with 1 third-party bodily injury noted per DEF-2, and $6,800 property) against an annual premium of $1,055.60."
+    ],
+    "notes": "Fraud score is in the uncertain band at 0.767, but SHAP features (notably major severity and high claim-to-premium ratio) and similar case outcomes (80% fraud) indicate high risk warranting investigation.",
+    "fraud_score": 0.767,
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio: 70.86 (+0.529 SHAP)",
+     "4 of 5 similar past cases were fraud (80% vs 25% baseline)",
+     "property_damage: unknown (+0.270 SHAP)"
+    ],
+    "confidence": "medium",
+    "risk_level": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0817",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0817",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9651,
+   "cached_calls": 0,
+   "seconds": 27.28,
+   "error": null
+  },
+  {
+   "t": 1795866777.653,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "payable_amount": 72700,
+    "rules_cited": [
+     "LIM-3",
+     "LIM-1",
+     "LIM-2"
+    ],
+    "confidence": "high",
+    "notes": "Claim is covered, but a sub-limit is exceeded on the medical payments component. Injury claim is below $15,000 so mandatory police report under DOC-3 does not apply.",
+    "evidence": [
+     "Under LIM-3, the injury claim of $13,600 exceeds the medical payments sub-limit of $12,000 by $1,600, which is not payable.",
+     "Under LIM-1, a $500 policy deductible applies.",
+     "Under LIM-2, vehicle claim of $54,400 is within the ACV cap of $74,362.",
+     "Total payable amount is $72,700 after deducting $1,600 excess injury and $500 deductible from the $74,800 claimed."
+    ],
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report requirement bodily injury documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "major damage independent appraisal documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11822,
+   "cached_calls": 0,
+   "seconds": 29.53,
+   "error": null
+  },
+  {
+   "t": 1795866777.657,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795866795.502,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "challenge_response": "held_compatible",
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Re-checked policy limits and compared against the Damage Agent's findings. Held compatible: the Damage Agent assessed statistical plausibility against loss benchmarks (finding amounts typical), whereas the Policy Agent evaluates contractual limits. Under policy rule guidance, exceeding a sub-limit requires a verdict of concern. DOC-3 does not apply as injury claim ($13,600) is below $15,000.",
+    "payable_amount": 72700,
+    "evidence": [
+     "Under LIM-3, for policy_csl 100/300, the medical payments sub-limit is $12,000; the injury claim of $13,600 exceeds this sub-limit by $1,600, which is not payable.",
+     "Under LIM-1, a $500 deductible applies to the claim.",
+     "Under LIM-2, the vehicle claim of $54,400 is within the vehicle actual cash value cap of $74,362.",
+     "Payable amount after limits and deductible is $72,700 (claimed $74,800 minus $1,600 excess injury and $500 deductible)."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical payments bodily injury documentation requirements police report"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10814,
+   "cached_calls": 0,
+   "seconds": 17.84,
+   "error": null
+  },
+  {
+   "t": 1795866810.535,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations against the 91 reference claims. All components remain within the 10th-90th percentile benchmark ranges, so from a damage perspective the claimed amounts are plausible (verdict: ok). Held compatible with Policy Agent and Fraud Agent: Policy Agent's concern relates to contractual sub-limits (LIM-3 cap on medical payments) rather than damage plausibility, and Fraud Agent's concern pertains to statistical fraud risk models. Both assessments can coexist with a finding that the physical claimed amounts are not inflated.",
+    "evidence": [
+     "All claimed amounts fall within the typical 10th-90th percentile ranges for Single Vehicle Collision with Major Damage (based on 91 reference claims).",
+     "Injury claim of $13,600 is within the typical range of $4,650 to $14,940 (median $8,080; +68.3% vs median).",
+     "Property claim of $6,800 is within the typical range of $5,160 to $17,180 (median $8,960; -24.1% vs median).",
+     "Vehicle claim of $54,400 is within the typical range of $32,550 to $66,570 (median $48,440; +12.3% vs median).",
+     "Total claim amount of $74,800 is within the typical range of $45,540 to $92,730 (median $64,200; +16.5% vs median)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0817"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7568,
+   "cached_calls": 0,
+   "seconds": 15.03,
+   "error": null
+  },
+  {
+   "t": 1795866860.766,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.767,
+    "risk_level": "high",
+    "verdict": "concern",
+    "evidence": [
+     "Fraud score is 0.767, falling in the uncertain band [0.24, 0.8] above the threshold of 0.599 (evaluated per Evidence Policy Step 4).",
+     "SHAP analysis identifies top upward risk drivers: incident_severity = Major Damage (SHAP +2.547), claim_to_premium_ratio = 70.86 (SHAP +0.529), and property_damage = unknown (SHAP +0.270). Downward risk drivers are insured_relationship = husband (SHAP -0.424) and incident_type = Single Vehicle Collision (SHAP -0.257).",
+     "Historical case comparison via find_similar_fraud_cases shows 4 of 5 (80%) most similar past cases were fraudulent (C0079, C0277, C0188, C0135) compared to the ~25% baseline.",
+     "Claim totals $74,800 ($54,400 vehicle, $13,600 injury with 1 third-party bodily injury per policy DEF-2, and $6,800 property) against annual premium of $1,055.60 (ratio 70.86).",
+     "Damage Agent confirmed claim amounts align with 10th-90th percentile benchmarks for major single-vehicle collisions; this assesses damage plausibility, which is compatible with elevated fraud risk."
+    ],
+    "notes": "Re-examined fraud assessment in light of Damage Agent's findings. The Damage Agent confirmed that claimed amounts ($74,800 total) fall within standard historical benchmarks for major damage single-vehicle collisions. However, damage amount plausibility does not negate fraud risk, as fraudulent or staged claims can feature typical damage totals. Given the uncertain band score of 0.767, significant SHAP risk drivers (major damage and 70.86 claim-to-premium ratio), and an 80% fraud rate among similar past claims (vs 25% baseline), high fraud risk remains. Held verdict as 'concern' under 'held_compatible' since damage benchmarking and fraud risk evaluation address different aspects of the claim.",
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "claim_to_premium_ratio = 70.86 (SHAP +0.529)",
+     "property_damage = unknown (SHAP +0.270)",
+     "80% fraud rate among 5 most similar historical claims"
+    ],
+    "confidence": "medium",
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 8249,
+   "cached_calls": 0,
+   "seconds": 50.23,
+   "error": null
+  },
+  {
+   "t": 1795866860.766,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866860.768,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866879.761,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "rework_reason": "",
+    "confidence": "high",
+    "explanation": "Claim C0817 involves a single-vehicle collision with total claimed losses of $74,800, comprising $54,400 in vehicle damage, $13,600 in bodily injury, and $6,800 in property damage. An investigation is recommended under rule DEC-1 because the claim carries high fraud risk with a fraud score of 0.767, driven largely by a high claim-to-premium ratio of 70.86 and major damage severity, with 4 of 5 similar historical cases confirmed fraudulent. Furthermore, under policy rule LIM-3, the $13,600 injury claim exceeds the $12,000 medical payments sub-limit by $1,600, capping the eligible injury payout. Subject to the outcome of the investigation, the maximum payable amount after applying the $1,600 sub-limit reduction and the $500 deductible under rule LIM-1 is $72,700.",
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "decision": "investigate",
+    "key_reasons": [
+     "Fraud score of 0.767 indicates high risk, with 4 of 5 (80%) most similar historical claims identified as fraudulent.",
+     "The fraud model highlighted significant risk drivers including a claim-to-premium ratio of 70.86 and major incident severity.",
+     "Under policy rule LIM-3, the bodily injury claim of $13,600 exceeds the $12,000 medical payments sub-limit by $1,600.",
+     "Application of the LIM-3 sub-limit cap and LIM-1 $500 deductible reduces the maximum potential payable amount from $74,800 to $72,700."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4901,
+   "cached_calls": 0,
+   "seconds": 18.99,
+   "error": null
+  },
+  {
+   "t": 1795866879.761,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866879.763,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

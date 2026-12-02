@@ -1,0 +1,364 @@
+{
+ "claim_id": "C0539",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 25.1,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 13603,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0539 is approved for payment in the net amount of $72,140 after applying the policy's $2,000 deductible (LIM-1) to the $74,140 total claim. The loss was reported 21 days post-incident, satisfying the 30-day reporting requirement (DOC-1), and a police report is confirmed available (DOC-3). Both the vehicle claim of $47,180 and the injury claim of $13,480 fall within their applicable limits, including the vehicle actual cash value cap (LIM-2) and the $16,000 medical payments sub-limit (LIM-3). The damage evaluation verified that all claimed figures align with typical benchmarks for single-vehicle total loss collisions, and the fraud model assigned a low risk score of 0.12 with no red flags.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0539 reports a single-vehicle front collision on 17 February 2015 involving a 2015 BMW X5 rated as a total loss in Riverwood, SC. The total claim of $74,140 consists of $13,480 in injury claims, $13,480 in property claims, and $47,180 in vehicle damages, with a police report available and two witnesses. Data validation checks completed with zero errors or warnings, and all dates, component totals, and third-party metrics are consistent with policy guidelines.",
+   "anomalies": []
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th to 90th percentile) for Single Vehicle Collision with Total Loss severity based on 92 reference claims.",
+     "injury_claim of $13,480 is within the typical range of $4,716 to $14,988 (typical median: $7,290).",
+     "property_claim of $13,480 is within the typical range of $4,741 to $14,082 (typical median: $7,040).",
+     "vehicle_claim of $47,180 is within the typical range of $32,774 to $56,952 (typical median: $45,295).",
+     "total_claim_amount of $74,140 is within the typical range of $45,010 to $81,232 (typical median: $60,520).",
+     "Per policy DEF-2, fields bodily_injuries and property_damage describe third parties, so first-party injury and property claims with bodily_injuries=0 and property_damage=NO are expected and valid."
+    ],
+    "notes": "All claim components are within typical benchmark ranges for a total loss single-vehicle collision involving a 2015 BMW X5. No indications of amount inflation found."
+   },
+   "fraud": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.12, placing it in the low band (uncertain band is 0.24 to 0.80) and well below the decision threshold of 0.599.",
+     "Intake forwarded zero red flags.",
+     "Per the verdict rule, claims with a score below the threshold and no corroborating fraud indicators result in a verdict of ok."
+    ],
+    "fraud_score": 0.12,
+    "confidence": "high",
+    "key_factors": [
+     "low fraud score (0.12)",
+     "no red flags forwarded by Intake",
+     "long tenure with 230 months as customer and 5,349 days from policy bind to incident"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "notes": "Fraud score is well below threshold with no red flags or corroborating evidence of fraud. Claim passes fraud review."
+   },
+   "policy": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "payable_amount": 72140,
+    "verdict": "ok",
+    "notes": "Claim is fully covered, timely reported, within all applicable limits, and requires no additional documentation.",
+    "confidence": "high",
+    "documentation_required": [],
+    "evidence": [
+     "Vehicle claim of $47,180 is within the actual cash value cap of $95,000 (LIM-2).",
+     "Injury claim of $13,480 is within the Medical Payments sub-limit of $16,000 for 250/500 CSL (LIM-3).",
+     "Total exposure of $74,140 is within the per-accident liability limit of $500,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 is applied under LIM-1, leaving a payable amount of $72,140.",
+     "Claim was filed 21 days after the incident, satisfying the 30-day reporting deadline (DOC-1).",
+     "Police report is available, and injury claim is under $15,000 (DOC-3).",
+     "Absence of third-party bodily injuries and property damage is consistent with first-party injury and property claims under DEF-2."
+    ]
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Claim was filed within the 30-day reporting window under DOC-1 and a police report is on file (DOC-3).",
+    "All claim components are within policy coverage limits, including LIM-2 for vehicle ACV and LIM-3 for medical payments.",
+    "Damage evaluation confirmed all amounts fall within expected benchmark ranges for a total loss collision.",
+    "Fraud risk is low (score 0.12) with zero red flags and an established 230-month customer tenure.",
+    "Payable amount is $72,140 after applying the $2,000 policy deductible pursuant to LIM-1."
+   ],
+   "rework_agent": "none",
+   "rework_reason": "",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "documents_requested": [],
+   "decision": "approve",
+   "explanation": "Claim C0539 is approved for payment in the net amount of $72,140 after applying the policy's $2,000 deductible (LIM-1) to the $74,140 total claim. The loss was reported 21 days post-incident, satisfying the 30-day reporting requirement (DOC-1), and a police report is confirmed available (DOC-3). Both the vehicle claim of $47,180 and the injury claim of $13,480 fall within their applicable limits, including the vehicle actual cash value cap (LIM-2) and the $16,000 medical payments sub-limit (LIM-3). The damage evaluation verified that all claimed figures align with typical benchmarks for single-vehicle total loss collisions, and the fraud model assigned a low risk score of 0.12 with no red flags."
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879100.143,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0539 reports a single-vehicle front collision on 17 February 2015 involving a 2015 BMW X5 rated as a total loss in Riverwood, SC. The total claim of $74,140 consists of $13,480 in injury claims, $13,480 in property claims, and $47,180 in vehicle damages, with a police report available and two witnesses. Data validation checks completed with zero errors or warnings, and all dates, component totals, and third-party metrics are consistent with policy guidelines.",
+    "anomalies": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0539"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.29,
+   "error": null
+  },
+  {
+   "t": 1795879100.143,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879100.572,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th to 90th percentile) for Single Vehicle Collision with Total Loss severity based on 92 reference claims.",
+     "injury_claim of $13,480 is within the typical range of $4,716 to $14,988 (typical median: $7,290).",
+     "property_claim of $13,480 is within the typical range of $4,741 to $14,082 (typical median: $7,040).",
+     "vehicle_claim of $47,180 is within the typical range of $32,774 to $56,952 (typical median: $45,295).",
+     "total_claim_amount of $74,140 is within the typical range of $45,010 to $81,232 (typical median: $60,520).",
+     "Per policy DEF-2, fields bodily_injuries and property_damage describe third parties, so first-party injury and property claims with bodily_injuries=0 and property_damage=NO are expected and valid."
+    ],
+    "notes": "All claim components are within typical benchmark ranges for a total loss single-vehicle collision involving a 2015 BMW X5. No indications of amount inflation found."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0539"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.3,
+   "error": null
+  },
+  {
+   "t": 1795879111.475,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.12, placing it in the low band (uncertain band is 0.24 to 0.80) and well below the decision threshold of 0.599.",
+     "Intake forwarded zero red flags.",
+     "Per the verdict rule, claims with a score below the threshold and no corroborating fraud indicators result in a verdict of ok."
+    ],
+    "fraud_score": 0.12,
+    "confidence": "high",
+    "key_factors": [
+     "low fraud score (0.12)",
+     "no red flags forwarded by Intake",
+     "long tenure with 230 months as customer and 5,349 days from policy bind to incident"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "notes": "Fraud score is well below threshold with no red flags or corroborating evidence of fraud. Claim passes fraud review."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0539"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4963,
+   "cached_calls": 0,
+   "seconds": 11.13,
+   "error": null
+  },
+  {
+   "t": 1795879111.095,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "payable_amount": 72140,
+    "verdict": "ok",
+    "notes": "Claim is fully covered, timely reported, within all applicable limits, and requires no additional documentation.",
+    "confidence": "high",
+    "documentation_required": [],
+    "evidence": [
+     "Vehicle claim of $47,180 is within the actual cash value cap of $95,000 (LIM-2).",
+     "Injury claim of $13,480 is within the Medical Payments sub-limit of $16,000 for 250/500 CSL (LIM-3).",
+     "Total exposure of $74,140 is within the per-accident liability limit of $500,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 is applied under LIM-1, leaving a payable amount of $72,140.",
+     "Claim was filed 21 days after the incident, satisfying the 30-day reporting deadline (DOC-1).",
+     "Police report is available, and injury claim is under $15,000 (DOC-3).",
+     "Absence of third-party bodily injuries and property damage is consistent with first-party injury and property claims under DEF-2."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0539"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical injury documentation property claim proof required"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline days incident to filed"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4524,
+   "cached_calls": 3,
+   "seconds": 10.61,
+   "error": null
+  },
+  {
+   "t": 1795879111.477,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879124.897,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Claim was filed within the 30-day reporting window under DOC-1 and a police report is on file (DOC-3).",
+     "All claim components are within policy coverage limits, including LIM-2 for vehicle ACV and LIM-3 for medical payments.",
+     "Damage evaluation confirmed all amounts fall within expected benchmark ranges for a total loss collision.",
+     "Fraud risk is low (score 0.12) with zero red flags and an established 230-month customer tenure.",
+     "Payable amount is $72,140 after applying the $2,000 policy deductible pursuant to LIM-1."
+    ],
+    "rework_agent": "none",
+    "rework_reason": "",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "documents_requested": [],
+    "decision": "approve",
+    "explanation": "Claim C0539 is approved for payment in the net amount of $72,140 after applying the policy's $2,000 deductible (LIM-1) to the $74,140 total claim. The loss was reported 21 days post-incident, satisfying the 30-day reporting requirement (DOC-1), and a police report is confirmed available (DOC-3). Both the vehicle claim of $47,180 and the injury claim of $13,480 fall within their applicable limits, including the vehicle actual cash value cap (LIM-2) and the $16,000 medical payments sub-limit (LIM-3). The damage evaluation verified that all claimed figures align with typical benchmarks for single-vehicle total loss collisions, and the fraud model assigned a low risk score of 0.12 with no red flags."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4116,
+   "cached_calls": 0,
+   "seconds": 13.41,
+   "error": null
+  },
+  {
+   "t": 1795879124.897,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879124.899,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

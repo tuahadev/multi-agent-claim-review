@@ -1,0 +1,419 @@
+{
+ "claim_id": "C0015",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 86.3,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 40764,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Under decision policy DEC-1, this claim is referred for further investigation due to a medium fraud risk evaluation and notable incident anomalies. While the claimed damages fall within policy limits under LIM-1 through LIM-5, the fraud screening model produced an elevated fraud score of 0.70, exceeding the 0.599 threshold and driven largely by the major damage severity classification. In addition, the collision reportedly involved four vehicles and resulted in $63,120 in total losses, yet no police report was obtained, authorities were listed only as 'Other', and there were zero recorded witnesses. Intake also identified an inconsistency under rule DEF-4 regarding the 1999 Acura MDX, as that vehicle model line was not manufactured until the 2001 model year. A claims investigator should verify the vehicle's true identity and corroborate the collision circumstances before any payment is authorized.",
+ "state": {
+  "intake": {
+   "red_flags": [
+    "No police report is available for a major 4-vehicle collision resulting in $63,120 in total claims including a $10,520 injury claim."
+   ],
+   "anomalies": [
+    {
+     "field": "auto_year",
+     "reason": "Per policy DEF-4, the Acura MDX was introduced for the 2001 model year, making a 1999 model year an implausible make/model/year combination.",
+     "classification": "data_error",
+     "value": "1999"
+    },
+    {
+     "field": "police_report_available",
+     "reason": "No police report is available for a major multi-vehicle collision involving 4 vehicles with a $10,520 injury claim and $63,120 in total damages.",
+     "classification": "red_flag",
+     "value": "NO"
+    },
+    {
+     "field": "bodily_injuries",
+     "classification": "expected",
+     "reason": "Per policy DEF-2, bodily_injuries records third parties; therefore, 0 third-party bodily injuries alongside an insured injury claim of $10,520 is standard and not contradictory.",
+     "value": "0"
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0015 involves a 58-year-old insured claiming $63,120 ($42,080 vehicle, $10,520 injury, and $10,520 property) following a 4-vehicle side collision on 29 January 2015 in Hillsdale, WV. The incident resulted in major damage and third-party property damage, with zero third-party bodily injuries and zero witnesses recorded. The claim was filed on 09 February 2015 under a policy bound on 19 October 1992, with authorities contacted listed as 'Other' and no police report available."
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are standard and well within the expected distributions for a major multi-vehicle collision. No components show signs of inflation.",
+    "evidence": [
+     "All claim components are within typical range for Multi-vehicle Collision / Major Damage (n=105 reference claims).",
+     "Injury claim of $10,520 is within typical range of $4,754 to $14,452 (median $7,460). Per policy DEF-2, bodily_injuries=0 refers to third parties and does not contradict a first-party injury claim.",
+     "Property claim of $10,520 is within typical range of $5,014 to $14,596 (median $7,760).",
+     "Vehicle claim of $42,080 is within typical range of $31,260 to $54,654 (median $46,000).",
+     "Total claim amount of $63,120 is within typical range of $43,500 to $78,562 (median $64,100, -1.5% deviation)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "notes": "A verdict of concern is warranted. While similar cases show a moderate fraud rate (20%), the elevated fraud score of 0.70 combined with a major 4-vehicle collision lacking a police report justifies further investigation.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.70, falling within the uncertain band [0.24, 0.8] but exceeding the decision threshold of 0.599.",
+     "explain_fraud_score indicates incident_severity = 'Major Damage' is the primary upward driver (+2.547 SHAP), alongside months_as_customer = 473 (+0.631 SHAP).",
+     "Intake forwarded a red flag: a 4-vehicle major collision totaling $63,120 in claims ($42,080 vehicle, $10,520 injury, $10,520 property) had authorities contacted as 'Other' with no police report available (police_report_available = 'NO').",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so the insured's $10,520 injury claim is structurally consistent.",
+     "find_similar_fraud_cases returned 1 of 5 similar past cases (20%) being fraud, which is slightly below the 25% base rate."
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.7,
+    "risk_level": "medium",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = movies (-0.772 SHAP)",
+     "age = 58 (-0.675 SHAP)",
+     "months_as_customer = 473 (+0.631 SHAP)",
+     "number_of_vehicles_involved = 4 (-0.604 SHAP)"
+    ]
+   },
+   "policy": {
+    "payable_amount": 61120,
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Incident type Multi-vehicle Collision is covered under Collision coverage per COV-2.",
+     "Claimed amounts are within all policy limits: vehicle claim of $42,080 is within the ACV cap of $49,438 (LIM-2), injury claim of $10,520 is within the medical payments sub-limit of $12,000 (LIM-3), and total exposure of $63,120 is within the liability limit of $300,000 (LIM-4/LIM-5).",
+     "Deductible of $2,000 applies under LIM-1, yielding a payable amount of $61,120.",
+     "Under DOC-3, a police report is only mandatory for an injury claim exceeding $15,000; the claimed injury amount of $10,520 does not exceed this threshold.",
+     "Under DEF-2, bodily_injuries = 0 with a non-zero injury claim ($10,520) reflects first-party injury and is standard policy interpretation."
+    ],
+    "notes": "Intake raised a concern regarding the lack of a police report, but policy rule DOC-3 only requires a police report when the injury claim exceeds $15,000 (here $10,520). All limits pass and no independent appraisal is required.",
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "explanation": "Under decision policy DEC-1, this claim is referred for further investigation due to a medium fraud risk evaluation and notable incident anomalies. While the claimed damages fall within policy limits under LIM-1 through LIM-5, the fraud screening model produced an elevated fraud score of 0.70, exceeding the 0.599 threshold and driven largely by the major damage severity classification. In addition, the collision reportedly involved four vehicles and resulted in $63,120 in total losses, yet no police report was obtained, authorities were listed only as 'Other', and there were zero recorded witnesses. Intake also identified an inconsistency under rule DEF-4 regarding the 1999 Acura MDX, as that vehicle model line was not manufactured until the 2001 model year. A claims investigator should verify the vehicle's true identity and corroborate the collision circumstances before any payment is authorized.",
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "rework_reason": "",
+   "decision": "investigate",
+   "key_reasons": [
+    "Fraud risk is rated medium with a fraud score of 0.70, exceeding the 0.599 review threshold.",
+    "A 4-vehicle major collision generating $63,120 in claims had no police report filed, no witnesses, and authorities contacted listed only as 'Other'.",
+    "Vehicle year anomaly under rule DEF-4, as the Acura MDX was not introduced until model year 2001, conflicting with the listed 1999 model year."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795875942.732,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [
+     "No police report is available for a major 4-vehicle collision resulting in $63,120 in total claims including a $10,520 injury claim."
+    ],
+    "anomalies": [
+     {
+      "field": "auto_year",
+      "reason": "Per policy DEF-4, the Acura MDX was introduced for the 2001 model year, making a 1999 model year an implausible make/model/year combination.",
+      "classification": "data_error",
+      "value": "1999"
+     },
+     {
+      "field": "police_report_available",
+      "reason": "No police report is available for a major multi-vehicle collision involving 4 vehicles with a $10,520 injury claim and $63,120 in total damages.",
+      "classification": "red_flag",
+      "value": "NO"
+     },
+     {
+      "field": "bodily_injuries",
+      "classification": "expected",
+      "reason": "Per policy DEF-2, bodily_injuries records third parties; therefore, 0 third-party bodily injuries alongside an insured injury claim of $10,520 is standard and not contradictory.",
+      "value": "0"
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0015 involves a 58-year-old insured claiming $63,120 ($42,080 vehicle, $10,520 injury, and $10,520 property) following a 4-vehicle side collision on 29 January 2015 in Hillsdale, WV. The incident resulted in major damage and third-party property damage, with zero third-party bodily injuries and zero witnesses recorded. The claim was filed on 09 February 2015 under a policy bound on 19 October 1992, with authorities contacted listed as 'Other' and no police report available."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_model"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11847,
+   "cached_calls": 0,
+   "seconds": 41.73,
+   "error": null
+  },
+  {
+   "t": 1795875942.732,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795875954.898,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are standard and well within the expected distributions for a major multi-vehicle collision. No components show signs of inflation.",
+    "evidence": [
+     "All claim components are within typical range for Multi-vehicle Collision / Major Damage (n=105 reference claims).",
+     "Injury claim of $10,520 is within typical range of $4,754 to $14,452 (median $7,460). Per policy DEF-2, bodily_injuries=0 refers to third parties and does not contradict a first-party injury claim.",
+     "Property claim of $10,520 is within typical range of $5,014 to $14,596 (median $7,760).",
+     "Vehicle claim of $42,080 is within typical range of $31,260 to $54,654 (median $46,000).",
+     "Total claim amount of $63,120 is within typical range of $43,500 to $78,562 (median $64,100, -1.5% deviation)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4864,
+   "cached_calls": 0,
+   "seconds": 12.16,
+   "error": null
+  },
+  {
+   "t": 1795875969.363,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "A verdict of concern is warranted. While similar cases show a moderate fraud rate (20%), the elevated fraud score of 0.70 combined with a major 4-vehicle collision lacking a police report justifies further investigation.",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.70, falling within the uncertain band [0.24, 0.8] but exceeding the decision threshold of 0.599.",
+     "explain_fraud_score indicates incident_severity = 'Major Damage' is the primary upward driver (+2.547 SHAP), alongside months_as_customer = 473 (+0.631 SHAP).",
+     "Intake forwarded a red flag: a 4-vehicle major collision totaling $63,120 in claims ($42,080 vehicle, $10,520 injury, $10,520 property) had authorities contacted as 'Other' with no police report available (police_report_available = 'NO').",
+     "Per policy DEF-2, bodily_injuries = 0 describes third parties, so the insured's $10,520 injury claim is structurally consistent.",
+     "find_similar_fraud_cases returned 1 of 5 similar past cases (20%) being fraud, which is slightly below the 25% base rate."
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.7,
+    "risk_level": "medium",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = movies (-0.772 SHAP)",
+     "age = 58 (-0.675 SHAP)",
+     "months_as_customer = 473 (+0.631 SHAP)",
+     "number_of_vehicles_involved = 4 (-0.604 SHAP)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9607,
+   "cached_calls": 0,
+   "seconds": 26.62,
+   "error": null
+  },
+  {
+   "t": 1795875964.156,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 61120,
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Incident type Multi-vehicle Collision is covered under Collision coverage per COV-2.",
+     "Claimed amounts are within all policy limits: vehicle claim of $42,080 is within the ACV cap of $49,438 (LIM-2), injury claim of $10,520 is within the medical payments sub-limit of $12,000 (LIM-3), and total exposure of $63,120 is within the liability limit of $300,000 (LIM-4/LIM-5).",
+     "Deductible of $2,000 applies under LIM-1, yielding a payable amount of $61,120.",
+     "Under DOC-3, a police report is only mandatory for an injury claim exceeding $15,000; the claimed injury amount of $10,520 does not exceed this threshold.",
+     "Under DEF-2, bodily_injuries = 0 with a non-zero injury claim ($10,520) reflects first-party injury and is standard policy interpretation."
+    ],
+    "notes": "Intake raised a concern regarding the lack of a police report, but policy rule DOC-3 only requires a police report when the injury claim exceeds $15,000 (here $10,520). All limits pass and no independent appraisal is required.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0015"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report multi-vehicle collision major damage documentation injury"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report documentation required major damage property damage review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9643,
+   "cached_calls": 0,
+   "seconds": 21.41,
+   "error": null
+  },
+  {
+   "t": 1795875969.365,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795875987.227,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Under decision policy DEC-1, this claim is referred for further investigation due to a medium fraud risk evaluation and notable incident anomalies. While the claimed damages fall within policy limits under LIM-1 through LIM-5, the fraud screening model produced an elevated fraud score of 0.70, exceeding the 0.599 threshold and driven largely by the major damage severity classification. In addition, the collision reportedly involved four vehicles and resulted in $63,120 in total losses, yet no police report was obtained, authorities were listed only as 'Other', and there were zero recorded witnesses. Intake also identified an inconsistency under rule DEF-4 regarding the 1999 Acura MDX, as that vehicle model line was not manufactured until the 2001 model year. A claims investigator should verify the vehicle's true identity and corroborate the collision circumstances before any payment is authorized.",
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "rework_reason": "",
+    "decision": "investigate",
+    "key_reasons": [
+     "Fraud risk is rated medium with a fraud score of 0.70, exceeding the 0.599 review threshold.",
+     "A 4-vehicle major collision generating $63,120 in claims had no police report filed, no witnesses, and authorities contacted listed only as 'Other'.",
+     "Vehicle year anomaly under rule DEF-4, as the Acura MDX was not introduced until model year 2001, conflicting with the listed 1999 model year."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4803,
+   "cached_calls": 0,
+   "seconds": 17.86,
+   "error": null
+  },
+  {
+   "t": 1795875987.227,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795875987.228,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

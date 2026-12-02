@@ -1,0 +1,376 @@
+{
+ "claim_id": "C0466",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 30.2,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 20195,
+  "cached_calls": 7,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0466 is approved for payment in the net amount of $56,410 after applying the $2,000 policy deductible under rule LIM-1 to the total claimed damages of $58,410. Coverage is established under collision coverage rule COV-2, and timely reporting was satisfied within 14 days per rule DOC-1. All claimed items are within applicable policy limits, with vehicle damages ($42,480) below the actual cash value under LIM-2 and bodily injuries ($10,620) within the medical sub-limit under LIM-3. The damage review confirmed that repair and injury costs align with standard benchmarks for major multi-vehicle collisions. Furthermore, the fraud specialist issued an ok verdict, noting the fraud score of 0.492 is below the decision threshold and lacks any corroborating fraud signals.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "summary": "Claim C0466 is a multi-vehicle side collision involving 3 vehicles that occurred on 23 February 2015 at 02:00 in Northbend, SC, resulting in major damage. Total claimed damages are $58,410 ($42,480 vehicle, $10,620 injury, $5,310 property), which sum correctly. The policy has been active since 14 November 2007 (2,658 days prior to incident), the fire department was contacted, a police report is available, and there is one witness.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are well within standard percentiles (10th to 90th) for major damage multi-vehicle collisions. No components appear inflated.",
+    "evidence": [
+     "Injury claim of $10,620 falls within the typical range ($4,754 to $14,452, median $7,460) for Multi-vehicle Collision with Major Damage (105 reference claims).",
+     "Property claim of $5,310 falls within the typical range ($5,014 to $14,596, median $7,760).",
+     "Vehicle claim of $42,480 falls within the typical range ($31,260 to $54,654, median $46,000).",
+     "Total claim amount of $58,410 is within the typical range ($43,500 to $78,562, median $64,100)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud score is 0.492, which is below the decision threshold of 0.599 (band: uncertain [0.24, 0.8]).",
+     "Per the verdict rule, a claim in the uncertain band below the threshold requires independent corroboration (majority >= 3 of 5 similar past cases being fraud, or Intake red flags pointing to fraud) to reach a concern verdict; otherwise, it is ok.",
+     "find_similar_fraud_cases returned 2 of 5 similar past cases as fraud (C0643, C0328 fraud; C0806, C0480, C0941 not fraud), which does not constitute a majority.",
+     "Intake forwarded no red flags (policy active for 2,658 days, police report available, 1 witness).",
+     "Per verdict rule ('ok: every other case'), verdict is ok."
+    ],
+    "fraud_score": 0.492,
+    "notes": "Claim C0466 scored 0.492 in the uncertain band. While major damage elevates risk, mitigating factors and the lack of independent corroboration (2/5 similar fraud cases, no Intake red flags) justify an ok verdict.",
+    "risk_level": "medium",
+    "confidence": "medium",
+    "verdict": "ok",
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "insured_hobbies = camping (SHAP -0.871)",
+     "property_damage = NO (SHAP -0.526)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ]
+   },
+   "policy": {
+    "verdict": "ok",
+    "notes": "All claimed amounts are within policy limits and documentation is complete. Claim is approved for payment after deductible.",
+    "payable_amount": 56410,
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Claim C0466 is for a Multi-vehicle Collision covered under Collision coverage (COV-2).",
+     "Filing occurred 14 days after the incident, well within the standard 30-day reporting window (DOC-1).",
+     "Vehicle claim of $42,480 is within the Actual Cash Value limit of $68,532 (LIM-2); no independent appraisal required.",
+     "Injury claim of $10,620 is within the $12,000 Medical Payments sub-limit for the 100/300 policy tier (LIM-3).",
+     "Total exposure of $58,410 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a net payable amount of $56,410.",
+     "Police report is available, satisfying DOC-3 (even though injury claim is under the $15,000 documentation threshold)."
+    ],
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Coverage is verified under COV-2 with timely notification within 14 days satisfying DOC-1 and a police report available satisfying DOC-3.",
+    "Total payable amount is $56,410 after applying the $2,000 deductible per LIM-1 to the total claimed amount of $58,410.",
+    "Claimed components are within policy limits under LIM-2 (vehicle below actual cash value) and LIM-3 (medical below sub-limit), with damage verified as typical by the damage specialist.",
+    "Fraud assessment returned an ok verdict with a fraud score of 0.492 below threshold and no corroborating fraud indicators."
+   ],
+   "documents_requested": [],
+   "escalation_reason": "",
+   "rework_reason": "",
+   "decision": "approve",
+   "recommend_escalation": false,
+   "explanation": "Claim C0466 is approved for payment in the net amount of $56,410 after applying the $2,000 policy deductible under rule LIM-1 to the total claimed damages of $58,410. Coverage is established under collision coverage rule COV-2, and timely reporting was satisfied within 14 days per rule DOC-1. All claimed items are within applicable policy limits, with vehicle damages ($42,480) below the actual cash value under LIM-2 and bodily injuries ($10,620) within the medical sub-limit under LIM-3. The damage review confirmed that repair and injury costs align with standard benchmarks for major multi-vehicle collisions. Furthermore, the fraud specialist issued an ok verdict, noting the fraud score of 0.492 is below the decision threshold and lacks any corroborating fraud signals.",
+   "rework_agent": "none",
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880252.628,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "summary": "Claim C0466 is a multi-vehicle side collision involving 3 vehicles that occurred on 23 February 2015 at 02:00 in Northbend, SC, resulting in major damage. Total claimed damages are $58,410 ($42,480 vehicle, $10,620 injury, $5,310 property), which sum correctly. The policy has been active since 14 November 2007 (2,658 days prior to incident), the fire department was contacted, a police report is available, and there is one witness.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.15,
+   "error": null
+  },
+  {
+   "t": 1795880252.628,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880252.769,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are well within standard percentiles (10th to 90th) for major damage multi-vehicle collisions. No components appear inflated.",
+    "evidence": [
+     "Injury claim of $10,620 falls within the typical range ($4,754 to $14,452, median $7,460) for Multi-vehicle Collision with Major Damage (105 reference claims).",
+     "Property claim of $5,310 falls within the typical range ($5,014 to $14,596, median $7,760).",
+     "Vehicle claim of $42,480 falls within the typical range ($31,260 to $54,654, median $46,000).",
+     "Total claim amount of $58,410 is within the typical range ($43,500 to $78,562, median $64,100)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.13,
+   "error": null
+  },
+  {
+   "t": 1795880269.636,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud score is 0.492, which is below the decision threshold of 0.599 (band: uncertain [0.24, 0.8]).",
+     "Per the verdict rule, a claim in the uncertain band below the threshold requires independent corroboration (majority >= 3 of 5 similar past cases being fraud, or Intake red flags pointing to fraud) to reach a concern verdict; otherwise, it is ok.",
+     "find_similar_fraud_cases returned 2 of 5 similar past cases as fraud (C0643, C0328 fraud; C0806, C0480, C0941 not fraud), which does not constitute a majority.",
+     "Intake forwarded no red flags (policy active for 2,658 days, police report available, 1 witness).",
+     "Per verdict rule ('ok: every other case'), verdict is ok."
+    ],
+    "fraud_score": 0.492,
+    "notes": "Claim C0466 scored 0.492 in the uncertain band. While major damage elevates risk, mitigating factors and the lack of independent corroboration (2/5 similar fraud cases, no Intake red flags) justify an ok verdict.",
+    "risk_level": "medium",
+    "confidence": "medium",
+    "verdict": "ok",
+    "key_factors": [
+     "incident_severity = Major Damage (SHAP +2.547)",
+     "insured_hobbies = camping (SHAP -0.871)",
+     "property_damage = NO (SHAP -0.526)",
+     "collision_type = Side Collision (SHAP -0.373)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8598,
+   "cached_calls": 0,
+   "seconds": 16.99,
+   "error": null
+  },
+  {
+   "t": 1795880267.597,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "All claimed amounts are within policy limits and documentation is complete. Claim is approved for payment after deductible.",
+    "payable_amount": 56410,
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Claim C0466 is for a Multi-vehicle Collision covered under Collision coverage (COV-2).",
+     "Filing occurred 14 days after the incident, well within the standard 30-day reporting window (DOC-1).",
+     "Vehicle claim of $42,480 is within the Actual Cash Value limit of $68,532 (LIM-2); no independent appraisal required.",
+     "Injury claim of $10,620 is within the $12,000 Medical Payments sub-limit for the 100/300 policy tier (LIM-3).",
+     "Total exposure of $58,410 is within the policy liability limit of $300,000 (LIM-4/LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a net payable amount of $56,410.",
+     "Police report is available, satisfying DOC-3 (even though injury claim is under the $15,000 documentation threshold)."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0466"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical payments injury documentation requirements proof of loss",
+      "k": 3
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "k": 3,
+      "query": "DOC-4 driver statements multi-vehicle collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 7737,
+   "cached_calls": 2,
+   "seconds": 14.92,
+   "error": null
+  },
+  {
+   "t": 1795880269.639,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880282.643,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Coverage is verified under COV-2 with timely notification within 14 days satisfying DOC-1 and a police report available satisfying DOC-3.",
+     "Total payable amount is $56,410 after applying the $2,000 deductible per LIM-1 to the total claimed amount of $58,410.",
+     "Claimed components are within policy limits under LIM-2 (vehicle below actual cash value) and LIM-3 (medical below sub-limit), with damage verified as typical by the damage specialist.",
+     "Fraud assessment returned an ok verdict with a fraud score of 0.492 below threshold and no corroborating fraud indicators."
+    ],
+    "documents_requested": [],
+    "escalation_reason": "",
+    "rework_reason": "",
+    "decision": "approve",
+    "recommend_escalation": false,
+    "explanation": "Claim C0466 is approved for payment in the net amount of $56,410 after applying the $2,000 policy deductible under rule LIM-1 to the total claimed damages of $58,410. Coverage is established under collision coverage rule COV-2, and timely reporting was satisfied within 14 days per rule DOC-1. All claimed items are within applicable policy limits, with vehicle damages ($42,480) below the actual cash value under LIM-2 and bodily injuries ($10,620) within the medical sub-limit under LIM-3. The damage review confirmed that repair and injury costs align with standard benchmarks for major multi-vehicle collisions. Furthermore, the fraud specialist issued an ok verdict, noting the fraud score of 0.492 is below the decision threshold and lacks any corroborating fraud signals.",
+    "rework_agent": "none",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3860,
+   "cached_calls": 0,
+   "seconds": 13.0,
+   "error": null
+  },
+  {
+   "t": 1795880282.644,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880282.646,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

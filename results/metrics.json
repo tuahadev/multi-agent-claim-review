@@ -1,0 +1,815 @@
+{
+ "sample_size": 60,
+ "completed": {
+  "full": 60,
+  "nochallenge": 60,
+  "single": 60
+ },
+ "decisions": {
+  "classifier_alone_full_test": {
+   "n_claims": 150,
+   "decisions": {
+    "approve": 112,
+    "investigate": 38
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.247,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 150,
+    "agreement": 0.82,
+    "precision": 0.632,
+    "recall": 0.649,
+    "f1": 0.64,
+    "false_positive_rate": 0.124,
+    "false_negative_rate": 0.351,
+    "confusion": {
+     "tp": 24,
+     "fp": 14,
+     "fn": 13,
+     "tn": 99
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 150,
+    "agreement": 0.82,
+    "precision": 0.632,
+    "recall": 0.649,
+    "f1": 0.64,
+    "false_positive_rate": 0.124,
+    "false_negative_rate": 0.351,
+    "confusion": {
+     "tp": 24,
+     "fp": 14,
+     "fn": 13,
+     "tn": 99
+    }
+   },
+   "pr_auc": 0.586
+  },
+  "classifier_alone_same_claims": {
+   "n_claims": 60,
+   "decisions": {
+    "approve": 44,
+    "investigate": 16
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.25,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 60,
+    "agreement": 0.85,
+    "precision": 0.688,
+    "recall": 0.733,
+    "f1": 0.71,
+    "false_positive_rate": 0.111,
+    "false_negative_rate": 0.267,
+    "confusion": {
+     "tp": 11,
+     "fp": 5,
+     "fn": 4,
+     "tn": 40
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 60,
+    "agreement": 0.85,
+    "precision": 0.688,
+    "recall": 0.733,
+    "f1": 0.71,
+    "false_positive_rate": 0.111,
+    "false_negative_rate": 0.267,
+    "confusion": {
+     "tp": 11,
+     "fp": 5,
+     "fn": 4,
+     "tn": 40
+    }
+   }
+  },
+  "single_prompt": {
+   "n_claims": 60,
+   "decisions": {
+    "investigate": 40,
+    "null": 9,
+    "approve": 11
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.25,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 51,
+    "agreement": 0.373,
+    "precision": 0.25,
+    "recall": 0.833,
+    "f1": 0.385,
+    "false_positive_rate": 0.769,
+    "false_negative_rate": 0.167,
+    "confusion": {
+     "tp": 10,
+     "fp": 30,
+     "fn": 2,
+     "tn": 9
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 51,
+    "agreement": 0.373,
+    "precision": 0.25,
+    "recall": 0.833,
+    "f1": 0.385,
+    "false_positive_rate": 0.769,
+    "false_negative_rate": 0.167,
+    "confusion": {
+     "tp": 10,
+     "fp": 30,
+     "fn": 2,
+     "tn": 9
+    }
+   }
+  },
+  "multi_agent_full": {
+   "n_claims": 60,
+   "decisions": {
+    "investigate": 39,
+    "approve": 21
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.25,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 60,
+    "agreement": 0.533,
+    "precision": 0.333,
+    "recall": 0.867,
+    "f1": 0.481,
+    "false_positive_rate": 0.578,
+    "false_negative_rate": 0.133,
+    "confusion": {
+     "tp": 13,
+     "fp": 26,
+     "fn": 2,
+     "tn": 19
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 60,
+    "agreement": 0.533,
+    "precision": 0.333,
+    "recall": 0.867,
+    "f1": 0.481,
+    "false_positive_rate": 0.578,
+    "false_negative_rate": 0.133,
+    "confusion": {
+     "tp": 13,
+     "fp": 26,
+     "fn": 2,
+     "tn": 19
+    }
+   }
+  },
+  "multi_agent_no_challenge": {
+   "n_claims": 60,
+   "decisions": {
+    "investigate": 39,
+    "approve": 21
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.25,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 60,
+    "agreement": 0.533,
+    "precision": 0.333,
+    "recall": 0.867,
+    "f1": 0.481,
+    "false_positive_rate": 0.578,
+    "false_negative_rate": 0.133,
+    "confusion": {
+     "tp": 13,
+     "fp": 26,
+     "fn": 2,
+     "tn": 19
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 60,
+    "agreement": 0.533,
+    "precision": 0.333,
+    "recall": 0.867,
+    "f1": 0.481,
+    "false_positive_rate": 0.578,
+    "false_negative_rate": 0.133,
+    "confusion": {
+     "tp": 13,
+     "fp": 26,
+     "fn": 2,
+     "tn": 19
+    }
+   }
+  },
+  "multi_agent_v2": {
+   "n_claims": 60,
+   "decisions": {
+    "request_documents": 6,
+    "approve": 28,
+    "investigate": 26
+   },
+   "escalation_rate": 0.0,
+   "fraud_rate_overall": 0.25,
+   "fraud_rate_among_escalated": null,
+   "strict_escalated_excluded": {
+    "n": 60,
+    "agreement": 0.683,
+    "precision": 0.423,
+    "recall": 0.733,
+    "f1": 0.537,
+    "false_positive_rate": 0.333,
+    "false_negative_rate": 0.267,
+    "confusion": {
+     "tp": 11,
+     "fp": 15,
+     "fn": 4,
+     "tn": 30
+    }
+   },
+   "escalation_counted_as_flag": {
+    "n": 60,
+    "agreement": 0.683,
+    "precision": 0.423,
+    "recall": 0.733,
+    "f1": 0.537,
+    "false_positive_rate": 0.333,
+    "false_negative_rate": 0.267,
+    "confusion": {
+     "tp": 11,
+     "fp": 15,
+     "fn": 4,
+     "tn": 30
+    }
+   }
+  }
+ },
+ "v2": {
+  "tool_choice": {
+   "fraud": {
+    "required_met": 60,
+    "no_extra": 60,
+    "band_low_flags->3_tools": 8,
+    "band_uncertain->3_tools": 15,
+    "band_low->1_tools": 23,
+    "band_high->2_tools": 9,
+    "band_uncertain_flags->3_tools": 3,
+    "band_high_flags->3_tools": 2
+   },
+   "damage": {
+    "within_range->no_lookup": 49,
+    "above_range->lookup": 9,
+    "within_range->lookup": 2,
+    "rule_followed_rate": 0.967
+   },
+   "policy_search_by_type": {
+    "Single Vehicle Collision": {
+     "claims": 30,
+     "avg_searches": 1.9,
+     "share_with_search": 1.0
+    },
+    "Multi-vehicle Collision": {
+     "claims": 19,
+     "avg_searches": 2,
+     "share_with_search": 1.0
+    },
+    "Parked Car": {
+     "claims": 5,
+     "avg_searches": 1.8,
+     "share_with_search": 1.0
+    },
+    "Vehicle Theft": {
+     "claims": 6,
+     "avg_searches": 1.5,
+     "share_with_search": 1.0
+    }
+   },
+   "first_tool_correct": {
+    "intake_ok": 60,
+    "damage_ok": 60,
+    "fraud_ok": 60
+   },
+   "tools_per_run": {
+    "intake": 2.78,
+    "damage": 1.15,
+    "fraud": 2.07,
+    "policy": 2.6,
+    "supervisor": 0
+   },
+   "failed_tool_calls": 0,
+   "total_tool_calls": 697,
+   "intake_lookups": {
+    "avg": 1.78,
+    "max": 2,
+    "over_limit_of_2": 0
+   }
+  },
+  "collaboration": {
+   "claims_with_challenge": 31,
+   "challenge_rate": 0.517,
+   "pair_outcomes": {
+    "compatible": 60,
+    "resolved": 2
+   },
+   "agent_verdict_changes_in_challenges": 2,
+   "cap_hit_unresolved": 0,
+   "final_outcome_changed_by_challenge": [],
+   "claims_with_rework": 0,
+   "rework_changed_verdict": 0,
+   "rework_agents": {}
+  },
+  "reliability": {
+   "agent_runs": 393,
+   "invalid_agent_outputs": 0,
+   "invalid_rate": 0.0,
+   "failures_by_kind": {
+    "server": 0,
+    "connection": 0,
+    "model": 0
+   },
+   "model_invalid_rate": 0.0,
+   "claims_with_any_invalid": 0,
+   "errors": {}
+  },
+  "llm_calls_mean": 17.4,
+  "tokens_billed_total": 1925067,
+  "note": "billed tokens are lower than a fresh run: unchanged agent calls (Intake, Damage, most Policy) were served from the v1 cache; compare LLM calls instead",
+  "compare_val": {
+   "val_v1": {
+    "n_claims": 40,
+    "decisions": {
+     "investigate": 25,
+     "approve": 15
+    },
+    "escalation_rate": 0.0,
+    "fraud_rate_overall": 0.25,
+    "fraud_rate_among_escalated": null,
+    "strict_escalated_excluded": {
+     "n": 40,
+     "agreement": 0.625,
+     "precision": 0.4,
+     "recall": 1.0,
+     "f1": 0.571,
+     "false_positive_rate": 0.5,
+     "false_negative_rate": 0.0,
+     "confusion": {
+      "tp": 10,
+      "fp": 15,
+      "fn": 0,
+      "tn": 15
+     }
+    },
+    "escalation_counted_as_flag": {
+     "n": 40,
+     "agreement": 0.625,
+     "precision": 0.4,
+     "recall": 1.0,
+     "f1": 0.571,
+     "false_positive_rate": 0.5,
+     "false_negative_rate": 0.0,
+     "confusion": {
+      "tp": 10,
+      "fp": 15,
+      "fn": 0,
+      "tn": 15
+     }
+    },
+    "tokens_mean_billed": 39072
+   },
+   "val_v2": {
+    "n_claims": 40,
+    "decisions": {
+     "investigate": 17,
+     "request_documents": 5,
+     "approve": 17,
+     "reject": 1
+    },
+    "escalation_rate": 0.0,
+    "fraud_rate_overall": 0.25,
+    "fraud_rate_among_escalated": null,
+    "strict_escalated_excluded": {
+     "n": 40,
+     "agreement": 0.8,
+     "precision": 0.556,
+     "recall": 1.0,
+     "f1": 0.714,
+     "false_positive_rate": 0.267,
+     "false_negative_rate": 0.0,
+     "confusion": {
+      "tp": 10,
+      "fp": 8,
+      "fn": 0,
+      "tn": 22
+     }
+    },
+    "escalation_counted_as_flag": {
+     "n": 40,
+     "agreement": 0.8,
+     "precision": 0.556,
+     "recall": 1.0,
+     "f1": 0.714,
+     "false_positive_rate": 0.267,
+     "false_negative_rate": 0.0,
+     "confusion": {
+      "tp": 10,
+      "fp": 8,
+      "fn": 0,
+      "tn": 22
+     }
+    },
+    "tokens_mean_billed": 18601
+   }
+  },
+  "compare_test": {
+   "full": {
+    "n_claims": 60,
+    "decisions": {
+     "investigate": 39,
+     "approve": 21
+    },
+    "escalation_rate": 0.0,
+    "fraud_rate_overall": 0.25,
+    "fraud_rate_among_escalated": null,
+    "strict_escalated_excluded": {
+     "n": 60,
+     "agreement": 0.533,
+     "precision": 0.333,
+     "recall": 0.867,
+     "f1": 0.481,
+     "false_positive_rate": 0.578,
+     "false_negative_rate": 0.133,
+     "confusion": {
+      "tp": 13,
+      "fp": 26,
+      "fn": 2,
+      "tn": 19
+     }
+    },
+    "escalation_counted_as_flag": {
+     "n": 60,
+     "agreement": 0.533,
+     "precision": 0.333,
+     "recall": 0.867,
+     "f1": 0.481,
+     "false_positive_rate": 0.578,
+     "false_negative_rate": 0.133,
+     "confusion": {
+      "tp": 13,
+      "fp": 26,
+      "fn": 2,
+      "tn": 19
+     }
+    },
+    "tokens_mean_billed": 54299
+   },
+   "test_v2": {
+    "n_claims": 60,
+    "decisions": {
+     "request_documents": 6,
+     "approve": 28,
+     "investigate": 26
+    },
+    "escalation_rate": 0.0,
+    "fraud_rate_overall": 0.25,
+    "fraud_rate_among_escalated": null,
+    "strict_escalated_excluded": {
+     "n": 60,
+     "agreement": 0.683,
+     "precision": 0.423,
+     "recall": 0.733,
+     "f1": 0.537,
+     "false_positive_rate": 0.333,
+     "false_negative_rate": 0.267,
+     "confusion": {
+      "tp": 11,
+      "fp": 15,
+      "fn": 4,
+      "tn": 30
+     }
+    },
+    "escalation_counted_as_flag": {
+     "n": 60,
+     "agreement": 0.683,
+     "precision": 0.423,
+     "recall": 0.733,
+     "f1": 0.537,
+     "false_positive_rate": 0.333,
+     "false_negative_rate": 0.267,
+     "confusion": {
+      "tp": 11,
+      "fp": 15,
+      "fn": 4,
+      "tn": 30
+     }
+    },
+    "tokens_mean_billed": 32084
+   }
+  }
+ },
+ "tool_choice": {
+  "fraud": {
+   "required_met": 60,
+   "no_extra": 60,
+   "band_low_flags->3_tools": 8,
+   "band_uncertain->3_tools": 15,
+   "band_low->1_tools": 23,
+   "band_high->2_tools": 9,
+   "band_uncertain_flags->3_tools": 3,
+   "band_high_flags->3_tools": 2
+  },
+  "damage": {
+   "within_range->no_lookup": 49,
+   "above_range->lookup": 9,
+   "within_range->lookup": 2,
+   "rule_followed_rate": 0.967
+  },
+  "policy_search_by_type": {
+   "Single Vehicle Collision": {
+    "claims": 30,
+    "avg_searches": 1.93,
+    "share_with_search": 1.0
+   },
+   "Multi-vehicle Collision": {
+    "claims": 19,
+    "avg_searches": 2,
+    "share_with_search": 1.0
+   },
+   "Parked Car": {
+    "claims": 5,
+    "avg_searches": 1.8,
+    "share_with_search": 1.0
+   },
+   "Vehicle Theft": {
+    "claims": 6,
+    "avg_searches": 1.33,
+    "share_with_search": 1.0
+   }
+  },
+  "first_tool_correct": {
+   "intake_ok": 59,
+   "damage_ok": 60,
+   "fraud_ok": 60,
+   "intake_wrong": 1
+  },
+  "tools_per_run": {
+   "intake": 2.74,
+   "damage": 1.12,
+   "fraud": 1.92,
+   "policy": 2.6,
+   "supervisor": 0
+  },
+  "failed_tool_calls": 0,
+  "total_tool_calls": 702,
+  "intake_lookups": {
+   "avg": 1.75,
+   "max": 2,
+   "over_limit_of_2": 0
+  }
+ },
+ "collaboration": {
+  "claims_with_challenge": 35,
+  "challenge_rate": 0.583,
+  "pair_outcomes": {
+   "compatible": 70
+  },
+  "agent_verdict_changes_in_challenges": 0,
+  "cap_hit_unresolved": 0,
+  "final_outcome_changed_by_challenge": [],
+  "claims_with_rework": 1,
+  "rework_changed_verdict": 1,
+  "rework_agents": {
+   "intake": 1
+  }
+ },
+ "reliability": {
+  "agent_runs": 407,
+  "invalid_agent_outputs": 1,
+  "invalid_rate": 0.0025,
+  "failures_by_kind": {
+   "server": 0,
+   "connection": 1,
+   "model": 0
+  },
+  "model_invalid_rate": 0.0,
+  "claims_with_any_invalid": 1,
+  "errors": {
+   "intake: LLM call failed: RuntimeError: Cannot send a request, as the": 1
+  },
+  "single_prompt": {
+   "calls": 60,
+   "invalid": 9,
+   "server_failures": 9,
+   "model_failures": 0,
+   "note": "server failures (Gemini 504 timeout / 429 spend cap) were not re-run; those claims are left out of the single-prompt decision metrics"
+  }
+ },
+ "consistency": {
+  "claims": 10,
+  "runs_per_claim": [
+   3
+  ],
+  "identical_final_outcome": 7,
+  "identical_rate": 0.7,
+  "per_claim_outcomes": {
+   "C0183": [
+    "investigate",
+    "investigate",
+    "investigate"
+   ],
+   "C0352": [
+    "approve",
+    "approve",
+    "approve"
+   ],
+   "C0381": [
+    "approve",
+    "approve",
+    "approve"
+   ],
+   "C0431": [
+    "investigate",
+    "investigate",
+    "investigate"
+   ],
+   "C0460": [
+    "investigate",
+    "escalated",
+    "escalated"
+   ],
+   "C0520": [
+    "investigate",
+    "escalated",
+    "escalated"
+   ],
+   "C0611": [
+    "approve",
+    "approve",
+    "approve"
+   ],
+   "C0908": [
+    "investigate",
+    "investigate",
+    "investigate"
+   ],
+   "C0944": [
+    "approve",
+    "approve",
+    "approve"
+   ],
+   "C0973": [
+    "investigate",
+    "investigate",
+    "escalated"
+   ]
+  },
+  "agent_verdict_stability": {
+   "policy_same": 10,
+   "damage_same": 9,
+   "fraud_same": 10,
+   "damage_differs": 1
+  },
+  "runs_with_server_failure": 5,
+  "excluding_server_failures": {
+   "claims": 8,
+   "runs_per_claim": [
+    2,
+    3
+   ],
+   "identical_final_outcome": 8,
+   "identical_rate": 1.0,
+   "per_claim_outcomes": {
+    "C0183": [
+     "investigate",
+     "investigate",
+     "investigate"
+    ],
+    "C0352": [
+     "approve",
+     "approve",
+     "approve"
+    ],
+    "C0381": [
+     "approve",
+     "approve",
+     "approve"
+    ],
+    "C0431": [
+     "investigate",
+     "investigate",
+     "investigate"
+    ],
+    "C0611": [
+     "approve",
+     "approve",
+     "approve"
+    ],
+    "C0908": [
+     "investigate",
+     "investigate",
+     "investigate"
+    ],
+    "C0944": [
+     "approve",
+     "approve",
+     "approve"
+    ],
+    "C0973": [
+     "investigate",
+     "investigate"
+    ]
+   },
+   "agent_verdict_stability": {
+    "policy_same": 8,
+    "damage_same": 8,
+    "fraud_same": 8
+   }
+  }
+ },
+ "efficiency": {
+  "multi_agent_full": {
+   "claims": 60,
+   "seconds_mean": 123.2,
+   "seconds_median": 130.8,
+   "llm_calls_mean": 17.8,
+   "tokens_mean": 54299,
+   "tokens_total_billed": 3257922,
+   "est_cost_per_claim_usd": 0.0445,
+   "note": "tokens = billed (uncached) only; cached calls cost 0"
+  },
+  "single_prompt": {
+   "tokens_mean": 5427
+  }
+ },
+ "agent_quality": {
+  "v1": {
+   "reliability": {
+    "agent_runs": 407,
+    "broken_reports": 0,
+    "infra_failures": 1,
+    "tool_calls": 702,
+    "failed_tool_calls": 0
+   },
+   "fraud_agent_alone": {
+    "claims": 60,
+    "precision": 0.48,
+    "recall": 0.8,
+    "f1": 0.6,
+    "confusion": {
+     "tp": 12,
+     "fp": 13,
+     "fn": 3,
+     "tn": 32
+    }
+   },
+   "explanation_accuracy": {
+    "explanations_checked": 60,
+    "numbers_checked": 368,
+    "numbers_grounded_rate": 0.992,
+    "explanations_fully_grounded": 59,
+    "fully_grounded_rate": 0.983,
+    "ungrounded_examples": {
+     "C0775": [
+      10.0,
+      20.0,
+      70.0
+     ]
+    }
+   }
+  },
+  "v2": {
+   "reliability": {
+    "agent_runs": 393,
+    "broken_reports": 0,
+    "infra_failures": 0,
+    "tool_calls": 697,
+    "failed_tool_calls": 0
+   },
+   "fraud_agent_alone": {
+    "claims": 60,
+    "precision": 0.611,
+    "recall": 0.733,
+    "f1": 0.667,
+    "confusion": {
+     "tp": 11,
+     "fp": 7,
+     "fn": 4,
+     "tn": 38
+    }
+   },
+   "explanation_accuracy": {
+    "explanations_checked": 60,
+    "numbers_checked": 394,
+    "numbers_grounded_rate": 1.0,
+    "explanations_fully_grounded": 60,
+    "fully_grounded_rate": 1.0,
+    "ungrounded_examples": {}
+   }
+  }
+ }
+}

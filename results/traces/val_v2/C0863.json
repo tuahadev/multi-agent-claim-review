@@ -1,0 +1,419 @@
+{
+ "claim_id": "C0863",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 36.2,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 15,
+  "tokens": 19207,
+  "cached_calls": 10,
+  "tool_calls": 11,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0863 must be referred for an adjuster investigation pursuant to rules LIM-2 and DEC-1 because the claimed vehicle damage of $59,360 exceeds the vehicle's actual cash value of $43,740 by more than 25% (threshold: $54,675). Under rule LIM-2, exceeding this 125% threshold mandates an independent damage appraisal prior to settlement. The damage specialist found all claimed amounts consistent with benchmarks for minor multi-vehicle collisions, and the fraud assessment returned an acceptable score of 0.318 with no corroborating red flags. Following adjuster review and appraisal, the claim is covered under Collision coverage (COV-2), subject to the $1,000 policy deductible (LIM-1) and actual cash value capping.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "summary": "Claim C0863 was filed on 10 March 2015 for a multi-vehicle front collision involving three vehicles on 23 February 2015 in Arlington, SC, rated as minor damage. The 26-year-old insured claims a total of $74,200 ($59,360 vehicle, $7,420 injury, $7,420 property) for a 1996 Jeep Wrangler under a policy with 250/500 limits and a $1,000 deductible. There were two witnesses, zero third-party bodily injuries, and both police report availability and third-party property damage are unrecorded.",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "field": "property_damage",
+     "reason": "Per DEF-2, property_damage describes third-party property damage; an unknown value occurs in 36.0% of multi-vehicle collision claims and does not conflict with the first-party property_claim of $7,420.",
+     "value": "unknown",
+     "classification": "expected"
+    },
+    {
+     "value": "unknown",
+     "classification": "expected",
+     "field": "police_report_available",
+     "reason": "Under policy rules DOC-2 (theft) and DOC-3 (injury_claim > $15,000), a police report is not mandatory for this claim because the incident is a multi-vehicle collision and the injury claim is $7,420; unknown police report availability occurs in 35.7% of multi-vehicle collision claims."
+    },
+    {
+     "classification": "data_error",
+     "field": "policy_bind_date",
+     "reason": "The policy bind date of 1999-10-19 (5,606 days / ~15.4 years before the incident) conflicts with months_as_customer of 91 (~7.6 years) and the insured's age of 26 (indicating the insured was ~10 years old in 1999); this recording inconsistency has no bearing on coverage as the policy was in force well before the 2015-02-23 incident date under either metric.",
+     "value": "1999-10-19"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "notes": "Claim amounts across all components are consistent with typical ranges and closely match benchmarks from similar claims.",
+    "evidence": [
+     "typical_range_deviation: All claim components for C0863 fall within the 10th-90th percentile ranges for Multi-vehicle Collision / Minor Damage (n=89 reference claims). Total claim of $74,200 is within $39,504 - $84,604 (median $63,300, +17.2%). Injury claim of $7,420 is within $4,820 - $14,484 (median $8,340, -11.0%). Property claim of $7,420 is within $4,386 - $13,520 (median $7,850, -5.5%). Vehicle claim of $59,360 is within $28,084 - $59,678 (median $44,720, +32.7%).",
+     "find_similar_claims: Compared against 5 most similar 3-vehicle minor collision claims, where the median vehicle claim is $59,670 and median total claim is $79,560. Claim C0863 vehicle claim ($59,360) and total claim ($74,200) are both below the median of similar claims."
+    ],
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "fraud_score": 0.318,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud: fraud score is 0.318, falling into the uncertain band [0.24, 0.80] and below the decision threshold of 0.599.",
+     "find_similar_fraud_cases: 2 of 5 similar past claims were fraud (C0482, C0234), below the 3-of-5 majority required for corroboration.",
+     "Intake forwarded 0 red flags.",
+     "Verdict rule: Score is below decision threshold (0.318 < 0.599) without independent corroboration (similar past fraud cases 2/5 < 3/5, no Intake red flags), which dictates a verdict of 'ok'."
+    ],
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "claim_to_premium_ratio = 72.57 (SHAP +0.564)",
+     "age = 26 (SHAP +0.424)",
+     "insured_hobbies = video-games (SHAP +0.359)",
+     "insured_education_level = Associate (SHAP -0.322)"
+    ],
+    "confidence": "high",
+    "notes": "Fraud score is within the uncertain band, but corroborating evidence is absent (only 2 of 5 similar past cases were fraudulent, and no intake red flags exist). Per the verdict rule, the claim is approved as ok.",
+    "verdict": "ok"
+   },
+   "policy": {
+    "documentation_required": [
+     "Independent damage appraisal"
+    ],
+    "confidence": "high",
+    "payable_amount": 57580,
+    "notes": "The incident is a multi-vehicle collision covered under Collision coverage (COV-2) and was timely filed within 15 days. However, because the vehicle claim exceeds the ACV cap by >25%, an independent appraisal is required prior to settlement, and the payable amount is capped at $57,580 after applying the deductible and ACV limit.",
+    "evidence": [
+     "Vehicle claim of $59,360 exceeds the vehicle actual cash value (ACV) limit of $43,740 by $15,620 under rule LIM-2.",
+     "Claimed vehicle damage exceeds ACV by more than 25% ($59,360 claimed vs. $54,675 125% threshold), requiring an independent damage appraisal under rule LIM-2 and referral under DEC-1.",
+     "Policy deductible of $1,000 applies under rule LIM-1, resulting in a payable amount of $57,580 ($74,200 total claimed minus $15,620 vehicle excess and $1,000 deductible).",
+     "Injury claim of $7,420 is within the medical payments sub-limit of $16,000 under rule LIM-3."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DEC-1",
+     "COV-2"
+    ],
+    "verdict": "concern"
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "key_reasons": [
+    "Claimed vehicle damage of $59,360 exceeds the vehicle actual cash value (ACV) of $43,740 by over 25% ($54,675 threshold), requiring adjuster review and an independent damage appraisal under rules LIM-2 and DEC-1.",
+    "Coverage is applicable under Collision coverage (COV-2) with timely filing, subject to a $1,000 deductible under rule LIM-1.",
+    "Fraud risk is acceptable (score 0.318, below decision threshold of 0.599) and damage amounts align with comparable claims, indicating no fraud concerns."
+   ],
+   "escalation_reason": "",
+   "documents_requested": [],
+   "decision": "investigate",
+   "explanation": "Claim C0863 must be referred for an adjuster investigation pursuant to rules LIM-2 and DEC-1 because the claimed vehicle damage of $59,360 exceeds the vehicle's actual cash value of $43,740 by more than 25% (threshold: $54,675). Under rule LIM-2, exceeding this 125% threshold mandates an independent damage appraisal prior to settlement. The damage specialist found all claimed amounts consistent with benchmarks for minor multi-vehicle collisions, and the fraud assessment returned an acceptable score of 0.318 with no corroborating red flags. Following adjuster review and appraisal, the claim is covered under Collision coverage (COV-2), subject to the $1,000 policy deductible (LIM-1) and actual cash value capping.",
+   "confidence": "high",
+   "rework_reason": "",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879264.623,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "summary": "Claim C0863 was filed on 10 March 2015 for a multi-vehicle front collision involving three vehicles on 23 February 2015 in Arlington, SC, rated as minor damage. The 26-year-old insured claims a total of $74,200 ($59,360 vehicle, $7,420 injury, $7,420 property) for a 1996 Jeep Wrangler under a policy with 250/500 limits and a $1,000 deductible. There were two witnesses, zero third-party bodily injuries, and both police report availability and third-party property damage are unrecorded.",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "field": "property_damage",
+      "reason": "Per DEF-2, property_damage describes third-party property damage; an unknown value occurs in 36.0% of multi-vehicle collision claims and does not conflict with the first-party property_claim of $7,420.",
+      "value": "unknown",
+      "classification": "expected"
+     },
+     {
+      "value": "unknown",
+      "classification": "expected",
+      "field": "police_report_available",
+      "reason": "Under policy rules DOC-2 (theft) and DOC-3 (injury_claim > $15,000), a police report is not mandatory for this claim because the incident is a multi-vehicle collision and the injury claim is $7,420; unknown police report availability occurs in 35.7% of multi-vehicle collision claims."
+     },
+     {
+      "classification": "data_error",
+      "field": "policy_bind_date",
+      "reason": "The policy bind date of 1999-10-19 (5,606 days / ~15.4 years before the incident) conflicts with months_as_customer of 91 (~7.6 years) and the insured's age of 26 (indicating the insured was ~10 years old in 1999); this recording inconsistency has no bearing on coverage as the policy was in force well before the 2015-02-23 incident date under either metric.",
+      "value": "1999-10-19"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.25,
+   "error": null
+  },
+  {
+   "t": 1795879264.623,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879265.214,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "notes": "Claim amounts across all components are consistent with typical ranges and closely match benchmarks from similar claims.",
+    "evidence": [
+     "typical_range_deviation: All claim components for C0863 fall within the 10th-90th percentile ranges for Multi-vehicle Collision / Minor Damage (n=89 reference claims). Total claim of $74,200 is within $39,504 - $84,604 (median $63,300, +17.2%). Injury claim of $7,420 is within $4,820 - $14,484 (median $8,340, -11.0%). Property claim of $7,420 is within $4,386 - $13,520 (median $7,850, -5.5%). Vehicle claim of $59,360 is within $28,084 - $59,678 (median $44,720, +32.7%).",
+     "find_similar_claims: Compared against 5 most similar 3-vehicle minor collision claims, where the median vehicle claim is $59,670 and median total claim is $79,560. Claim C0863 vehicle claim ($59,360) and total claim ($74,200) are both below the median of similar claims."
+    ],
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.56,
+   "error": null
+  },
+  {
+   "t": 1795879277.168,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.318,
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud: fraud score is 0.318, falling into the uncertain band [0.24, 0.80] and below the decision threshold of 0.599.",
+     "find_similar_fraud_cases: 2 of 5 similar past claims were fraud (C0482, C0234), below the 3-of-5 majority required for corroboration.",
+     "Intake forwarded 0 red flags.",
+     "Verdict rule: Score is below decision threshold (0.318 < 0.599) without independent corroboration (similar past fraud cases 2/5 < 3/5, no Intake red flags), which dictates a verdict of 'ok'."
+    ],
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "claim_to_premium_ratio = 72.57 (SHAP +0.564)",
+     "age = 26 (SHAP +0.424)",
+     "insured_hobbies = video-games (SHAP +0.359)",
+     "insured_education_level = Associate (SHAP -0.322)"
+    ],
+    "confidence": "high",
+    "notes": "Fraud score is within the uncertain band, but corroborating evidence is absent (only 2 of 5 similar past cases were fraudulent, and no intake red flags exist). Per the verdict rule, the claim is approved as ok.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9037,
+   "cached_calls": 0,
+   "seconds": 12.42,
+   "error": null
+  },
+  {
+   "t": 1795879275.822,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [
+     "Independent damage appraisal"
+    ],
+    "confidence": "high",
+    "payable_amount": 57580,
+    "notes": "The incident is a multi-vehicle collision covered under Collision coverage (COV-2) and was timely filed within 15 days. However, because the vehicle claim exceeds the ACV cap by >25%, an independent appraisal is required prior to settlement, and the payable amount is capped at $57,580 after applying the deductible and ACV limit.",
+    "evidence": [
+     "Vehicle claim of $59,360 exceeds the vehicle actual cash value (ACV) limit of $43,740 by $15,620 under rule LIM-2.",
+     "Claimed vehicle damage exceeds ACV by more than 25% ($59,360 claimed vs. $54,675 125% threshold), requiring an independent damage appraisal under rule LIM-2 and referral under DEC-1.",
+     "Policy deductible of $1,000 applies under rule LIM-1, resulting in a payable amount of $57,580 ($74,200 total claimed minus $15,620 vehicle excess and $1,000 deductible).",
+     "Injury claim of $7,420 is within the medical payments sub-limit of $16,000 under rule LIM-3."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DEC-1",
+     "COV-2"
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0863"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report multi-vehicle collision documentation requirement"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "appraisal required actual cash value LIM-2 documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4291,
+   "cached_calls": 3,
+   "seconds": 10.96,
+   "error": null
+  },
+  {
+   "t": 1795879277.171,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795879300.516,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "key_reasons": [
+     "Claimed vehicle damage of $59,360 exceeds the vehicle actual cash value (ACV) of $43,740 by over 25% ($54,675 threshold), requiring adjuster review and an independent damage appraisal under rules LIM-2 and DEC-1.",
+     "Coverage is applicable under Collision coverage (COV-2) with timely filing, subject to a $1,000 deductible under rule LIM-1.",
+     "Fraud risk is acceptable (score 0.318, below decision threshold of 0.599) and damage amounts align with comparable claims, indicating no fraud concerns."
+    ],
+    "escalation_reason": "",
+    "documents_requested": [],
+    "decision": "investigate",
+    "explanation": "Claim C0863 must be referred for an adjuster investigation pursuant to rules LIM-2 and DEC-1 because the claimed vehicle damage of $59,360 exceeds the vehicle's actual cash value of $43,740 by more than 25% (threshold: $54,675). Under rule LIM-2, exceeding this 125% threshold mandates an independent damage appraisal prior to settlement. The damage specialist found all claimed amounts consistent with benchmarks for minor multi-vehicle collisions, and the fraud assessment returned an acceptable score of 0.318 with no corroborating red flags. Following adjuster review and appraisal, the claim is covered under Collision coverage (COV-2), subject to the $1,000 policy deductible (LIM-1) and actual cash value capping.",
+    "confidence": "high",
+    "rework_reason": "",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5879,
+   "cached_calls": 0,
+   "seconds": 23.34,
+   "error": null
+  },
+  {
+   "t": 1795879300.517,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879300.519,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

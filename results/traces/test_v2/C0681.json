@@ -1,0 +1,375 @@
+{
+ "claim_id": "C0681",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 23.2,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12734,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0681 involves a parked car incident resulting in trivial damage totaling $2,640 ($1,760 vehicle, $440 injury, and $440 property damage). The claim was reported on the same day as the incident, satisfying DOC-1, and does not trigger mandatory police documentation under DOC-3. All claimed damage components were evaluated as reasonable and below typical benchmark costs, while the fraud assessment returned a low risk score of 0.051 with no red flags. Under policy rule LIM-1, the $2,000 deductible is applied to the total covered claim, leaving a net payable amount of $640.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "summary": "Claim C0681 was filed on 21 January 2015 for a single-vehicle Parked Car incident resulting in trivial damage in Springfield, NC on the same date. The total claimed amount is $2,640, comprising $1,760 in vehicle damage, $440 in third-party property damage, and $440 in injury claim, with 0 third-party bodily injuries. The policy has been active since 07 April 1994 with a $2,000 deductible, and the claim complies with police report rules DOC-2 and DOC-3.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "reason": "Collision type is recorded as unknown, which is standard and expected for Parked Car incident types where no moving vehicle collision occurred.",
+     "field": "collision_type",
+     "classification": "expected",
+     "value": "unknown"
+    },
+    {
+     "value": "32",
+     "classification": "data_error",
+     "field": "months_as_customer",
+     "reason": "Customer tenure is recorded as 32 months despite policy_bind_date of 1994-04-07 (7,594 days or approximately 250 months prior to incident date 2015-01-21), indicating a record-keeping discrepancy."
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "typical_range_deviation confirms no components are above typical range (any_above_range: false) for Parked Car / Trivial Damage claims.",
+     "Claimed total amount of $2,640 is below the typical range (10th percentile $3,328, median $5,400).",
+     "Claimed vehicle amount of $1,760 is below the typical range (10th percentile $2,604, median $3,850).",
+     "Claimed injury amount of $440 is below the typical range (10th percentile $452, median $620); per DEF-2, bodily_injuries = 0 reflects third-party injuries and is not contradictory to first-party injury claims.",
+     "Claimed property amount of $440 falls within the typical range (10th percentile $392 to 90th percentile $1,100, median $650)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claimed amounts are well within or below typical ranges for trivial damage parked car incidents; no signs of inflation detected.",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "risk_level": "low",
+    "notes": "Claim C0681 evaluated with low risk of fraud. Score alone is reliable under policy guidelines for low band without Intake red flags.",
+    "verdict": "ok",
+    "confidence": "high",
+    "key_factors": [
+     "Fraud score 0.051 well below 0.599 decision threshold",
+     "Low band classification",
+     "No red flags forwarded by Intake"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.051 (low band, threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags.",
+     "Per verdict rule, the score is below the decision threshold with no corroboration, deciding the verdict of ok."
+    ],
+    "fraud_score": 0.051
+   },
+   "policy": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "payable_amount": 640,
+    "notes": "Claim is covered and within all policy limits. Payable amount after $2,000 deductible is $640.",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Total claim amount is $2,640 ($1,760 vehicle, $440 injury, $440 property damage).",
+     "Policy deductible of $2,000 applies under LIM-1, yielding a payable amount of $640.",
+     "Vehicle claim ($1,760) is well below the $95,000 actual cash value cap (LIM-2); appraisal is not required.",
+     "Injury claim ($440) is within the $16,000 medical payments sub-limit (LIM-3).",
+     "Injury claim is below $15,000, so absence of a police report does not violate DOC-3.",
+     "Claim was filed on the same day as the incident (0 days), well within standard filing deadlines."
+    ]
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0681 involves a parked car incident resulting in trivial damage totaling $2,640 ($1,760 vehicle, $440 injury, and $440 property damage). The claim was reported on the same day as the incident, satisfying DOC-1, and does not trigger mandatory police documentation under DOC-3. All claimed damage components were evaluated as reasonable and below typical benchmark costs, while the fraud assessment returned a low risk score of 0.051 with no red flags. Under policy rule LIM-1, the $2,000 deductible is applied to the total covered claim, leaving a net payable amount of $640.",
+   "decision": "approve",
+   "confidence": "high",
+   "rework_reason": "",
+   "key_reasons": [
+    "Covered incident with all claimed components within policy limits (LIM-2, LIM-3).",
+    "Net payable amount of $640 calculated after applying the $2,000 policy deductible (LIM-1).",
+    "No documentation deficiencies under DOC-1 or DOC-3.",
+    "Damage costs are within or below typical ranges and fraud risk is confirmed low (score 0.051)."
+   ],
+   "rework_agent": "none",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795880446.318,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "summary": "Claim C0681 was filed on 21 January 2015 for a single-vehicle Parked Car incident resulting in trivial damage in Springfield, NC on the same date. The total claimed amount is $2,640, comprising $1,760 in vehicle damage, $440 in third-party property damage, and $440 in injury claim, with 0 third-party bodily injuries. The policy has been active since 07 April 1994 with a $2,000 deductible, and the claim complies with police report rules DOC-2 and DOC-3.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "reason": "Collision type is recorded as unknown, which is standard and expected for Parked Car incident types where no moving vehicle collision occurred.",
+      "field": "collision_type",
+      "classification": "expected",
+      "value": "unknown"
+     },
+     {
+      "value": "32",
+      "classification": "data_error",
+      "field": "months_as_customer",
+      "reason": "Customer tenure is recorded as 32 months despite policy_bind_date of 1994-04-07 (7,594 days or approximately 250 months prior to incident date 2015-01-21), indicating a record-keeping discrepancy."
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0681"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Parked Car",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.19,
+   "error": null
+  },
+  {
+   "t": 1795880446.318,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880446.573,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "typical_range_deviation confirms no components are above typical range (any_above_range: false) for Parked Car / Trivial Damage claims.",
+     "Claimed total amount of $2,640 is below the typical range (10th percentile $3,328, median $5,400).",
+     "Claimed vehicle amount of $1,760 is below the typical range (10th percentile $2,604, median $3,850).",
+     "Claimed injury amount of $440 is below the typical range (10th percentile $452, median $620); per DEF-2, bodily_injuries = 0 reflects third-party injuries and is not contradictory to first-party injury claims.",
+     "Claimed property amount of $440 falls within the typical range (10th percentile $392 to 90th percentile $1,100, median $650)."
+    ],
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "All claimed amounts are well within or below typical ranges for trivial damage parked car incidents; no signs of inflation detected.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0681"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.19,
+   "error": null
+  },
+  {
+   "t": 1795880456.305,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "notes": "Claim C0681 evaluated with low risk of fraud. Score alone is reliable under policy guidelines for low band without Intake red flags.",
+    "verdict": "ok",
+    "confidence": "high",
+    "key_factors": [
+     "Fraud score 0.051 well below 0.599 decision threshold",
+     "Low band classification",
+     "No red flags forwarded by Intake"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.051 (low band, threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags.",
+     "Per verdict rule, the score is below the decision threshold with no corroboration, deciding the verdict of ok."
+    ],
+    "fraud_score": 0.051
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0681"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4804,
+   "cached_calls": 0,
+   "seconds": 9.83,
+   "error": null
+  },
+  {
+   "t": 1795880455.916,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "payable_amount": 640,
+    "notes": "Claim is covered and within all policy limits. Payable amount after $2,000 deductible is $640.",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Total claim amount is $2,640 ($1,760 vehicle, $440 injury, $440 property damage).",
+     "Policy deductible of $2,000 applies under LIM-1, yielding a payable amount of $640.",
+     "Vehicle claim ($1,760) is well below the $95,000 actual cash value cap (LIM-2); appraisal is not required.",
+     "Injury claim ($440) is within the $16,000 medical payments sub-limit (LIM-3).",
+     "Injury claim is below $15,000, so absence of a police report does not violate DOC-3.",
+     "Claim was filed on the same day as the incident (0 days), well within standard filing deadlines."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0681"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required third party property damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property damage documentation requirement proof photos repair estimate"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4127,
+   "cached_calls": 3,
+   "seconds": 9.3,
+   "error": null
+  },
+  {
+   "t": 1795880456.308,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880469.334,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0681 involves a parked car incident resulting in trivial damage totaling $2,640 ($1,760 vehicle, $440 injury, and $440 property damage). The claim was reported on the same day as the incident, satisfying DOC-1, and does not trigger mandatory police documentation under DOC-3. All claimed damage components were evaluated as reasonable and below typical benchmark costs, while the fraud assessment returned a low risk score of 0.051 with no red flags. Under policy rule LIM-1, the $2,000 deductible is applied to the total covered claim, leaving a net payable amount of $640.",
+    "decision": "approve",
+    "confidence": "high",
+    "rework_reason": "",
+    "key_reasons": [
+     "Covered incident with all claimed components within policy limits (LIM-2, LIM-3).",
+     "Net payable amount of $640 calculated after applying the $2,000 policy deductible (LIM-1).",
+     "No documentation deficiencies under DOC-1 or DOC-3.",
+     "Damage costs are within or below typical ranges and fraud risk is confirmed low (score 0.051)."
+    ],
+    "rework_agent": "none",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3803,
+   "cached_calls": 0,
+   "seconds": 13.02,
+   "error": null
+  },
+  {
+   "t": 1795880469.335,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880469.337,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

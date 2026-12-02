@@ -1,0 +1,663 @@
+{
+ "claim_id": "C0775",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 79.8,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 21,
+  "tokens": 35692,
+  "cached_calls": 12,
+  "tool_calls": 16,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "The claim involves a trivial damage parked car incident occurring on January 23, 2015, just 6 days after the policy was bound on January 17, 2015. Under rule COV-3, any claim occurring within 60 days of policy inception requires an enhanced review by an adjuster prior to resolution. Although the claimed amounts are modest at $100 total and the fraud evaluation showed low overall risk, this rapid loss post-binding mandates an adjuster investigation. Furthermore, under rule LIM-1, the total claim falls below the $2,000 policy deductible, meaning the net payable amount is $0 once the review is finalized. Therefore, the claim is referred for adjuster investigation pursuant to rule COV-3.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "classification": "data_error",
+     "value": "unknown",
+     "field": "police_report_available",
+     "reason": "Police report availability was not captured at intake (29.9% unknown in past Parked Car claims). Under policy DOC-2 (mandatory for theft) and DOC-3 (mandatory for injury claims > $15,000), a police report is not required for this Parked Car claim with an injury claim of $10, so this recording omission has no bearing on coverage."
+    },
+    {
+     "reason": "Collision type is unknown, which is expected for a Parked Car incident where no vehicular collision occurred.",
+     "value": "unknown",
+     "classification": "expected",
+     "field": "collision_type"
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0775 reports a Parked Car incident occurring on 2015-01-23 in Northbrook, WV, involving a 2002 Audi A3 with trivial damage. The insured filed the claim on 2015-01-27 requesting $100 in total ($10 injury, $20 property, and $70 vehicle). The policy was bound on 2015-01-17 with 100/300 limits and a $2,000 deductible, and the insured has been a customer for 89 months."
+  },
+  "reports": {
+   "damage": {
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked typical range deviation. The claimed amounts ($10 injury, $20 property, $70 vehicle, $100 total) are all far below typical percentiles and show no signs of inflation. The Policy Agent's concern pertains strictly to policy terms (COV-3 rapid claim post-bind review and LIM-1 deductible application), which does not contradict the damage assessment. Both conclusions can be true simultaneously as they address separate aspects of the claim.",
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed total amount of $100 (injury: $10, property: $20, vehicle: $70) is well below the typical 10th-90th percentile ranges for Parked Car / Trivial Damage incidents based on 33 reference claims.",
+     "Injury claim of $10 is below typical p10-p90 range of $452 - $1,036 (typical median: $620).",
+     "Property claim of $20 is below typical p10-p90 range of $392 - $1,100 (typical median: $650).",
+     "Vehicle claim of $70 is below typical p10-p90 range of $2,604 - $5,024 (typical median: $3,850).",
+     "Total claim amount of $100 is below typical p10-p90 range of $3,328 - $6,768 (typical median: $5,400); no component is above range (any_above_range: false)."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "key_factors": [
+     "incident_severity=Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio=0.0675 (SHAP -0.910)",
+     "insured_hobbies=kayaking (SHAP -0.507)",
+     "insured_education_level=MD (SHAP +0.318)",
+     "vehicle_claim=70 (SHAP +0.311)"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "risk_level": "low",
+    "notes": "Re-examined the Policy Agent's finding of concern based on rule COV-3 (incident 6 days post-bind requiring enhanced review) and rule LIM-1 ($2,000 deductible exceeding $100 claim amount). These pertain to policy terms and coverage applicability rather than fraud risk. Under the fraud verdict rule, with a fraud score of 0.316 below the 0.599 threshold, 0/5 similar fraud cases, and no Intake red flags, the fraud verdict remains ok. Both conclusions are compatible as they address different facets of the claim.",
+    "fraud_score": 0.316,
+    "evidence": [
+     "Fraud score of 0.316 is in the uncertain band [0.24, 0.8] and falls below the decision threshold of 0.599.",
+     "Per the Fraud Agent verdict rule, a score in the uncertain band below the threshold requires independent corroboration (3 or more of 5 similar cases being fraud, or an Intake red flag pointing to fraud) to warrant a concern verdict; otherwise the verdict is ok.",
+     "0 of 5 similar past cases were fraud (0%), providing no corroboration of fraud.",
+     "No red flags were forwarded by Intake.",
+     "Top factors lowering risk are incident_severity='Trivial Damage' (SHAP -1.188) and claim_to_premium_ratio=0.0675 (SHAP -0.910)."
+    ],
+    "verdict": "ok"
+   },
+   "policy": {
+    "challenge_response": "held_compatible",
+    "payable_amount": 0,
+    "verdict": "concern",
+    "rules_cited": [
+     "COV-3",
+     "LIM-1",
+     "DOC-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Incident occurred on 2015-01-23, exactly 6 days after policy bind date 2015-01-17; per rule COV-3, claims within 60 days of bind date require enhanced review before payment.",
+     "Per check_limits and rule LIM-1, the total claim of $100 ($70 vehicle, $20 property, $10 injury) is below the $2,000 policy deductible, resulting in a payable amount of $0.",
+     "Claim was reported on 2015-01-27, 4 days after the incident, satisfying rule DOC-1 (within 30 days).",
+     "All components are within sub-limits: vehicle claim $70 <= ACV cap $55,879 (LIM-2), injury claim $10 <= medical sub-limit $12,000 (LIM-3), and liability within $100k/$300k limits (LIM-4/LIM-5)."
+    ],
+    "documentation_required": [],
+    "confidence": "high",
+    "notes": "Re-examined policy coverage and limits following Damage and Fraud agent assessments. The other agents evaluated damage reasonableness and statistical fraud risk, finding no anomalies. However, under the Policy Agent scope, rule COV-3 explicitly triggers an enhanced review requirement because the loss occurred within 60 days of policy binding (6 days post-bind), and rule LIM-1 results in $0 payable due to the $2,000 deductible. Therefore, the verdict remains 'concern' as a review rule applies, which is compatible with the other agents' domain-specific findings."
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Incident occurred 6 days after policy inception (2015-01-23 vs. bind date 2015-01-17), triggering mandatory adjuster review under rule COV-3.",
+    "Total claim of $100 ($70 vehicle, $20 property, $10 injury) falls below the $2,000 deductible under rule LIM-1, leaving $0 payable.",
+    "Damage amounts are not inflated and the fraud model score (0.316) indicates low risk, but COV-3 compliance requires investigation."
+   ],
+   "rework_reason": "",
+   "explanation": "The claim involves a trivial damage parked car incident occurring on January 23, 2015, just 6 days after the policy was bound on January 17, 2015. Under rule COV-3, any claim occurring within 60 days of policy inception requires an enhanced review by an adjuster prior to resolution. Although the claimed amounts are modest at $100 total and the fraud evaluation showed low overall risk, this rapid loss post-binding mandates an adjuster investigation. Furthermore, under rule LIM-1, the total claim falls below the $2,000 policy deductible, meaning the net payable amount is $0 once the review is finalized. Therefore, the claim is referred for adjuster investigation pursuant to rule COV-3.",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "decision": "investigate"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "policy",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795880660.163,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "classification": "data_error",
+      "value": "unknown",
+      "field": "police_report_available",
+      "reason": "Police report availability was not captured at intake (29.9% unknown in past Parked Car claims). Under policy DOC-2 (mandatory for theft) and DOC-3 (mandatory for injury claims > $15,000), a police report is not required for this Parked Car claim with an injury claim of $10, so this recording omission has no bearing on coverage."
+     },
+     {
+      "reason": "Collision type is unknown, which is expected for a Parked Car incident where no vehicular collision occurred.",
+      "value": "unknown",
+      "classification": "expected",
+      "field": "collision_type"
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0775 reports a Parked Car incident occurring on 2015-01-23 in Northbrook, WV, involving a 2002 Audi A3 with trivial damage. The insured filed the claim on 2015-01-27 requesting $100 in total ($10 injury, $20 property, and $70 vehicle). The policy was bound on 2015-01-17 with 100/300 limits and a $2,000 deductible, and the insured has been a customer for 89 months."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "policy_bind_date"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.33,
+   "error": null
+  },
+  {
+   "t": 1795880660.163,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880660.549,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "evidence": [
+     "Claimed total amount of $100 (injury: $10, property: $20, vehicle: $70) is well below the typical 10th-90th percentile ranges for Parked Car / Trivial Damage incidents based on 33 reference claims.",
+     "Injury claim of $10 is below typical p10-p90 range of $452 - $1,036 (typical median: $620).",
+     "Property claim of $20 is below typical p10-p90 range of $392 - $1,100 (typical median: $650).",
+     "Vehicle claim of $70 is below typical p10-p90 range of $2,604 - $5,024 (typical median: $3,850).",
+     "Total claim amount of $100 is below typical p10-p90 range of $3,328 - $6,768 (typical median: $5,400); no component is above range (any_above_range: false)."
+    ],
+    "notes": "All claimed amounts are minimal and well within reasonable boundaries for trivial damage. No signs of inflation.",
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.32,
+   "error": null
+  },
+  {
+   "t": 1795880677.97,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.316,
+    "evidence": [
+     "Fraud score of 0.316 is in the uncertain band [0.24, 0.8] and falls below the decision threshold of 0.599.",
+     "Under the verdict rule, a score in the uncertain band below the threshold requires independent corroboration (3 or more of 5 similar cases being fraud, or an Intake red flag pointing to fraud) to warrant a concern verdict; otherwise the verdict is ok.",
+     "0 of 5 similar past cases were fraud (0%), providing no corroboration of fraud.",
+     "No red flags were forwarded by Intake.",
+     "SHAP analysis indicates the primary factors reducing risk are incident_severity='Trivial Damage' (SHAP -1.188) and claim_to_premium_ratio=0.0675 (SHAP -0.910)."
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "key_factors": [
+     "incident_severity = Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio = 0.0675 (SHAP -0.910)",
+     "insured_hobbies = kayaking (SHAP -0.507)",
+     "insured_education_level = MD (SHAP +0.318)",
+     "vehicle_claim = 70 (SHAP +0.311)"
+    ],
+    "notes": "Claim C0775 presents a fraud score below the decision threshold without independent corroboration of fraud from past similar cases or Intake flags.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8375,
+   "cached_calls": 0,
+   "seconds": 17.64,
+   "error": null
+  },
+  {
+   "t": 1795880660.837,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "documentation_required": [],
+    "notes": "Claim is eligible but requires enhanced review under COV-3 due to the incident occurring 6 days post-bind. In any event, the claim of $100 is fully absorbed by the $2,000 deductible under LIM-1, resulting in $0 payable.",
+    "verdict": "concern",
+    "rules_cited": [
+     "COV-3",
+     "LIM-1",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "payable_amount": 0,
+    "evidence": [
+     "Incident occurred on 2015-01-23, exactly 6 days after policy bind date 2015-01-17; per rule COV-3, claims within 60 days of bind date require enhanced review before payment.",
+     "Total claim amount is $100 ($70 vehicle, $20 property, $10 injury) which is below the $2,000 policy deductible; per rule LIM-1, payable amount is $0.",
+     "Claim filed 4 days after the incident on 2015-01-27, meeting the 30-day reporting requirement under rule DOC-1.",
+     "Injury claim of $10 is below the $15,000 threshold for mandatory police report submission under rule DOC-3."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "policy inception bound days before incident review investigation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury property damage documentation police report"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.44,
+   "error": null
+  },
+  {
+   "t": 1795880677.976,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795880696.444,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "payable_amount": 0,
+    "verdict": "concern",
+    "rules_cited": [
+     "COV-3",
+     "LIM-1",
+     "DOC-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Incident occurred on 2015-01-23, exactly 6 days after policy bind date 2015-01-17; per rule COV-3, claims within 60 days of bind date require enhanced review before payment.",
+     "Per check_limits and rule LIM-1, the total claim of $100 ($70 vehicle, $20 property, $10 injury) is below the $2,000 policy deductible, resulting in a payable amount of $0.",
+     "Claim was reported on 2015-01-27, 4 days after the incident, satisfying rule DOC-1 (within 30 days).",
+     "All components are within sub-limits: vehicle claim $70 <= ACV cap $55,879 (LIM-2), injury claim $10 <= medical sub-limit $12,000 (LIM-3), and liability within $100k/$300k limits (LIM-4/LIM-5)."
+    ],
+    "documentation_required": [],
+    "confidence": "high",
+    "notes": "Re-examined policy coverage and limits following Damage and Fraud agent assessments. The other agents evaluated damage reasonableness and statistical fraud risk, finding no anomalies. However, under the Policy Agent scope, rule COV-3 explicitly triggers an enhanced review requirement because the loss occurred within 60 days of policy binding (6 days post-bind), and rule LIM-1 results in $0 payable due to the $2,000 deductible. Therefore, the verdict remains 'concern' as a review rule applies, which is compatible with the other agents' domain-specific findings."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "COV-3 bind date review inception 60 days"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 8303,
+   "cached_calls": 0,
+   "seconds": 18.46,
+   "error": null
+  },
+  {
+   "t": 1795880696.525,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked typical range deviation. The claimed amounts ($10 injury, $20 property, $70 vehicle, $100 total) are all far below typical percentiles and show no signs of inflation. The Policy Agent's concern pertains strictly to policy terms (COV-3 rapid claim post-bind review and LIM-1 deductible application), which does not contradict the damage assessment. Both conclusions can be true simultaneously as they address separate aspects of the claim.",
+    "confidence": "high",
+    "inflated_components": [],
+    "evidence": [
+     "Claimed total amount of $100 (injury: $10, property: $20, vehicle: $70) is well below the typical 10th-90th percentile ranges for Parked Car / Trivial Damage incidents based on 33 reference claims.",
+     "Injury claim of $10 is below typical p10-p90 range of $452 - $1,036 (typical median: $620).",
+     "Property claim of $20 is below typical p10-p90 range of $392 - $1,100 (typical median: $650).",
+     "Vehicle claim of $70 is below typical p10-p90 range of $2,604 - $5,024 (typical median: $3,850).",
+     "Total claim amount of $100 is below typical p10-p90 range of $3,328 - $6,768 (typical median: $5,400); no component is above range (any_above_range: false)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.08,
+   "error": null
+  },
+  {
+   "t": 1795880718.175,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "incident_severity=Trivial Damage (SHAP -1.188)",
+     "claim_to_premium_ratio=0.0675 (SHAP -0.910)",
+     "insured_hobbies=kayaking (SHAP -0.507)",
+     "insured_education_level=MD (SHAP +0.318)",
+     "vehicle_claim=70 (SHAP +0.311)"
+    ],
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "risk_level": "low",
+    "notes": "Re-examined the Policy Agent's finding of concern based on rule COV-3 (incident 6 days post-bind requiring enhanced review) and rule LIM-1 ($2,000 deductible exceeding $100 claim amount). These pertain to policy terms and coverage applicability rather than fraud risk. Under the fraud verdict rule, with a fraud score of 0.316 below the 0.599 threshold, 0/5 similar fraud cases, and no Intake red flags, the fraud verdict remains ok. Both conclusions are compatible as they address different facets of the claim.",
+    "fraud_score": 0.316,
+    "evidence": [
+     "Fraud score of 0.316 is in the uncertain band [0.24, 0.8] and falls below the decision threshold of 0.599.",
+     "Per the Fraud Agent verdict rule, a score in the uncertain band below the threshold requires independent corroboration (3 or more of 5 similar cases being fraud, or an Intake red flag pointing to fraud) to warrant a concern verdict; otherwise the verdict is ok.",
+     "0 of 5 similar past cases were fraud (0%), providing no corroboration of fraud.",
+     "No red flags were forwarded by Intake.",
+     "Top factors lowering risk are incident_severity='Trivial Damage' (SHAP -1.188) and claim_to_premium_ratio=0.0675 (SHAP -0.910)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0775"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0775",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12995,
+   "cached_calls": 0,
+   "seconds": 21.65,
+   "error": null
+  },
+  {
+   "t": 1795880718.175,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795880718.177,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880739.674,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Incident occurred 6 days after policy inception (2015-01-23 vs. bind date 2015-01-17), triggering mandatory adjuster review under rule COV-3.",
+     "Total claim of $100 ($70 vehicle, $20 property, $10 injury) falls below the $2,000 deductible under rule LIM-1, leaving $0 payable.",
+     "Damage amounts are not inflated and the fraud model score (0.316) indicates low risk, but COV-3 compliance requires investigation."
+    ],
+    "rework_reason": "",
+    "explanation": "The claim involves a trivial damage parked car incident occurring on January 23, 2015, just 6 days after the policy was bound on January 17, 2015. Under rule COV-3, any claim occurring within 60 days of policy inception requires an enhanced review by an adjuster prior to resolution. Although the claimed amounts are modest at $100 total and the fraud evaluation showed low overall risk, this rapid loss post-binding mandates an adjuster investigation. Furthermore, under rule LIM-1, the total claim falls below the $2,000 policy deductible, meaning the net payable amount is $0 once the review is finalized. Therefore, the claim is referred for adjuster investigation pursuant to rule COV-3.",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 6019,
+   "cached_calls": 0,
+   "seconds": 21.49,
+   "error": null
+  },
+  {
+   "t": 1795880739.675,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880739.676,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

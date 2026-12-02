@@ -1,0 +1,388 @@
+{
+ "claim_id": "C0611",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 83.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 39455,
+  "cached_calls": 0,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Under decision policy DEC-1, this claim is approved for a net payable amount of $73,530 after deducting the $500 policy deductible (LIM-1). The multi-vehicle incident is covered under collision coverage (COV-2), and all claimed amounts remain within policy and component sub-limits (LIM-2, LIM-3, and LIM-4). Although police report availability is unrecorded, documentation requirements under DOC-3 are satisfied because the $6,730 bodily injury claim is well below the $15,000 threshold requiring a formal report. In addition, the damage analysis verified that claimed amounts align with peer collision benchmarks, and the fraud assessment confirmed low risk with a score of 0.211 and zero red flags.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "property_damage",
+     "reason": "Third-party property damage status (DEF-2) is uncaptured at initial intake, which is routine and occurs in 36.0% of multi-vehicle collision claims."
+    },
+    {
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected",
+     "reason": "A police report is only mandatory for theft (DOC-2) or when injury claims exceed $15,000 (DOC-3); with an injury claim of $6,730, documentation is not required by policy and is unknown in 35.7% of multi-vehicle collision claims."
+    }
+   ],
+   "status": "complete",
+   "red_flags": [],
+   "summary": "Claim C0611 was filed on March 5, 2015, for a 3-vehicle front collision occurring on February 16, 2015, in Columbus, WV, involving a 2005 Chevrolet Tahoe. The collision was rated as minor damage with 2 third-party bodily injuries, and authorities contacted was recorded as 'Other'. Total claimed losses are $74,030 ($6,730 injury, $13,460 property, and $53,840 vehicle) under an active policy bound December 16, 2011."
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "Typical range comparison for Multi-vehicle Collision / Minor Damage (n=89): total claim of $74,030 is within the p10-p90 range of $39,504-$84,604 (median $63,300).",
+     "Injury claim of $6,730 is within the typical range of $4,820-$14,484 (median $8,340).",
+     "Vehicle claim of $53,840 is within the typical range of $28,084-$59,678 (median $44,720).",
+     "Property claim of $13,460 is within the typical range of $4,386-$13,520 (median $7,850).",
+     "Comparison to 5 similar multi-vehicle minor damage claims confirms property claim is consistent with peers (median property claim $14,420, e.g. C0779 at $13,480 and C0156 at $14,420), and total claim is below similar claims median of $80,880."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and consistent with incident severity and peer claims. No components appear inflated.",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "fraud_score": 0.211,
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.211, falling into the low band (below the uncertain band threshold of 0.240).",
+     "No red flags forwarded by Intake.",
+     "Customer tenure of 137 months and policy active for 1,158 days prior to incident date 2015-02-16."
+    ],
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "Fraud risk is low based on the classifier score (0.211) and lack of Intake red flags. Reliable per fraud policy band guidelines.",
+    "key_factors": [
+     "Fraud score 0.211 in low band",
+     "Zero Intake red flags",
+     "Established policyholder (137 months customer tenure)"
+    ]
+   },
+   "policy": {
+    "verdict": "ok",
+    "notes": "Claim satisfies coverage, documentation, and limit requirements. Although authorities contacted was 'Other' and police report availability is unknown, DOC-3 does not mandate a police report for injury claims under $15,000.",
+    "confidence": "high",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 17 days after the incident, well within timely filing requirements.",
+     "Vehicle claim of $53,840 is within the actual cash value limit of $63,159; independent appraisal is not required (LIM-2).",
+     "Injury claim of $6,730 is within the medical payments sub-limit of $16,000 (LIM-3) and below the $15,000 threshold requiring a police report (DOC-3).",
+     "Total exposure of $74,030 is well within the 250k/500k policy liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied per LIM-1, leaving a net payable amount of $73,530."
+    ],
+    "payable_amount": 73530,
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3"
+    ],
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "explanation": "Under decision policy DEC-1, this claim is approved for a net payable amount of $73,530 after deducting the $500 policy deductible (LIM-1). The multi-vehicle incident is covered under collision coverage (COV-2), and all claimed amounts remain within policy and component sub-limits (LIM-2, LIM-3, and LIM-4). Although police report availability is unrecorded, documentation requirements under DOC-3 are satisfied because the $6,730 bodily injury claim is well below the $15,000 threshold requiring a formal report. In addition, the damage analysis verified that claimed amounts align with peer collision benchmarks, and the fraud assessment confirmed low risk with a score of 0.211 and zero red flags.",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Incident is covered under collision coverage (COV-2) and claimed losses of $74,030 fall within all policy sub-limits (LIM-2, LIM-3, LIM-4).",
+    "Documentation is complete under DOC-3 because the $6,730 injury claim is below the $15,000 threshold requiring a police report.",
+    "Component amounts are consistent with peer benchmarks for minor multi-vehicle collisions, and fraud risk is low (score of 0.211)."
+   ],
+   "rework_reason": "",
+   "decision": "approve"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866442.49,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "property_damage",
+      "reason": "Third-party property damage status (DEF-2) is uncaptured at initial intake, which is routine and occurs in 36.0% of multi-vehicle collision claims."
+     },
+     {
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected",
+      "reason": "A police report is only mandatory for theft (DOC-2) or when injury claims exceed $15,000 (DOC-3); with an injury claim of $6,730, documentation is not required by policy and is unknown in 35.7% of multi-vehicle collision claims."
+     }
+    ],
+    "status": "complete",
+    "red_flags": [],
+    "summary": "Claim C0611 was filed on March 5, 2015, for a 3-vehicle front collision occurring on February 16, 2015, in Columbus, WV, involving a 2005 Chevrolet Tahoe. The collision was rated as minor damage with 2 third-party bodily injuries, and authorities contacted was recorded as 'Other'. Total claimed losses are $74,030 ($6,730 injury, $13,460 property, and $53,840 vehicle) under an active policy bound December 16, 2011."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0611"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12646,
+   "cached_calls": 0,
+   "seconds": 47.08,
+   "error": null
+  },
+  {
+   "t": 1795866442.49,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866464.007,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Typical range comparison for Multi-vehicle Collision / Minor Damage (n=89): total claim of $74,030 is within the p10-p90 range of $39,504-$84,604 (median $63,300).",
+     "Injury claim of $6,730 is within the typical range of $4,820-$14,484 (median $8,340).",
+     "Vehicle claim of $53,840 is within the typical range of $28,084-$59,678 (median $44,720).",
+     "Property claim of $13,460 is within the typical range of $4,386-$13,520 (median $7,850).",
+     "Comparison to 5 similar multi-vehicle minor damage claims confirms property claim is consistent with peers (median property claim $14,420, e.g. C0779 at $13,480 and C0156 at $14,420), and total claim is below similar claims median of $80,880."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and consistent with incident severity and peer claims. No components appear inflated.",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0611"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0611"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8575,
+   "cached_calls": 0,
+   "seconds": 21.51,
+   "error": null
+  },
+  {
+   "t": 1795866453.7,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.211,
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.211, falling into the low band (below the uncertain band threshold of 0.240).",
+     "No red flags forwarded by Intake.",
+     "Customer tenure of 137 months and policy active for 1,158 days prior to incident date 2015-02-16."
+    ],
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "Fraud risk is low based on the classifier score (0.211) and lack of Intake red flags. Reliable per fraud policy band guidelines.",
+    "key_factors": [
+     "Fraud score 0.211 in low band",
+     "Zero Intake red flags",
+     "Established policyholder (137 months customer tenure)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0611"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4642,
+   "cached_calls": 0,
+   "seconds": 11.2,
+   "error": null
+  },
+  {
+   "t": 1795866464.014,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "Claim satisfies coverage, documentation, and limit requirements. Although authorities contacted was 'Other' and police report availability is unknown, DOC-3 does not mandate a police report for injury claims under $15,000.",
+    "confidence": "high",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim was filed 17 days after the incident, well within timely filing requirements.",
+     "Vehicle claim of $53,840 is within the actual cash value limit of $63,159; independent appraisal is not required (LIM-2).",
+     "Injury claim of $6,730 is within the medical payments sub-limit of $16,000 (LIM-3) and below the $15,000 threshold requiring a police report (DOC-3).",
+     "Total exposure of $74,030 is well within the 250k/500k policy liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied per LIM-1, leaving a net payable amount of $73,530."
+    ],
+    "payable_amount": 73530,
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3"
+    ],
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0611"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi vehicle collision third party injury property damage documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required authorities documentation DOC"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9557,
+   "cached_calls": 0,
+   "seconds": 21.51,
+   "error": null
+  },
+  {
+   "t": 1795866464.016,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866478.717,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "explanation": "Under decision policy DEC-1, this claim is approved for a net payable amount of $73,530 after deducting the $500 policy deductible (LIM-1). The multi-vehicle incident is covered under collision coverage (COV-2), and all claimed amounts remain within policy and component sub-limits (LIM-2, LIM-3, and LIM-4). Although police report availability is unrecorded, documentation requirements under DOC-3 are satisfied because the $6,730 bodily injury claim is well below the $15,000 threshold requiring a formal report. In addition, the damage analysis verified that claimed amounts align with peer collision benchmarks, and the fraud assessment confirmed low risk with a score of 0.211 and zero red flags.",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Incident is covered under collision coverage (COV-2) and claimed losses of $74,030 fall within all policy sub-limits (LIM-2, LIM-3, LIM-4).",
+     "Documentation is complete under DOC-3 because the $6,730 injury claim is below the $15,000 threshold requiring a police report.",
+     "Component amounts are consistent with peer benchmarks for minor multi-vehicle collisions, and fraud risk is low (score of 0.211)."
+    ],
+    "rework_reason": "",
+    "decision": "approve"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4035,
+   "cached_calls": 0,
+   "seconds": 14.7,
+   "error": null
+  },
+  {
+   "t": 1795866478.717,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866478.718,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

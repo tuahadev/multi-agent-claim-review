@@ -1,0 +1,367 @@
+{
+ "claim_id": "C0124",
+ "outcome": "final",
+ "final_decision": "request_documents",
+ "supervisor_recommendation": "request_documents",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 57.6,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 11,
+  "tokens": 13321,
+  "cached_calls": 7,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0124 is eligible for coverage under the policy, with all claimed damages falling within established policy limits. The damage evaluation confirmed all claimed amounts are reasonable, and the fraud assessment placed the claim in the low-risk category with a score of 0.155. However, because the claim was filed 52 days after the incident, rule DOC-1 requires a written explanation from the insured detailing the reason for the reporting delay before payment can be authorized. Upon receipt and approval of the delay explanation, the claim is payable at $41,500 after subtracting the $500 policy deductible under LIM-1.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected",
+     "reason": "Per DOC-3, a police report is required when injury_claim exceeds $15,000, and per DOC-2 for theft. For this single-vehicle collision, the injury claim is $7,000 (below the threshold), and reference data shows 35.0% of single-vehicle collision claims have an unknown police report status."
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0124 involves a single-vehicle rear collision occurring on 03 February 2015 in Northbend, WV, resulting in a total loss of the insured's 2011 BMW X5. An ambulance was dispatched to the scene, with one third-party bodily injury and third-party property damage reported. The insured claims a total of $42,000 ($28,000 vehicle damage, $7,000 bodily injury, and $7,000 property damage) under an Illinois policy bound on 20 August 1996 with a $500 deductible and 100/300 coverage limits.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are reasonable and plausible for the reported incident severity, with vehicle and total claims falling below typical percentiles.",
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range analysis for Single Vehicle Collision / Total Loss (n=92 reference claims) shows no components above typical ranges.",
+     "Injury claim of $7,000 is within the typical range ($4,716 - $14,988, median $7,290; -4.0% deviation).",
+     "Property claim of $7,000 is within the typical range ($4,741 - $14,082, median $7,040; -0.6% deviation).",
+     "Vehicle claim of $28,000 is below the typical range ($32,774 - $56,952, median $45,295; -38.2% deviation).",
+     "Total claim amount of $42,000 is below the typical range ($45,010 - $81,232, median $60,520; -30.6% deviation)."
+    ]
+   },
+   "fraud": {
+    "fraud_score": 0.155,
+    "notes": "Claim C0124 evaluated with fraud score 0.155 (low band). In accordance with policy, the score alone is reliable and no further investigation is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score of 0.155 in low band",
+     "Long customer tenure of 211 months",
+     "Zero red flags from Intake"
+    ],
+    "evidence": [
+     "Fraud score is 0.155, placing it in the 'low' band (threshold for uncertain band is 0.24).",
+     "The score is well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule ('ok: every other case'), a score below the threshold without independent corroboration warrants an 'ok' verdict."
+    ]
+   },
+   "policy": {
+    "evidence": [
+     "Claim was filed on 2015-03-27, 52 days after the 2015-02-03 incident, triggering rule DOC-1 (31\u201360 days), which requires a written explanation for the delay prior to payment.",
+     "All claim amounts are within policy limits: vehicle claim of $28,000 is within ACV cap of $80,688 (LIM-2); injury claim of $7,000 is within medical payments sub-limit of $12,000 (LIM-3); total exposure of $42,000 is within 100k/300k liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied under LIM-1, leaving payable amount of $41,500.",
+     "Injury claim ($7,000) does not exceed the $15,000 threshold for mandatory police report under DOC-3."
+    ],
+    "confidence": "high",
+    "payable_amount": 41500,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "concern",
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (filed 52 days after incident)"
+    ],
+    "notes": "Claim is eligible and amounts are within limits, but payment is held pending the written explanation for late reporting under DOC-1."
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "rework_reason": "",
+   "confidence": "high",
+   "decision": "request_documents",
+   "explanation": "Claim C0124 is eligible for coverage under the policy, with all claimed damages falling within established policy limits. The damage evaluation confirmed all claimed amounts are reasonable, and the fraud assessment placed the claim in the low-risk category with a score of 0.155. However, because the claim was filed 52 days after the incident, rule DOC-1 requires a written explanation from the insured detailing the reason for the reporting delay before payment can be authorized. Upon receipt and approval of the delay explanation, the claim is payable at $41,500 after subtracting the $500 policy deductible under LIM-1.",
+   "escalation_reason": "",
+   "key_reasons": [
+    "Claim filed 52 days post-incident, requiring a written delay explanation under rule DOC-1 prior to payment",
+    "All claimed components are reasonable and within coverage limits, yielding a payable amount of $41,500 after the $500 deductible (LIM-1)",
+    "Fraud assessment shows low risk (score 0.155) with no red flags or anomalies requiring special investigation"
+   ],
+   "recommend_escalation": false,
+   "documents_requested": [
+    "Written explanation from the insured for the 52-day filing delay (DOC-1)"
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878507.373,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected",
+      "reason": "Per DOC-3, a police report is required when injury_claim exceeds $15,000, and per DOC-2 for theft. For this single-vehicle collision, the injury claim is $7,000 (below the threshold), and reference data shows 35.0% of single-vehicle collision claims have an unknown police report status."
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0124 involves a single-vehicle rear collision occurring on 03 February 2015 in Northbend, WV, resulting in a total loss of the insured's 2011 BMW X5. An ambulance was dispatched to the scene, with one third-party bodily injury and third-party property damage reported. The insured claims a total of $42,000 ($28,000 vehicle damage, $7,000 bodily injury, and $7,000 property damage) under an Illinois policy bound on 20 August 1996 with a $500 deductible and 100/300 coverage limits.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0124"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.45,
+   "error": null
+  },
+  {
+   "t": 1795878507.373,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878507.625,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are reasonable and plausible for the reported incident severity, with vehicle and total claims falling below typical percentiles.",
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range analysis for Single Vehicle Collision / Total Loss (n=92 reference claims) shows no components above typical ranges.",
+     "Injury claim of $7,000 is within the typical range ($4,716 - $14,988, median $7,290; -4.0% deviation).",
+     "Property claim of $7,000 is within the typical range ($4,741 - $14,082, median $7,040; -0.6% deviation).",
+     "Vehicle claim of $28,000 is below the typical range ($32,774 - $56,952, median $45,295; -38.2% deviation).",
+     "Total claim amount of $42,000 is below the typical range ($45,010 - $81,232, median $60,520; -30.6% deviation)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0124"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.18,
+   "error": null
+  },
+  {
+   "t": 1795878536.324,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.155,
+    "notes": "Claim C0124 evaluated with fraud score 0.155 (low band). In accordance with policy, the score alone is reliable and no further investigation is required.",
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score of 0.155 in low band",
+     "Long customer tenure of 211 months",
+     "Zero red flags from Intake"
+    ],
+    "evidence": [
+     "Fraud score is 0.155, placing it in the 'low' band (threshold for uncertain band is 0.24).",
+     "The score is well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule ('ok: every other case'), a score below the threshold without independent corroboration warrants an 'ok' verdict."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0124"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4904,
+   "cached_calls": 0,
+   "seconds": 28.79,
+   "error": null
+  },
+  {
+   "t": 1795878550.11,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claim was filed on 2015-03-27, 52 days after the 2015-02-03 incident, triggering rule DOC-1 (31\u201360 days), which requires a written explanation for the delay prior to payment.",
+     "All claim amounts are within policy limits: vehicle claim of $28,000 is within ACV cap of $80,688 (LIM-2); injury claim of $7,000 is within medical payments sub-limit of $12,000 (LIM-3); total exposure of $42,000 is within 100k/300k liability limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied under LIM-1, leaving payable amount of $41,500.",
+     "Injury claim ($7,000) does not exceed the $15,000 threshold for mandatory police report under DOC-3."
+    ],
+    "confidence": "high",
+    "payable_amount": 41500,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "concern",
+    "documentation_required": [
+     "Written explanation from the insured for filing delay (filed 52 days after incident)"
+    ],
+    "notes": "Claim is eligible and amounts are within limits, but payment is held pending the written explanation for late reporting under DOC-1."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0124"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline late reporting third party injury property documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4185,
+   "cached_calls": 1,
+   "seconds": 42.47,
+   "error": null
+  },
+  {
+   "t": 1795878550.113,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795878564.246,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "rework_reason": "",
+    "confidence": "high",
+    "decision": "request_documents",
+    "explanation": "Claim C0124 is eligible for coverage under the policy, with all claimed damages falling within established policy limits. The damage evaluation confirmed all claimed amounts are reasonable, and the fraud assessment placed the claim in the low-risk category with a score of 0.155. However, because the claim was filed 52 days after the incident, rule DOC-1 requires a written explanation from the insured detailing the reason for the reporting delay before payment can be authorized. Upon receipt and approval of the delay explanation, the claim is payable at $41,500 after subtracting the $500 policy deductible under LIM-1.",
+    "escalation_reason": "",
+    "key_reasons": [
+     "Claim filed 52 days post-incident, requiring a written delay explanation under rule DOC-1 prior to payment",
+     "All claimed components are reasonable and within coverage limits, yielding a payable amount of $41,500 after the $500 deductible (LIM-1)",
+     "Fraud assessment shows low risk (score 0.155) with no red flags or anomalies requiring special investigation"
+    ],
+    "recommend_escalation": false,
+    "documents_requested": [
+     "Written explanation from the insured for the 52-day filing delay (DOC-1)"
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4232,
+   "cached_calls": 0,
+   "seconds": 14.13,
+   "error": null
+  },
+  {
+   "t": 1795878564.247,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878564.249,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "request_documents"
+  }
+ ]
+}

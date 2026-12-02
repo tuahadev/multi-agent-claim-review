@@ -1,0 +1,434 @@
+{
+ "claim_id": "C0376",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 88.3,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 44808,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0376 warrants an investigation under policy DEC-1 due to a medium fraud risk and multiple unverified loss details. The fraud assessment placed the claim at medium risk with a score of 0.472, heavily driven by the major damage rating and a claim-to-premium ratio of 67.98, with 60% of similar historical claims identified as fraudulent. While claimed amounts are within coverage limits and the $6,620 bodily injury figure does not breach the DOC-3 threshold of $15,000 requiring a police report, this unwitnessed single-vehicle collision resulted in $66,200 in total damages with zero law enforcement documentation. In addition, intake highlighted notable record discrepancies, including an impossible vehicle specification (a 2013 Dodge Neon, discontinued in 2005) and a policy bind date of 1994 that conflicts with the 29-year-old insured's recorded 72 months of tenure. An investigation is recommended to verify the vehicle's true identity, resolve policy history anomalies, and substantiate the loss circumstances before proceeding.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage records third-party damage; 'unknown' is standard and occurs in 35.7% of single-vehicle collision claims.",
+     "classification": "expected"
+    },
+    {
+     "reason": "Per policy DEF-4, Dodge Neon was discontinued in 2005, making a 2013 Dodge Neon an implausible make/model/year combination and a data recording error.",
+     "classification": "data_error",
+     "value": "2013",
+     "field": "auto_year"
+    },
+    {
+     "classification": "data_error",
+     "reason": "Policy bind date 1994-08-06 (7,468 days / ~20.5 years before incident) contradicts months_as_customer of 72 (6 years) and the insured's age of 29 (who would have been ~9 years old in 1994).",
+     "value": "1994-08-06",
+     "field": "policy_bind_date"
+    },
+    {
+     "field": "police_report_available",
+     "value": "NO",
+     "reason": "No police report is available despite a major severity collision with $66,200 claimed, ambulance dispatch, one third-party bodily injury, and zero witnesses.",
+     "classification": "red_flag"
+    }
+   ],
+   "summary": "Claim C0376 was filed on 2015-01-29 for a single-vehicle rear collision that occurred on 2015-01-16 in Arlington, WV, involving a listed 2013 Dodge Neon. The insured claimed a total of $66,200 ($52,960 vehicle, $6,620 injury, $6,620 property) under a policy with 500/1000 limits and a $500 deductible. The incident involved major vehicle damage, one third-party bodily injury, and an ambulance dispatch, but has zero witnesses and no police report.",
+   "red_flags": [
+    "No police report is available for a major damage claim totaling $66,200 involving an ambulance dispatch, one third-party bodily injury, and zero witnesses.",
+    "There is a notable data discrepancy between the policy bind date (1994-08-06) and recorded customer tenure (72 months), which would place the 29-year-old insured at age 9 when the policy originated."
+   ],
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "notes": "No components are inflated or near extreme thresholds. From a damage perspective, the claimed amounts are reasonable and consistent with comparable historical losses. Other intake flags (e.g., lack of police report, policy tenure discrepancy) fall under underwriting/investigation purview.",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed amounts fall comfortably within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (benchmark of 91 reference claims).",
+     "Total claim amount of $66,200 is within the typical range ($45,540 - $92,730; median $64,200, +3.1% deviation).",
+     "Vehicle claim of $52,960 is within the typical range ($32,550 - $66,570; median $48,440, +9.3% deviation).",
+     "Injury claim of $6,620 is within the typical range ($4,650 - $14,940; median $8,080, -18.1% deviation).",
+     "Property claim of $6,620 is within the typical range ($5,160 - $17,180; median $8,960, -26.1% deviation)."
+    ],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "notes": "Fraud score is in the uncertain band (0.472), but the elevated rate of fraud in nearest neighbors (60% vs 25% base rate) and the lack of an official police report for a $66,200 unwitnessed single-vehicle collision warrant an investigation rather than outright rejection or approval.",
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud yielded a score of 0.472 in the 'uncertain' band [0.24, 0.8] against a decision threshold of 0.599.",
+     "explain_fraud_score showed incident_severity = 'Major Damage' (+2.547 SHAP) and claim_to_premium_ratio = 67.98 (+0.470 SHAP) strongly increase risk, partially offset by insured_hobbies = 'exercise' (-0.690 SHAP).",
+     "find_similar_fraud_cases found 3 of 5 (60%) most similar past cases (C0623, C0428, C0591) were fraud, substantially exceeding the 25% portfolio base rate.",
+     "Intake red flags note an unverified major single-vehicle collision totaling $66,200 with 0 witnesses, no police report, and a tenure discrepancy (policy bound 1994-08-06 vs 72 months tenure for a 29-year-old insured)."
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.472,
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio: 67.98 (+0.470 SHAP)",
+     "insured_hobbies: exercise (-0.690 SHAP)",
+     "similar past claims fraud rate: 60% (3 of 5)",
+     "unwitnessed major collision without police report"
+    ]
+   },
+   "policy": {
+    "payable_amount": 65700,
+    "evidence": [
+     "Vehicle claim of $52,960 is within the actual cash value limit of $87,552 (LIM-2).",
+     "Injury claim of $6,620 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total exposure of $66,200 is within the policy liability limits of $500,000 per person and $1,000,000 per accident (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied, yielding a payable amount of $65,700 (LIM-1).",
+     "Under DOC-3, a police report is only required if the injury claim exceeds $15,000; the claimed injury amount of $6,620 does not exceed this threshold.",
+     "Claim was timely filed 13 days post-incident."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "documentation_required": [],
+    "notes": "Intake highlighted the lack of a police report for major damage and a bind date discrepancy, but under policy documentation rule DOC-3, an injury claim under $15,000 does not mandate a police report, and all amounts comply with policy limits."
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Fraud risk is rated medium (score 0.472) with 60% of similar historical claims involving confirmed fraud.",
+    "High-severity unwitnessed single-vehicle collision claiming $66,200 in total damage with no police report.",
+    "Data discrepancies regarding an impossible vehicle model year (2013 Dodge Neon) and a policy bind date preceding the insured's adult tenure."
+   ],
+   "explanation": "Claim C0376 warrants an investigation under policy DEC-1 due to a medium fraud risk and multiple unverified loss details. The fraud assessment placed the claim at medium risk with a score of 0.472, heavily driven by the major damage rating and a claim-to-premium ratio of 67.98, with 60% of similar historical claims identified as fraudulent. While claimed amounts are within coverage limits and the $6,620 bodily injury figure does not breach the DOC-3 threshold of $15,000 requiring a police report, this unwitnessed single-vehicle collision resulted in $66,200 in total damages with zero law enforcement documentation. In addition, intake highlighted notable record discrepancies, including an impossible vehicle specification (a 2013 Dodge Neon, discontinued in 2005) and a policy bind date of 1994 that conflicts with the 29-year-old insured's recorded 72 months of tenure. An investigation is recommended to verify the vehicle's true identity, resolve policy history anomalies, and substantiate the loss circumstances before proceeding.",
+   "confidence": "high",
+   "decision": "investigate",
+   "rework_reason": "",
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876370.37,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage records third-party damage; 'unknown' is standard and occurs in 35.7% of single-vehicle collision claims.",
+      "classification": "expected"
+     },
+     {
+      "reason": "Per policy DEF-4, Dodge Neon was discontinued in 2005, making a 2013 Dodge Neon an implausible make/model/year combination and a data recording error.",
+      "classification": "data_error",
+      "value": "2013",
+      "field": "auto_year"
+     },
+     {
+      "classification": "data_error",
+      "reason": "Policy bind date 1994-08-06 (7,468 days / ~20.5 years before incident) contradicts months_as_customer of 72 (6 years) and the insured's age of 29 (who would have been ~9 years old in 1994).",
+      "value": "1994-08-06",
+      "field": "policy_bind_date"
+     },
+     {
+      "field": "police_report_available",
+      "value": "NO",
+      "reason": "No police report is available despite a major severity collision with $66,200 claimed, ambulance dispatch, one third-party bodily injury, and zero witnesses.",
+      "classification": "red_flag"
+     }
+    ],
+    "summary": "Claim C0376 was filed on 2015-01-29 for a single-vehicle rear collision that occurred on 2015-01-16 in Arlington, WV, involving a listed 2013 Dodge Neon. The insured claimed a total of $66,200 ($52,960 vehicle, $6,620 injury, $6,620 property) under a policy with 500/1000 limits and a $500 deductible. The incident involved major vehicle damage, one third-party bodily injury, and an ambulance dispatch, but has zero witnesses and no police report.",
+    "red_flags": [
+     "No police report is available for a major damage claim totaling $66,200 involving an ambulance dispatch, one third-party bodily injury, and zero witnesses.",
+     "There is a notable data discrepancy between the policy bind date (1994-08-06) and recorded customer tenure (72 months), which would place the 29-year-old insured at age 9 when the policy originated."
+    ],
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0376"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13068,
+   "cached_calls": 0,
+   "seconds": 42.41,
+   "error": null
+  },
+  {
+   "t": 1795876370.37,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876382.684,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "No components are inflated or near extreme thresholds. From a damage perspective, the claimed amounts are reasonable and consistent with comparable historical losses. Other intake flags (e.g., lack of police report, policy tenure discrepancy) fall under underwriting/investigation purview.",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed amounts fall comfortably within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (benchmark of 91 reference claims).",
+     "Total claim amount of $66,200 is within the typical range ($45,540 - $92,730; median $64,200, +3.1% deviation).",
+     "Vehicle claim of $52,960 is within the typical range ($32,550 - $66,570; median $48,440, +9.3% deviation).",
+     "Injury claim of $6,620 is within the typical range ($4,650 - $14,940; median $8,080, -18.1% deviation).",
+     "Property claim of $6,620 is within the typical range ($5,160 - $17,180; median $8,960, -26.1% deviation)."
+    ],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0376"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4909,
+   "cached_calls": 0,
+   "seconds": 12.31,
+   "error": null
+  },
+  {
+   "t": 1795876392.539,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Fraud score is in the uncertain band (0.472), but the elevated rate of fraud in nearest neighbors (60% vs 25% base rate) and the lack of an official police report for a $66,200 unwitnessed single-vehicle collision warrant an investigation rather than outright rejection or approval.",
+    "risk_level": "medium",
+    "evidence": [
+     "score_fraud yielded a score of 0.472 in the 'uncertain' band [0.24, 0.8] against a decision threshold of 0.599.",
+     "explain_fraud_score showed incident_severity = 'Major Damage' (+2.547 SHAP) and claim_to_premium_ratio = 67.98 (+0.470 SHAP) strongly increase risk, partially offset by insured_hobbies = 'exercise' (-0.690 SHAP).",
+     "find_similar_fraud_cases found 3 of 5 (60%) most similar past cases (C0623, C0428, C0591) were fraud, substantially exceeding the 25% portfolio base rate.",
+     "Intake red flags note an unverified major single-vehicle collision totaling $66,200 with 0 witnesses, no police report, and a tenure discrepancy (policy bound 1994-08-06 vs 72 months tenure for a 29-year-old insured)."
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.472,
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio: 67.98 (+0.470 SHAP)",
+     "insured_hobbies: exercise (-0.690 SHAP)",
+     "similar past claims fraud rate: 60% (3 of 5)",
+     "unwitnessed major collision without police report"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0376"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0376"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0376",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9084,
+   "cached_calls": 0,
+   "seconds": 22.15,
+   "error": null
+  },
+  {
+   "t": 1795876399.005,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 65700,
+    "evidence": [
+     "Vehicle claim of $52,960 is within the actual cash value limit of $87,552 (LIM-2).",
+     "Injury claim of $6,620 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total exposure of $66,200 is within the policy liability limits of $500,000 per person and $1,000,000 per accident (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied, yielding a payable amount of $65,700 (LIM-1).",
+     "Under DOC-3, a police report is only required if the injury claim exceeds $15,000; the claimed injury amount of $6,620 does not exceed this threshold.",
+     "Claim was timely filed 13 days post-incident."
+    ],
+    "verdict": "ok",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "documentation_required": [],
+    "notes": "Intake highlighted the lack of a police report for major damage and a bind date discrepancy, but under policy documentation rule DOC-3, an injury claim under $15,000 does not mandate a police report, and all amounts comply with policy limits."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0376"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required bodily injury major damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required accident documentation major damage claim"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12917,
+   "cached_calls": 0,
+   "seconds": 28.61,
+   "error": null
+  },
+  {
+   "t": 1795876399.008,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876416.227,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Fraud risk is rated medium (score 0.472) with 60% of similar historical claims involving confirmed fraud.",
+     "High-severity unwitnessed single-vehicle collision claiming $66,200 in total damage with no police report.",
+     "Data discrepancies regarding an impossible vehicle model year (2013 Dodge Neon) and a policy bind date preceding the insured's adult tenure."
+    ],
+    "explanation": "Claim C0376 warrants an investigation under policy DEC-1 due to a medium fraud risk and multiple unverified loss details. The fraud assessment placed the claim at medium risk with a score of 0.472, heavily driven by the major damage rating and a claim-to-premium ratio of 67.98, with 60% of similar historical claims identified as fraudulent. While claimed amounts are within coverage limits and the $6,620 bodily injury figure does not breach the DOC-3 threshold of $15,000 requiring a police report, this unwitnessed single-vehicle collision resulted in $66,200 in total damages with zero law enforcement documentation. In addition, intake highlighted notable record discrepancies, including an impossible vehicle specification (a 2013 Dodge Neon, discontinued in 2005) and a policy bind date of 1994 that conflicts with the 29-year-old insured's recorded 72 months of tenure. An investigation is recommended to verify the vehicle's true identity, resolve policy history anomalies, and substantiate the loss circumstances before proceeding.",
+    "confidence": "high",
+    "decision": "investigate",
+    "rework_reason": "",
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4830,
+   "cached_calls": 0,
+   "seconds": 17.21,
+   "error": null
+  },
+  {
+   "t": 1795876416.229,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876416.231,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

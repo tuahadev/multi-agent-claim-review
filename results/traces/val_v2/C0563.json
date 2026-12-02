@@ -1,0 +1,372 @@
+{
+ "claim_id": "C0563",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 25.1,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 20498,
+  "cached_calls": 6,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0563 is fully covered under the policy and meets all procedural requirements. The claim was reported 20 days post-incident, well within the 30-day deadline (DOC-1), and does not require a police report under DOC-3 as the injury claim of $5,530 is below the $15,000 threshold. The vehicle claim of $33,180 is within the actual cash value limits (LIM-2), and damage benchmarking confirmed all claimed amounts are reasonable and not inflated. The fraud model assigned a very low risk score of 0.114, supported by 251 months of policy tenure with no intake red flags. After applying the $2,000 policy deductible (LIM-1), the net payable amount is $42,240.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "value": "unknown",
+     "reason": "Under policy rules DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or claims where injury_claim exceeds $15,000. With an injury claim of $5,530 in a non-theft collision, a police report is not required by policy, and 35.0% of single-vehicle collision claims record an unknown police report status.",
+     "classification": "expected"
+    }
+   ],
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0563 was filed on January 28, 2015 (20 days post-incident) by a 39-year-old insured following a single-vehicle collision on January 8, 2015 in Hillsdale, NY involving a 1997 Dodge RAM. The incident was classified as minor damage with third-party property damage and no third-party injuries or witnesses. Total claimed damages are $44,240, comprised of $33,180 vehicle damage, $5,530 property claim, and $5,530 injury claim under a policy active since April 1999."
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "All claim components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage incidents (94 reference claims).",
+     "Injury claim of $5,530 is within typical range ($4,178 - $15,624, median $7,825; -29.3% from median).",
+     "Property claim of $5,530 is within typical range ($4,381 - $15,088, median $7,500; -26.3% from median).",
+     "Vehicle claim of $33,180 is within typical range ($28,600 - $63,315, median $46,220; -28.2% from median).",
+     "Total claim amount of $44,240 is within typical range ($40,210 - $89,124, median $63,000; -29.8% from median)."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "All claimed amounts are well within typical benchmark ranges for minor damage single-vehicle collisions. No components appear inflated.",
+    "inflated_components": []
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud score is 0.114, placing it in the low band (uncertain band is [0.24, 0.8]) and well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold with no corroboration yields a verdict of ok."
+    ],
+    "fraud_score": 0.114,
+    "key_factors": [
+     "Fraud score in low band (0.114 vs threshold 0.599)",
+     "Longstanding customer tenure of 251 months (5,753 days since policy bind date 1999-04-09)",
+     "Zero intake red flags"
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "Claim C0563 exhibits low fraud risk based on model score and clean intake profile.",
+    "risk_level": "low"
+   },
+   "policy": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "notes": "No red flags or missing documentation. The claim is fully covered and within all policy limits.",
+    "payable_amount": 42240,
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 20 days post-incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $33,180 is within the actual cash value cap of $45,562 (LIM-2).",
+     "Injury claim of $5,530 is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 threshold requiring a police report (DOC-3).",
+     "First-party injury claim with zero third-party bodily injuries is consistent with policy definitions (DEF-2).",
+     "Total claim exposure of $44,240 is within the 500/1000 liability limits ($1,000,000 per-accident) (LIM-4, LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a payable amount of $42,240."
+    ],
+    "confidence": "high",
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Timely filing within 20 days satisfies rule DOC-1.",
+    "All damage amounts fall within expected benchmark ranges with no indication of inflation.",
+    "Fraud score of 0.114 is well below the threshold, reflecting a low-risk profile and long customer tenure.",
+    "Payable amount of $42,240 determined after applying the $2,000 deductible per rule LIM-1."
+   ],
+   "rework_agent": "none",
+   "confidence": "high",
+   "rework_reason": "",
+   "explanation": "Claim C0563 is fully covered under the policy and meets all procedural requirements. The claim was reported 20 days post-incident, well within the 30-day deadline (DOC-1), and does not require a police report under DOC-3 as the injury claim of $5,530 is below the $15,000 threshold. The vehicle claim of $33,180 is within the actual cash value limits (LIM-2), and damage benchmarking confirmed all claimed amounts are reasonable and not inflated. The fraud model assigned a very low risk score of 0.114, supported by 251 months of policy tenure with no intake red flags. After applying the $2,000 policy deductible (LIM-1), the net payable amount is $42,240.",
+   "recommend_escalation": false,
+   "decision": "approve"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879139.874,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "value": "unknown",
+      "reason": "Under policy rules DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or claims where injury_claim exceeds $15,000. With an injury claim of $5,530 in a non-theft collision, a police report is not required by policy, and 35.0% of single-vehicle collision claims record an unknown police report status.",
+      "classification": "expected"
+     }
+    ],
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0563 was filed on January 28, 2015 (20 days post-incident) by a 39-year-old insured following a single-vehicle collision on January 8, 2015 in Hillsdale, NY involving a 1997 Dodge RAM. The incident was classified as minor damage with third-party property damage and no third-party injuries or witnesses. Total claimed damages are $44,240, comprised of $33,180 vehicle damage, $5,530 property claim, and $5,530 injury claim under a policy active since April 1999."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0563"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.21,
+   "error": null
+  },
+  {
+   "t": 1795879139.874,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879147.625,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "All claim components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage incidents (94 reference claims).",
+     "Injury claim of $5,530 is within typical range ($4,178 - $15,624, median $7,825; -29.3% from median).",
+     "Property claim of $5,530 is within typical range ($4,381 - $15,088, median $7,500; -26.3% from median).",
+     "Vehicle claim of $33,180 is within typical range ($28,600 - $63,315, median $46,220; -28.2% from median).",
+     "Total claim amount of $44,240 is within typical range ($40,210 - $89,124, median $63,000; -29.8% from median)."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "All claimed amounts are well within typical benchmark ranges for minor damage single-vehicle collisions. No components appear inflated.",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0563"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 2670,
+   "cached_calls": 1,
+   "seconds": 7.74,
+   "error": null
+  },
+  {
+   "t": 1795879151.823,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud score is 0.114, placing it in the low band (uncertain band is [0.24, 0.8]) and well below the decision threshold of 0.599.",
+     "No red flags were forwarded by Intake.",
+     "Per verdict rule, a score below the decision threshold with no corroboration yields a verdict of ok."
+    ],
+    "fraud_score": 0.114,
+    "key_factors": [
+     "Fraud score in low band (0.114 vs threshold 0.599)",
+     "Longstanding customer tenure of 251 months (5,753 days since policy bind date 1999-04-09)",
+     "Zero intake red flags"
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "notes": "Claim C0563 exhibits low fraud risk based on model score and clean intake profile.",
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0563"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4858,
+   "cached_calls": 0,
+   "seconds": 11.93,
+   "error": null
+  },
+  {
+   "t": 1795879158.413,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "notes": "No red flags or missing documentation. The claim is fully covered and within all policy limits.",
+    "payable_amount": 42240,
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 20 days post-incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $33,180 is within the actual cash value cap of $45,562 (LIM-2).",
+     "Injury claim of $5,530 is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 threshold requiring a police report (DOC-3).",
+     "First-party injury claim with zero third-party bodily injuries is consistent with policy definitions (DEF-2).",
+     "Total claim exposure of $44,240 is within the 500/1000 liability limits ($1,000,000 per-accident) (LIM-4, LIM-5).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a payable amount of $42,240."
+    ],
+    "confidence": "high",
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0563"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party property damage and injury documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline police report property damage documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 9765,
+   "cached_calls": 1,
+   "seconds": 18.5,
+   "error": null
+  },
+  {
+   "t": 1795879158.415,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879164.73,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Timely filing within 20 days satisfies rule DOC-1.",
+     "All damage amounts fall within expected benchmark ranges with no indication of inflation.",
+     "Fraud score of 0.114 is well below the threshold, reflecting a low-risk profile and long customer tenure.",
+     "Payable amount of $42,240 determined after applying the $2,000 deductible per rule LIM-1."
+    ],
+    "rework_agent": "none",
+    "confidence": "high",
+    "rework_reason": "",
+    "explanation": "Claim C0563 is fully covered under the policy and meets all procedural requirements. The claim was reported 20 days post-incident, well within the 30-day deadline (DOC-1), and does not require a police report under DOC-3 as the injury claim of $5,530 is below the $15,000 threshold. The vehicle claim of $33,180 is within the actual cash value limits (LIM-2), and damage benchmarking confirmed all claimed amounts are reasonable and not inflated. The fraud model assigned a very low risk score of 0.114, supported by 251 months of policy tenure with no intake red flags. After applying the $2,000 policy deductible (LIM-1), the net payable amount is $42,240.",
+    "recommend_escalation": false,
+    "decision": "approve"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3205,
+   "cached_calls": 0,
+   "seconds": 6.31,
+   "error": null
+  },
+  {
+   "t": 1795879164.73,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879164.733,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

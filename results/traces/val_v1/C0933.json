@@ -1,0 +1,387 @@
+{
+ "claim_id": "C0933",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 119.4,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 41520,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0933 involves a multi-vehicle collision covered under Collision coverage per COV-2, reported 18 days post-incident within the 30-day reporting window under DOC-1. Documentation is complete, as the $5,420 bodily injury claim falls well below the $15,000 threshold requiring a police report under DOC-3. All claimed amounts ($32,520 vehicle, $10,840 property, and $5,420 injury) comply with policy limits under LIM-2, LIM-3, and LIM-4/LIM-5, and damage benchmarking confirms they are within normal ranges. The fraud model assigned a low risk score of 0.023 based on the insured's 463 days of policy tenure and absence of intake red flags, and the vehicle year recording anomaly noted under DEF-4 does not bar coverage. Applying the $1,000 deductible per LIM-1 yields a final net payable amount of $47,780.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0933 is a multi-vehicle side collision involving three vehicles that occurred on February 12, 2015, in Columbus, NY, and was filed on March 2, 2015. The policy was active, having been bound on November 6, 2013 (463 days prior to the incident) with 500/1000 CSL limits and a $1,000 deductible. The total claim is $48,780, comprising $32,520 for vehicle damage, $10,840 for property damage, and $5,420 for injury claims, with one third-party bodily injury and third-party property damage reported.",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "field": "police_report_available",
+     "value": "unknown",
+     "reason": "Police report status is unknown, which is common (35.7% of multi-vehicle collision claims) and not required under DOC-2 (theft) or DOC-3 (injury claims over $15,000, whereas this claim is $5,420)."
+    },
+    {
+     "classification": "data_error",
+     "value": "2008 Dodge Neon",
+     "field": "auto_year",
+     "reason": "Dodge Neon production ended with the 2005 model year; a 2008 Dodge Neon represents an implausible make, model, and year combination under DEF-4."
+    }
+   ],
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "All claimed amounts are within typical range (10th-90th percentile) for Multi-vehicle Collision with Minor Damage based on 89 reference claims.",
+     "Injury claim: $5,420 is within typical range ($4,820 - $14,484, median $8,340).",
+     "Property claim: $10,840 is within typical range ($4,386 - $13,520, median $7,850).",
+     "Vehicle claim: $32,520 is within typical range ($28,084 - $59,678, median $44,720).",
+     "Total claim amount: $48,780 is within typical range ($39,504 - $84,604, median $63,300)."
+    ],
+    "notes": "All claim components are well within the typical ranges for minor damage multi-vehicle collisions. No components appear inflated.",
+    "verdict": "ok",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "fraud": {
+    "key_factors": [
+     "Low fraud score of 0.023",
+     "Absence of red flags from Intake",
+     "Established policy tenure (463 days to incident)"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.023, falling in the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.8]).",
+     "Intake forwarded no red flags for claim C0933.",
+     "Policy was bound on 2013-11-06, 463 days prior to the incident on 2015-02-12."
+    ],
+    "risk_level": "low",
+    "confidence": "high",
+    "fraud_score": 0.023,
+    "verdict": "ok",
+    "notes": "In accordance with evidence policy step 2 (low band, no intake red flags), the claim is cleared with no further tool calls necessary."
+   },
+   "policy": {
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage per COV-2.",
+     "Claim filed 18 days after incident date (2015-02-12 to 2015-03-02), within the 30-day reporting window per DOC-1.",
+     "Injury claim of $5,420 is below the $15,000 threshold requiring a police report under DOC-3, so police_report_available being unknown does not delay payment.",
+     "Vehicle claim of $32,520 is within the actual cash value cap of $71,388 per LIM-2; no independent appraisal needed.",
+     "Injury claim of $5,420 is within the $20,000 medical payments sub-limit per LIM-3.",
+     "Total claim of $48,780 is well within the 500/1000 CSL liability limits per LIM-4/LIM-5.",
+     "Policy deductible of $1,000 applies per LIM-1, resulting in a net payable amount of $47,780."
+    ],
+    "documentation_required": [],
+    "notes": "Claim C0933 meets all policy rules and coverage requirements. All claim components are within their respective limits.",
+    "confidence": "high",
+    "payable_amount": 47780
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "explanation": "Claim C0933 involves a multi-vehicle collision covered under Collision coverage per COV-2, reported 18 days post-incident within the 30-day reporting window under DOC-1. Documentation is complete, as the $5,420 bodily injury claim falls well below the $15,000 threshold requiring a police report under DOC-3. All claimed amounts ($32,520 vehicle, $10,840 property, and $5,420 injury) comply with policy limits under LIM-2, LIM-3, and LIM-4/LIM-5, and damage benchmarking confirms they are within normal ranges. The fraud model assigned a low risk score of 0.023 based on the insured's 463 days of policy tenure and absence of intake red flags, and the vehicle year recording anomaly noted under DEF-4 does not bar coverage. Applying the $1,000 deductible per LIM-1 yields a final net payable amount of $47,780.",
+   "key_reasons": [
+    "Incident is fully covered under Collision coverage (COV-2) and filed timely within 18 days (DOC-1).",
+    "Documentation is complete under DOC-3 because the $5,420 injury claim does not trigger the $15,000 police report requirement.",
+    "All claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4/LIM-5) and match expected benchmark ranges.",
+    "Fraud risk is low (score 0.023) with 463 days of policy tenure and no red flags identified.",
+    "Net payable amount of $47,780 is approved after applying the $1,000 deductible under LIM-1."
+   ],
+   "confidence": "high",
+   "decision": "approve",
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878403.674,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0933 is a multi-vehicle side collision involving three vehicles that occurred on February 12, 2015, in Columbus, NY, and was filed on March 2, 2015. The policy was active, having been bound on November 6, 2013 (463 days prior to the incident) with 500/1000 CSL limits and a $1,000 deductible. The total claim is $48,780, comprising $32,520 for vehicle damage, $10,840 for property damage, and $5,420 for injury claims, with one third-party bodily injury and third-party property damage reported.",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "field": "police_report_available",
+      "value": "unknown",
+      "reason": "Police report status is unknown, which is common (35.7% of multi-vehicle collision claims) and not required under DOC-2 (theft) or DOC-3 (injury claims over $15,000, whereas this claim is $5,420)."
+     },
+     {
+      "classification": "data_error",
+      "value": "2008 Dodge Neon",
+      "field": "auto_year",
+      "reason": "Dodge Neon production ended with the 2005 model year; a 2008 Dodge Neon represents an implausible make, model, and year combination under DEF-4."
+     }
+    ],
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0933"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_year"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11506,
+   "cached_calls": 0,
+   "seconds": 36.25,
+   "error": null
+  },
+  {
+   "t": 1795878403.674,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878412.476,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "All claimed amounts are within typical range (10th-90th percentile) for Multi-vehicle Collision with Minor Damage based on 89 reference claims.",
+     "Injury claim: $5,420 is within typical range ($4,820 - $14,484, median $8,340).",
+     "Property claim: $10,840 is within typical range ($4,386 - $13,520, median $7,850).",
+     "Vehicle claim: $32,520 is within typical range ($28,084 - $59,678, median $44,720).",
+     "Total claim amount: $48,780 is within typical range ($39,504 - $84,604, median $63,300)."
+    ],
+    "notes": "All claim components are well within the typical ranges for minor damage multi-vehicle collisions. No components appear inflated.",
+    "verdict": "ok",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0933"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4480,
+   "cached_calls": 0,
+   "seconds": 8.8,
+   "error": null
+  },
+  {
+   "t": 1795878413.712,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Low fraud score of 0.023",
+     "Absence of red flags from Intake",
+     "Established policy tenure (463 days to incident)"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.023, falling in the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.8]).",
+     "Intake forwarded no red flags for claim C0933.",
+     "Policy was bound on 2013-11-06, 463 days prior to the incident on 2015-02-12."
+    ],
+    "risk_level": "low",
+    "confidence": "high",
+    "fraud_score": 0.023,
+    "verdict": "ok",
+    "notes": "In accordance with evidence policy step 2 (low band, no intake red flags), the claim is cleared with no further tool calls necessary."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0933"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4572,
+   "cached_calls": 0,
+   "seconds": 10.02,
+   "error": null
+  },
+  {
+   "t": 1795878421.73,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "verdict": "ok",
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage per COV-2.",
+     "Claim filed 18 days after incident date (2015-02-12 to 2015-03-02), within the 30-day reporting window per DOC-1.",
+     "Injury claim of $5,420 is below the $15,000 threshold requiring a police report under DOC-3, so police_report_available being unknown does not delay payment.",
+     "Vehicle claim of $32,520 is within the actual cash value cap of $71,388 per LIM-2; no independent appraisal needed.",
+     "Injury claim of $5,420 is within the $20,000 medical payments sub-limit per LIM-3.",
+     "Total claim of $48,780 is well within the 500/1000 CSL liability limits per LIM-4/LIM-5.",
+     "Policy deductible of $1,000 applies per LIM-1, resulting in a net payable amount of $47,780."
+    ],
+    "documentation_required": [],
+    "notes": "Claim C0933 meets all policy rules and coverage requirements. All claim components are within their respective limits.",
+    "confidence": "high",
+    "payable_amount": 47780
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0933"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "injury documentation police report third party property damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline multi-vehicle collision documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10998,
+   "cached_calls": 0,
+   "seconds": 18.03,
+   "error": null
+  },
+  {
+   "t": 1795878421.732,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795878486.759,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "explanation": "Claim C0933 involves a multi-vehicle collision covered under Collision coverage per COV-2, reported 18 days post-incident within the 30-day reporting window under DOC-1. Documentation is complete, as the $5,420 bodily injury claim falls well below the $15,000 threshold requiring a police report under DOC-3. All claimed amounts ($32,520 vehicle, $10,840 property, and $5,420 injury) comply with policy limits under LIM-2, LIM-3, and LIM-4/LIM-5, and damage benchmarking confirms they are within normal ranges. The fraud model assigned a low risk score of 0.023 based on the insured's 463 days of policy tenure and absence of intake red flags, and the vehicle year recording anomaly noted under DEF-4 does not bar coverage. Applying the $1,000 deductible per LIM-1 yields a final net payable amount of $47,780.",
+    "key_reasons": [
+     "Incident is fully covered under Collision coverage (COV-2) and filed timely within 18 days (DOC-1).",
+     "Documentation is complete under DOC-3 because the $5,420 injury claim does not trigger the $15,000 police report requirement.",
+     "All claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4/LIM-5) and match expected benchmark ranges.",
+     "Fraud risk is low (score 0.023) with 463 days of policy tenure and no red flags identified.",
+     "Net payable amount of $47,780 is approved after applying the $1,000 deductible under LIM-1."
+    ],
+    "confidence": "high",
+    "decision": "approve",
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 9964,
+   "cached_calls": 0,
+   "seconds": 65.02,
+   "error": null
+  },
+  {
+   "t": 1795878486.76,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878486.762,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

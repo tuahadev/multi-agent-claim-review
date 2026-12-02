@@ -1,0 +1,357 @@
+{
+ "claim_id": "C0381",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 59.6,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 32096,
+  "cached_calls": 0,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0381 is fully covered under the policy terms and meets all documentation standards. The claimed damages totaling $62,920 ($45,760 vehicle, $11,440 injury, and $5,720 property) fall well within the applicable coverage limits under LIM-2, LIM-3, and LIM-4/LIM-5. A police report is not required because the injury amount does not exceed the $15,000 threshold outlined in DOC-3. All line items align with benchmark cost ranges for a single-vehicle collision with minor damage, and the fraud risk assessment is low with a score of 0.134. After applying the $500 deductible under LIM-1, the payable amount is $62,420.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "Police report availability is unknown in 35.0% of single-vehicle collisions. Additionally, per DOC-2 and DOC-3, a police report is only required for vehicle theft or injury claims exceeding $15,000, whereas this claim's injury component is $11,440.",
+     "field": "police_report_available",
+     "classification": "expected"
+    }
+   ],
+   "status": "complete",
+   "red_flags": [],
+   "summary": "Claim C0381 was filed on 27 January 2015 for a single-vehicle front collision that occurred on 07 January 2015 in Springfield, SC involving a 2012 Chevrolet Malibu. The incident resulted in reported minor damage, one third-party bodily injury, and third-party property damage. Total claimed damages equal $62,920 ($45,760 vehicle, $11,440 injury, and $5,720 property) under an Illinois policy in force since 31 December 2003."
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "typical_range_deviation: Claimed total of $62,920 is within the typical range ($40,210 to $89,124, median $63,000) for Single Vehicle Collision with Minor Damage.",
+     "typical_range_deviation: Vehicle claim of $45,760 is within typical range ($28,600 to $63,315, median $46,220).",
+     "typical_range_deviation: Injury claim of $11,440 is within typical range ($4,178 to $15,624, median $7,825).",
+     "typical_range_deviation: Property claim of $5,720 is within typical range ($4,381 to $15,088, median $7,500)."
+    ],
+    "notes": "All claim components fall well within the 10th to 90th percentile ranges for similar incident type and severity. Amounts are plausible.",
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high"
+   },
+   "fraud": {
+    "key_factors": [
+     "Low fraud score of 0.134 (band: low)",
+     "Zero red flags reported by Intake",
+     "Established policy tenure of 47 months / 4,025 days"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.134, categorizing the claim in the 'low' band (uncertain band: [0.24, 0.8], decision threshold: 0.599).",
+     "No red flags were forwarded by Intake.",
+     "Policy was bound on 2003-12-31 (4,025 days prior to incident on 2015-01-07)."
+    ],
+    "fraud_score": 0.134,
+    "confidence": "high",
+    "risk_level": "low",
+    "verdict": "ok",
+    "notes": "The classifier returned a low risk score (0.134) with no red flags from intake, allowing commitment without additional tool inquiries per evidence policy."
+   },
+   "policy": {
+    "confidence": "high",
+    "evidence": [
+     "Vehicle claim of $45,760 is within the actual cash value cap of $84,050 (LIM-2).",
+     "Injury claim of $11,440 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total exposure of $62,920 is within liability limits of $500,000 per person / $1,000,000 per accident (LIM-4, LIM-5).",
+     "$500 policy deductible applies under LIM-1, resulting in a payable amount of $62,420.",
+     "Injury claim of $11,440 is under the $15,000 threshold under DOC-3 that mandates a police report, so unknown police report availability does not withhold payment.",
+     "Claim was filed 20 days after the incident, within the timely filing guidelines."
+    ],
+    "payable_amount": 62420,
+    "notes": "Claim is fully covered, within policy limits, and meets all documentation requirements.",
+    "verdict": "ok",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3"
+    ]
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0381 is fully covered under the policy terms and meets all documentation standards. The claimed damages totaling $62,920 ($45,760 vehicle, $11,440 injury, and $5,720 property) fall well within the applicable coverage limits under LIM-2, LIM-3, and LIM-4/LIM-5. A police report is not required because the injury amount does not exceed the $15,000 threshold outlined in DOC-3. All line items align with benchmark cost ranges for a single-vehicle collision with minor damage, and the fraud risk assessment is low with a score of 0.134. After applying the $500 deductible under LIM-1, the payable amount is $62,420.",
+   "rework_agent": "none",
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Claim amounts totaling $62,920 are fully covered and within policy limits under LIM-2, LIM-3, LIM-4, and LIM-5.",
+    "Documentation is complete; a police report is not required under DOC-3 because the injury claim ($11,440) is under the $15,000 threshold.",
+    "Damage amounts across all categories align with benchmark ranges for minor single-vehicle collisions.",
+    "Fraud risk is low (score 0.134) with no red flags and long-standing policy tenure."
+   ],
+   "escalation_reason": "",
+   "decision": "approve",
+   "confidence": "high"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795865832.937,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "Police report availability is unknown in 35.0% of single-vehicle collisions. Additionally, per DOC-2 and DOC-3, a police report is only required for vehicle theft or injury claims exceeding $15,000, whereas this claim's injury component is $11,440.",
+      "field": "police_report_available",
+      "classification": "expected"
+     }
+    ],
+    "status": "complete",
+    "red_flags": [],
+    "summary": "Claim C0381 was filed on 27 January 2015 for a single-vehicle front collision that occurred on 07 January 2015 in Springfield, SC involving a 2012 Chevrolet Malibu. The incident resulted in reported minor damage, one third-party bodily injury, and third-party property damage. Total claimed damages equal $62,920 ($45,760 vehicle, $11,440 injury, and $5,720 property) under an Illinois policy in force since 31 December 2003."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0381"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7905,
+   "cached_calls": 0,
+   "seconds": 26.58,
+   "error": null
+  },
+  {
+   "t": 1795865832.937,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865843.41,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "typical_range_deviation: Claimed total of $62,920 is within the typical range ($40,210 to $89,124, median $63,000) for Single Vehicle Collision with Minor Damage.",
+     "typical_range_deviation: Vehicle claim of $45,760 is within typical range ($28,600 to $63,315, median $46,220).",
+     "typical_range_deviation: Injury claim of $11,440 is within typical range ($4,178 to $15,624, median $7,825).",
+     "typical_range_deviation: Property claim of $5,720 is within typical range ($4,381 to $15,088, median $7,500)."
+    ],
+    "notes": "All claim components fall well within the 10th to 90th percentile ranges for similar incident type and severity. Amounts are plausible.",
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0381"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4572,
+   "cached_calls": 0,
+   "seconds": 10.47,
+   "error": null
+  },
+  {
+   "t": 1795865844.847,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Low fraud score of 0.134 (band: low)",
+     "Zero red flags reported by Intake",
+     "Established policy tenure of 47 months / 4,025 days"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.134, categorizing the claim in the 'low' band (uncertain band: [0.24, 0.8], decision threshold: 0.599).",
+     "No red flags were forwarded by Intake.",
+     "Policy was bound on 2003-12-31 (4,025 days prior to incident on 2015-01-07)."
+    ],
+    "fraud_score": 0.134,
+    "confidence": "high",
+    "risk_level": "low",
+    "verdict": "ok",
+    "notes": "The classifier returned a low risk score (0.134) with no red flags from intake, allowing commitment without additional tool inquiries per evidence policy."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0381"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4695,
+   "cached_calls": 0,
+   "seconds": 11.9,
+   "error": null
+  },
+  {
+   "t": 1795865856.585,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "Vehicle claim of $45,760 is within the actual cash value cap of $84,050 (LIM-2).",
+     "Injury claim of $11,440 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total exposure of $62,920 is within liability limits of $500,000 per person / $1,000,000 per accident (LIM-4, LIM-5).",
+     "$500 policy deductible applies under LIM-1, resulting in a payable amount of $62,420.",
+     "Injury claim of $11,440 is under the $15,000 threshold under DOC-3 that mandates a police report, so unknown police report availability does not withhold payment.",
+     "Claim was filed 20 days after the incident, within the timely filing guidelines."
+    ],
+    "payable_amount": 62420,
+    "notes": "Claim is fully covered, within policy limits, and meets all documentation requirements.",
+    "verdict": "ok",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0381"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party bodily injury property damage documentation required police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property damage documentation proof required claim"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11652,
+   "cached_calls": 0,
+   "seconds": 23.63,
+   "error": null
+  },
+  {
+   "t": 1795865856.587,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865865.945,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0381 is fully covered under the policy terms and meets all documentation standards. The claimed damages totaling $62,920 ($45,760 vehicle, $11,440 injury, and $5,720 property) fall well within the applicable coverage limits under LIM-2, LIM-3, and LIM-4/LIM-5. A police report is not required because the injury amount does not exceed the $15,000 threshold outlined in DOC-3. All line items align with benchmark cost ranges for a single-vehicle collision with minor damage, and the fraud risk assessment is low with a score of 0.134. After applying the $500 deductible under LIM-1, the payable amount is $62,420.",
+    "rework_agent": "none",
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Claim amounts totaling $62,920 are fully covered and within policy limits under LIM-2, LIM-3, LIM-4, and LIM-5.",
+     "Documentation is complete; a police report is not required under DOC-3 because the injury claim ($11,440) is under the $15,000 threshold.",
+     "Damage amounts across all categories align with benchmark ranges for minor single-vehicle collisions.",
+     "Fraud risk is low (score 0.134) with no red flags and long-standing policy tenure."
+    ],
+    "escalation_reason": "",
+    "decision": "approve",
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3272,
+   "cached_calls": 0,
+   "seconds": 9.35,
+   "error": null
+  },
+  {
+   "t": 1795865865.945,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865865.946,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

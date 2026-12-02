@@ -1,0 +1,73 @@
+{
+  "model": "logistic_regression",
+  "params": {
+    "model__C": 1.0
+  },
+  "threshold": 0.599,
+  "uncertain_band": {
+    "low": 0.24,
+    "high": 0.8
+  },
+  "categorical_features": [
+    "policy_csl",
+    "insured_sex",
+    "insured_education_level",
+    "insured_hobbies",
+    "insured_relationship",
+    "incident_type",
+    "collision_type",
+    "incident_severity",
+    "authorities_contacted",
+    "property_damage",
+    "police_report_available"
+  ],
+  "numeric_features": [
+    "months_as_customer",
+    "age",
+    "policy_deductable",
+    "policy_annual_premium",
+    "umbrella_limit",
+    "capital-gains",
+    "capital-loss",
+    "incident_hour_of_the_day",
+    "number_of_vehicles_involved",
+    "bodily_injuries",
+    "witnesses",
+    "total_claim_amount",
+    "injury_claim",
+    "property_claim",
+    "vehicle_claim",
+    "auto_year",
+    "claim_to_premium_ratio",
+    "days_policy_to_incident",
+    "injury_share"
+  ],
+  "excluded_columns": [
+    "claim_id",
+    "fraud_reported",
+    "policy_bind_date",
+    "incident_date",
+    "filed_date",
+    "days_incident_to_filed",
+    "auto_model",
+    "auto_make",
+    "incident_city",
+    "insured_occupation",
+    "incident_state",
+    "policy_state"
+  ],
+  "val_metrics": {
+    "logistic_regression": {
+      "precision": 0.8,
+      "recall": 0.865,
+      "f1": 0.831,
+      "pr_auc": 0.742
+    },
+    "xgboost": {
+      "precision": 0.694,
+      "recall": 0.919,
+      "f1": 0.791,
+      "pr_auc": 0.651
+    }
+  }
+}

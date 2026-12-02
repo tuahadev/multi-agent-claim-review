@@ -1,0 +1,358 @@
+{
+ "claim_id": "C0322",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 23.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 12,
+  "tokens": 13451,
+  "cached_calls": 8,
+  "tool_calls": 7,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0322 arises from a single-vehicle collision involving a 2012 BMW 3 Series, with all policy requirements and documentation fully verified. The claim was reported within 20 days of the incident, satisfying the 30-day reporting window under DOC-1, and an official police report with two witnesses is on file per DOC-3. All claimed amounts ($26,240 vehicle damage, $3,280 injury, and $3,280 property damage) fall well within policy limits (LIM-2, LIM-3, LIM-4, and LIM-5) and show no indication of inflation. The fraud screening model evaluated the claim at a very low risk score of 0.069, with zero red flags identified. Applying the $500 policy deductible under LIM-1, the claim is approved for a net payable amount of $32,300.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "status": "complete",
+   "summary": "Claim C0322 was filed on January 22, 2015, following a single-vehicle front collision on January 2, 2015, in Riverwood, WV. The insured claims a total of $32,800 ($26,240 vehicle damage, $3,280 injury claim, and $3,280 property claim) for a total loss to a 2012 BMW 3 Series. Police were contacted, a police report is on file, and two witnesses were noted at the scene.",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "classification": "expected",
+     "reason": "Third-party property damage status is unrecorded, which is common in single-vehicle collisions (35.7% of past claims) and independent of own property claim per policy DEF-2.",
+     "field": "property_damage"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claim components are well within plausible bounds and fall below the 10th percentile for similar incident types and severity, presenting no indications of inflation.",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation indicates any_above_range is false across all components for Single Vehicle Collision / Total Loss (92 reference claims).",
+     "Injury claim of $3,280 is below the 10th-90th percentile typical range ($4,716 to $14,988, median $7,290; -55.0% deviation).",
+     "Property claim of $3,280 is below the typical range ($4,741 to $14,082, median $7,040; -53.4% deviation).",
+     "Vehicle claim of $26,240 is below the typical range ($32,774 to $56,952, median $45,295; -42.1% deviation).",
+     "Total claim of $32,800 is below the typical range ($45,010 to $81,232, median $60,520; -45.8% deviation)."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "key_factors": [
+     "Fraud score 0.069 (low band, threshold 0.599)",
+     "Long policy tenure (266 months, 5505 days policy-to-incident)",
+     "Police report available with 2 witnesses"
+    ],
+    "evidence": [
+     "Fraud score is 0.069, placing it in the 'low' band well below the decision threshold of 0.599.",
+     "No red flags forwarded by Intake.",
+     "Per verdict rule: a score below the threshold with no corroboration is ok; band is low and no intake red flags are present."
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0322 shows very low fraud propensity based on the model score and clean intake profile.",
+    "fraud_score": 0.069,
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "policy": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 32300,
+    "notes": "Policy active since 1999 (COV-3 new-policy review period does not apply). Single-vehicle accident with 1 third-party injury (DEF-2) and all documentation in order.",
+    "evidence": [
+     "Claim filed within 20 days of incident, satisfying the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $26,240 is within the ACV limit of $84,050 without requiring independent appraisal (LIM-2).",
+     "Injury claim of $3,280 is within the medical payments sub-limit of $16,000 (LIM-3); police report is on file (DOC-3).",
+     "Total claim exposure of $32,800 is well within the 250/500 liability limit of $500,000 (LIM-4, LIM-5).",
+     "Policy deductible of $500 is applied, resulting in a net payable amount of $32,300 (LIM-1)."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ]
+   }
+  },
+  "supervisor": {
+   "decision": "approve",
+   "key_reasons": [
+    "Timely filing within 20 days and police report on file satisfy DOC-1 and DOC-3.",
+    "All damage components are within policy limits and benchmarks, with no inflation detected.",
+    "Fraud assessment is low risk (score 0.069) with long policy tenure (266 months).",
+    "Net payable amount is $32,300 after applying the $500 deductible (LIM-1)."
+   ],
+   "confidence": "high",
+   "rework_agent": "none",
+   "explanation": "Claim C0322 arises from a single-vehicle collision involving a 2012 BMW 3 Series, with all policy requirements and documentation fully verified. The claim was reported within 20 days of the incident, satisfying the 30-day reporting window under DOC-1, and an official police report with two witnesses is on file per DOC-3. All claimed amounts ($26,240 vehicle damage, $3,280 injury, and $3,280 property damage) fall well within policy limits (LIM-2, LIM-3, LIM-4, and LIM-5) and show no indication of inflation. The fraud screening model evaluated the claim at a very low risk score of 0.069, with zero red flags identified. Applying the $500 policy deductible under LIM-1, the claim is approved for a net payable amount of $32,300.",
+   "rework_reason": "",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879962.259,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "status": "complete",
+    "summary": "Claim C0322 was filed on January 22, 2015, following a single-vehicle front collision on January 2, 2015, in Riverwood, WV. The insured claims a total of $32,800 ($26,240 vehicle damage, $3,280 injury claim, and $3,280 property claim) for a total loss to a 2012 BMW 3 Series. Police were contacted, a police report is on file, and two witnesses were noted at the scene.",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "classification": "expected",
+      "reason": "Third-party property damage status is unrecorded, which is common in single-vehicle collisions (35.7% of past claims) and independent of own property claim per policy DEF-2.",
+      "field": "property_damage"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0322"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.16,
+   "error": null
+  },
+  {
+   "t": 1795879962.259,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879962.422,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claim components are well within plausible bounds and fall below the 10th percentile for similar incident types and severity, presenting no indications of inflation.",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation indicates any_above_range is false across all components for Single Vehicle Collision / Total Loss (92 reference claims).",
+     "Injury claim of $3,280 is below the 10th-90th percentile typical range ($4,716 to $14,988, median $7,290; -55.0% deviation).",
+     "Property claim of $3,280 is below the typical range ($4,741 to $14,082, median $7,040; -53.4% deviation).",
+     "Vehicle claim of $26,240 is below the typical range ($32,774 to $56,952, median $45,295; -42.1% deviation).",
+     "Total claim of $32,800 is below the typical range ($45,010 to $81,232, median $60,520; -45.8% deviation)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0322"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.15,
+   "error": null
+  },
+  {
+   "t": 1795879972.585,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Fraud score 0.069 (low band, threshold 0.599)",
+     "Long policy tenure (266 months, 5505 days policy-to-incident)",
+     "Police report available with 2 witnesses"
+    ],
+    "evidence": [
+     "Fraud score is 0.069, placing it in the 'low' band well below the decision threshold of 0.599.",
+     "No red flags forwarded by Intake.",
+     "Per verdict rule: a score below the threshold with no corroboration is ok; band is low and no intake red flags are present."
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0322 shows very low fraud propensity based on the model score and clean intake profile.",
+    "fraud_score": 0.069,
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0322"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4887,
+   "cached_calls": 0,
+   "seconds": 10.28,
+   "error": null
+  },
+  {
+   "t": 1795879972.714,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 32300,
+    "notes": "Policy active since 1999 (COV-3 new-policy review period does not apply). Single-vehicle accident with 1 third-party injury (DEF-2) and all documentation in order.",
+    "evidence": [
+     "Claim filed within 20 days of incident, satisfying the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $26,240 is within the ACV limit of $84,050 without requiring independent appraisal (LIM-2).",
+     "Injury claim of $3,280 is within the medical payments sub-limit of $16,000 (LIM-3); police report is on file (DOC-3).",
+     "Total claim exposure of $32,800 is well within the 250/500 liability limit of $500,000 (LIM-4, LIM-5).",
+     "Policy deductible of $500 is applied, resulting in a net payable amount of $32,300 (LIM-1)."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0322"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury medical records documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline days review rules total loss"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4614,
+   "cached_calls": 3,
+   "seconds": 10.35,
+   "error": null
+  },
+  {
+   "t": 1795879972.717,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879985.379,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "approve",
+    "key_reasons": [
+     "Timely filing within 20 days and police report on file satisfy DOC-1 and DOC-3.",
+     "All damage components are within policy limits and benchmarks, with no inflation detected.",
+     "Fraud assessment is low risk (score 0.069) with long policy tenure (266 months).",
+     "Net payable amount is $32,300 after applying the $500 deductible (LIM-1)."
+    ],
+    "confidence": "high",
+    "rework_agent": "none",
+    "explanation": "Claim C0322 arises from a single-vehicle collision involving a 2012 BMW 3 Series, with all policy requirements and documentation fully verified. The claim was reported within 20 days of the incident, satisfying the 30-day reporting window under DOC-1, and an official police report with two witnesses is on file per DOC-3. All claimed amounts ($26,240 vehicle damage, $3,280 injury, and $3,280 property damage) fall well within policy limits (LIM-2, LIM-3, LIM-4, and LIM-5) and show no indication of inflation. The fraud screening model evaluated the claim at a very low risk score of 0.069, with zero red flags identified. Applying the $500 policy deductible under LIM-1, the claim is approved for a net payable amount of $32,300.",
+    "rework_reason": "",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3950,
+   "cached_calls": 0,
+   "seconds": 12.66,
+   "error": null
+  },
+  {
+   "t": 1795879985.379,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879985.381,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

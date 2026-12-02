@@ -1,0 +1,427 @@
+{
+ "claim_id": "C0166",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 98.6,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 45466,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Under guideline DEC-1, this claim is recommended for investigation due to a high fraud risk assessment and significant narrative inconsistencies. The automated fraud model assigned a score of 0.904, well above the 0.599 review threshold, with the model's main drivers being the major damage severity, policy premium, and driver profile, alongside an 80% fraud rate among historically similar claims. In addition, the incident is recorded as a single-vehicle accident with only one vehicle involved, yet it is classified as a rear collision causing $45,360 in vehicle damage. While the policy terms and limits are met under LIM-1 through LIM-5 with a net calculated payable amount of $69,280, these mechanical and factual contradictions warrant field investigation and review of the available police report before settlement.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "field": "property_damage",
+     "reason": "Per policy DEF-2, property_damage reflects third-party property damage; an unknown status is common in single-vehicle collision claims (35.7% of historical single-vehicle collisions).",
+     "value": "unknown"
+    },
+    {
+     "value": "14",
+     "classification": "data_error",
+     "field": "months_as_customer",
+     "reason": "The recorded tenure of 14 months contradicts the policy bind date of 2002-07-22 (4,590 days or ~151 months prior to the incident), and would imply the 28-year-old insured bound the policy at age 15, indicating a recording error that does not impair coverage."
+    },
+    {
+     "reason": "A 'Rear Collision' is contradictory or highly unusual for a single-vehicle collision involving only one vehicle and resulting in major damage ($45,360).",
+     "field": "collision_type",
+     "value": "Rear Collision",
+     "classification": "red_flag"
+    }
+   ],
+   "summary": "Claim C0166 was filed by a 28-year-old insured for a single-vehicle collision occurring on 14 February 2015 in Riverwood, WV, resulting in major vehicle damage and 2 third-party bodily injuries. The insured is claiming $71,280 in total ($45,360 vehicle, $12,960 property, $12,960 injury) under a policy bound on 22 July 2002 with 250/500 limits and a $2,000 deductible. Authorities (Fire) were contacted, a police report is available, and one witness was present.",
+   "red_flags": [
+    "The collision is classified as a Single Vehicle Collision with only one vehicle involved, yet the collision type is recorded as a Rear Collision resulting in major damage.",
+    "The recorded customer tenure of 14 months conflicts with the policy bind date of 2002-07-22 (approximately 151 months prior), at which time the 28-year-old insured would have been around 15 years old."
+   ]
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "notes": "All claimed damage components fall within expected statistical boundaries for a single vehicle collision resulting in major damage.",
+    "evidence": [
+     "typical_range_deviation comparison against 91 Single Vehicle Collision / Major Damage claims shows all components are within the typical range (10th-90th percentile).",
+     "Total claim amount of $71,280 is within typical range ($45,540 - $92,730, median $64,200, +11.0% deviation).",
+     "Vehicle claim of $45,360 is within typical range ($32,550 - $66,570, median $48,440, -6.4% deviation).",
+     "Injury claim of $12,960 is within typical range ($4,650 - $14,940, median $8,080).",
+     "Property claim of $12,960 is within typical range ($5,160 - $17,180, median $8,960)."
+    ],
+    "verdict": "ok",
+    "inflated_components": []
+   },
+   "fraud": {
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "age: 28 (+0.355 SHAP)",
+     "policy_annual_premium: $1,587.96 (+0.301 SHAP)",
+     "Single vehicle recorded as rear collision with major damage",
+     "Policy bind date (2002-07-22) conflicts with 14 months tenure and age 28"
+    ],
+    "evidence": [
+     "Fraud score is 0.904, placing the claim in the high-risk band (decision threshold 0.599).",
+     "SHAP analysis indicates top risk-increasing factors: incident_severity = Major Damage (+2.547), age = 28 (+0.355), and policy_annual_premium = $1,587.96 (+0.301).",
+     "Historical analysis via find_similar_fraud_cases shows 4 of 5 (80%) most similar past cases were fraudulent (baseline is ~25%).",
+     "Intake red flag confirmed: Single Vehicle Collision with number_of_vehicles_involved = 1 is inconsistently recorded as a Rear Collision causing Major Damage ($45,360 vehicle claim, $71,280 total claim).",
+     "Intake red flag confirmed: Recorded customer tenure of 14 months conflicts with policy_bind_date of 2002-07-22 (4,590 days / ~151 months prior), when the 28-year-old insured was approximately 15 years old."
+    ],
+    "confidence": "high",
+    "risk_level": "high",
+    "fraud_score": 0.904,
+    "notes": "High fraud risk indicated by classifier (0.904) and 80% fraud rate among nearest profile matches. Combined with narrative inconsistencies regarding single-vehicle rear collision and policy inception history, formal investigation is warranted before payment."
+   },
+   "policy": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "notes": "Claim fits all policy terms and limits. Discrepancies noted in intake regarding collision classification and customer tenure vs. bind date fall outside policy limits/coverage terms and should be evaluated by other review roles.",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "evidence": [
+     "LIM-1: Deductible of $2,000 applies to total claimed amount of $71,280, leaving $69,280 payable.",
+     "LIM-2: Vehicle claim of $45,360 is within the vehicle ACV limit of $84,050; no independent appraisal required.",
+     "LIM-3: Injury claim of $12,960 is within the medical payments sub-limit of $16,000.",
+     "LIM-4/LIM-5: Total claim exposure of $71,280 is within the policy liability limit of $500,000 per accident (policy_csl 250/500).",
+     "DOC-3: Police report is available (police_report_available = YES); injury claim ($12,960) does not exceed the $15,000 threshold requiring mandatory police report submission anyway.",
+     "DEF-2: Third-party bodily injuries (2) and unknown third-party property damage describe the incident and do not restrict claim components."
+    ],
+    "payable_amount": 69280
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Fraud risk model score of 0.904 is in the high-risk band (threshold 0.599), with 80% of similar historical claims identified as fraudulent",
+    "Contradictory incident dynamics recording a single-vehicle accident as a rear collision causing $45,360 in major vehicle damage",
+    "Customer tenure of 14 months conflicts with policy bind date of 2002-07-22 (approximately 151 months prior)"
+   ],
+   "explanation": "Under guideline DEC-1, this claim is recommended for investigation due to a high fraud risk assessment and significant narrative inconsistencies. The automated fraud model assigned a score of 0.904, well above the 0.599 review threshold, with the model's main drivers being the major damage severity, policy premium, and driver profile, alongside an 80% fraud rate among historically similar claims. In addition, the incident is recorded as a single-vehicle accident with only one vehicle involved, yet it is classified as a rear collision causing $45,360 in vehicle damage. While the policy terms and limits are met under LIM-1 through LIM-5 with a net calculated payable amount of $69,280, these mechanical and factual contradictions warrant field investigation and review of the available police report before settlement.",
+   "confidence": "high",
+   "escalation_reason": "",
+   "rework_reason": "",
+   "decision": "investigate",
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795875955.79,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "field": "property_damage",
+      "reason": "Per policy DEF-2, property_damage reflects third-party property damage; an unknown status is common in single-vehicle collision claims (35.7% of historical single-vehicle collisions).",
+      "value": "unknown"
+     },
+     {
+      "value": "14",
+      "classification": "data_error",
+      "field": "months_as_customer",
+      "reason": "The recorded tenure of 14 months contradicts the policy bind date of 2002-07-22 (4,590 days or ~151 months prior to the incident), and would imply the 28-year-old insured bound the policy at age 15, indicating a recording error that does not impair coverage."
+     },
+     {
+      "reason": "A 'Rear Collision' is contradictory or highly unusual for a single-vehicle collision involving only one vehicle and resulting in major damage ($45,360).",
+      "field": "collision_type",
+      "value": "Rear Collision",
+      "classification": "red_flag"
+     }
+    ],
+    "summary": "Claim C0166 was filed by a 28-year-old insured for a single-vehicle collision occurring on 14 February 2015 in Riverwood, WV, resulting in major vehicle damage and 2 third-party bodily injuries. The insured is claiming $71,280 in total ($45,360 vehicle, $12,960 property, $12,960 injury) under a policy bound on 22 July 2002 with 250/500 limits and a $2,000 deductible. Authorities (Fire) were contacted, a police report is available, and one witness was present.",
+    "red_flags": [
+     "The collision is classified as a Single Vehicle Collision with only one vehicle involved, yet the collision type is recorded as a Rear Collision resulting in major damage.",
+     "The recorded customer tenure of 14 months conflicts with the policy bind date of 2002-07-22 (approximately 151 months prior), at which time the 28-year-old insured would have been around 15 years old."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0166"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13708,
+   "cached_calls": 0,
+   "seconds": 54.82,
+   "error": null
+  },
+  {
+   "t": 1795875955.79,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795875967.635,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "notes": "All claimed damage components fall within expected statistical boundaries for a single vehicle collision resulting in major damage.",
+    "evidence": [
+     "typical_range_deviation comparison against 91 Single Vehicle Collision / Major Damage claims shows all components are within the typical range (10th-90th percentile).",
+     "Total claim amount of $71,280 is within typical range ($45,540 - $92,730, median $64,200, +11.0% deviation).",
+     "Vehicle claim of $45,360 is within typical range ($32,550 - $66,570, median $48,440, -6.4% deviation).",
+     "Injury claim of $12,960 is within typical range ($4,650 - $14,940, median $8,080).",
+     "Property claim of $12,960 is within typical range ($5,160 - $17,180, median $8,960)."
+    ],
+    "verdict": "ok",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0166"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4839,
+   "cached_calls": 0,
+   "seconds": 11.84,
+   "error": null
+  },
+  {
+   "t": 1795875987.216,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "age: 28 (+0.355 SHAP)",
+     "policy_annual_premium: $1,587.96 (+0.301 SHAP)",
+     "Single vehicle recorded as rear collision with major damage",
+     "Policy bind date (2002-07-22) conflicts with 14 months tenure and age 28"
+    ],
+    "evidence": [
+     "Fraud score is 0.904, placing the claim in the high-risk band (decision threshold 0.599).",
+     "SHAP analysis indicates top risk-increasing factors: incident_severity = Major Damage (+2.547), age = 28 (+0.355), and policy_annual_premium = $1,587.96 (+0.301).",
+     "Historical analysis via find_similar_fraud_cases shows 4 of 5 (80%) most similar past cases were fraudulent (baseline is ~25%).",
+     "Intake red flag confirmed: Single Vehicle Collision with number_of_vehicles_involved = 1 is inconsistently recorded as a Rear Collision causing Major Damage ($45,360 vehicle claim, $71,280 total claim).",
+     "Intake red flag confirmed: Recorded customer tenure of 14 months conflicts with policy_bind_date of 2002-07-22 (4,590 days / ~151 months prior), when the 28-year-old insured was approximately 15 years old."
+    ],
+    "confidence": "high",
+    "risk_level": "high",
+    "fraud_score": 0.904,
+    "notes": "High fraud risk indicated by classifier (0.904) and 80% fraud rate among nearest profile matches. Combined with narrative inconsistencies regarding single-vehicle rear collision and policy inception history, formal investigation is warranted before payment."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0166"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0166"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0166",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10232,
+   "cached_calls": 0,
+   "seconds": 31.42,
+   "error": null
+  },
+  {
+   "t": 1795875981.188,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "documentation_required": [],
+    "notes": "Claim fits all policy terms and limits. Discrepancies noted in intake regarding collision classification and customer tenure vs. bind date fall outside policy limits/coverage terms and should be evaluated by other review roles.",
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "evidence": [
+     "LIM-1: Deductible of $2,000 applies to total claimed amount of $71,280, leaving $69,280 payable.",
+     "LIM-2: Vehicle claim of $45,360 is within the vehicle ACV limit of $84,050; no independent appraisal required.",
+     "LIM-3: Injury claim of $12,960 is within the medical payments sub-limit of $16,000.",
+     "LIM-4/LIM-5: Total claim exposure of $71,280 is within the policy liability limit of $500,000 per accident (policy_csl 250/500).",
+     "DOC-3: Police report is available (police_report_available = YES); injury claim ($12,960) does not exceed the $15,000 threshold requiring mandatory police report submission anyway.",
+     "DEF-2: Third-party bodily injuries (2) and unknown third-party property damage describe the incident and do not restrict claim components."
+    ],
+    "payable_amount": 69280
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0166"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required bodily injury third party property damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation police report appraisal review single vehicle"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12528,
+   "cached_calls": 0,
+   "seconds": 25.39,
+   "error": null
+  },
+  {
+   "t": 1795875987.218,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795875999.554,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Fraud risk model score of 0.904 is in the high-risk band (threshold 0.599), with 80% of similar historical claims identified as fraudulent",
+     "Contradictory incident dynamics recording a single-vehicle accident as a rear collision causing $45,360 in major vehicle damage",
+     "Customer tenure of 14 months conflicts with policy bind date of 2002-07-22 (approximately 151 months prior)"
+    ],
+    "explanation": "Under guideline DEC-1, this claim is recommended for investigation due to a high fraud risk assessment and significant narrative inconsistencies. The automated fraud model assigned a score of 0.904, well above the 0.599 review threshold, with the model's main drivers being the major damage severity, policy premium, and driver profile, alongside an 80% fraud rate among historically similar claims. In addition, the incident is recorded as a single-vehicle accident with only one vehicle involved, yet it is classified as a rear collision causing $45,360 in vehicle damage. While the policy terms and limits are met under LIM-1 through LIM-5 with a net calculated payable amount of $69,280, these mechanical and factual contradictions warrant field investigation and review of the available police report before settlement.",
+    "confidence": "high",
+    "escalation_reason": "",
+    "rework_reason": "",
+    "decision": "investigate",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4159,
+   "cached_calls": 0,
+   "seconds": 12.33,
+   "error": null
+  },
+  {
+   "t": 1795875999.554,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795875999.555,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

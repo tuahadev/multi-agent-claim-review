@@ -1,0 +1,627 @@
+{
+ "claim_id": "C0919",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 162.3,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 20,
+  "tokens": 74048,
+  "cached_calls": 0,
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0919 involves a total claim of $76,010 arising from a three-vehicle collision involving a 1995 Dodge RAM. Under policy rule LIM-2, the claimed vehicle damage of $55,280 exceeds the vehicle's actual cash value cap of $41,990 by 31.6%, triggering a mandatory requirement for an independent damage appraisal. Furthermore, the statistical fraud model assigned a score of 0.87, placing the claim in the high-risk category. In accordance with policy rule DEC-1, this claim should be investigated to secure the independent damage appraisal and verify the vehicle's valuation before any payout is finalized.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "reason": "Per reference data for Multi-vehicle Collision claims, 'unknown' is routine (35.7% share). Furthermore, under policy rule DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (and DOC-2 for theft); here the injury claim is $13,820, so no policy documentation requirement is breached.",
+     "classification": "expected",
+     "value": "unknown"
+    }
+   ],
+   "summary": "Claim C0919 was filed on 2015-02-23 for a multi-vehicle rear collision involving 3 vehicles that occurred on 2015-02-08 in Hillsdale, NY. The incident resulted in reported minor damage, 1 third-party bodily injury, and third-party property damage, with police contacted at the scene. The insured claims a total of $76,010 ($13,820 injury, $6,910 property, and $55,280 vehicle) under an Illinois auto policy bound on 1994-04-01.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "Incident categorized as Multi-vehicle Collision with Minor Damage; compared against 89 reference claims in typical_range_deviation.",
+     "Injury claim of $13,820 falls within typical range ($4,820 to $14,484; median $8,340).",
+     "Property claim of $6,910 falls within typical range ($4,386 to $13,520; median $7,850).",
+     "Vehicle claim of $55,280 falls within typical range ($28,084 to $59,678; median $44,720).",
+     "Total claim amount of $76,010 falls within typical range ($39,504 to $84,604; median $63,300).",
+     "Benchmarking via find_similar_claims shows past similar multi-vehicle minor damage claims reaching up to $13,160 in injury (C0304) and $46,060 in vehicle damage (C0304)."
+    ],
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations and benchmarked against similar claims. All components fall within the historical 10th-90th percentile range for multi-vehicle collisions with minor damage, so the amounts remain plausible from a damage standpoint. Held compatible with Policy Agent (who flagged contractual ACV cap and mandatory appraisal under LIM-2) and Fraud Agent (who flagged statistical model risk score of 0.87), as their findings address policy coverage limits and fraud indicators rather than physical damage plausibility benchmarks.",
+    "challenge_response": "held_compatible"
+   },
+   "fraud": {
+    "key_factors": [
+     "insured_hobbies = chess (SHAP +3.792)",
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "fraud_score = 0.87 (high risk band)"
+    ],
+    "verdict": "concern",
+    "confidence": "medium",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.87, above the decision threshold of 0.599, placing the claim in the 'high' risk band (uncertain band is 0.24 to 0.8).",
+     "explain_fraud_score shows the dominant factor elevating the score is insured_hobbies = chess (SHAP +3.792).",
+     "Factors reducing fraud risk in explain_fraud_score include incident_severity = Minor Damage (SHAP -1.059), insured_relationship = own-child (SHAP -0.329), number_of_vehicles_involved = 3 (SHAP -0.322), and witnesses = 0 (SHAP -0.296).",
+     "Total claim amount is $76,010 ($55,280 vehicle, $13,820 injury, $6,910 property) for a 1995 Dodge RAM under a policy bound on 1994-04-01 with 188 months as customer; under DEF-2, third-party bodily_injuries = 1 and property_damage = YES."
+    ],
+    "fraud_score": 0.87,
+    "notes": "Re-checked fraud score and SHAP explanation in light of the Damage Agent's 'ok' verdict. Held compatible: the Damage Agent assessed the plausibility of claim amounts (finding all amounts within typical percentile brackets), whereas Fraud Agent assesses likelihood of fraud based on classifier indicators. While the score of 0.87 falls in the high band, the elevation is driven primarily by demographic/hobby features rather than physical evidence of fabrication. Given the ~20% false positive rate of the classifier and typical claim amounts, the evidence is not overwhelming enough for outright rejection, maintaining verdict at concern for targeted review.",
+    "risk_level": "high"
+   },
+   "policy": {
+    "payable_amount": 61720,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "evidence": [
+     "Vehicle claim of $55,280 exceeds the vehicle actual cash value (ACV) cap of $41,990 by $13,290 under rule LIM-2.",
+     "Vehicle claim exceeds ACV by more than 25% (31.6%), requiring referral for an independent damage appraisal under rule LIM-2.",
+     "Policy deductible of $1,000 applies under rule LIM-1, resulting in a net payable amount of $61,720.",
+     "Injury claim of $13,820 is within the medical payments sub-limit of $16,000 under rule LIM-3.",
+     "Total claim exposure of $76,010 is within the policy liability limits of $250,000/$500,000 under rules LIM-4/LIM-5."
+    ],
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked check_limits for claim C0919. While the Damage Agent evaluated peer claim typicality and found the claim amounts plausible, the Policy Agent assessment focuses on policy limits. The vehicle claim of $55,280 exceeds the 1995 Dodge RAM's ACV cap of $41,990 by 31.6%, capping payable vehicle damages and mandating an independent damage appraisal under rule LIM-2. Both findings are compatible as they evaluate distinct aspects (damage distribution vs. contractual policy caps).",
+    "confidence": "high",
+    "verdict": "concern",
+    "documentation_required": [
+     "Independent damage appraisal report"
+    ]
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "rework_reason": "",
+   "confidence": "high",
+   "explanation": "Claim C0919 involves a total claim of $76,010 arising from a three-vehicle collision involving a 1995 Dodge RAM. Under policy rule LIM-2, the claimed vehicle damage of $55,280 exceeds the vehicle's actual cash value cap of $41,990 by 31.6%, triggering a mandatory requirement for an independent damage appraisal. Furthermore, the statistical fraud model assigned a score of 0.87, placing the claim in the high-risk category. In accordance with policy rule DEC-1, this claim should be investigated to secure the independent damage appraisal and verify the vehicle's valuation before any payout is finalized.",
+   "key_reasons": [
+    "Vehicle claim of $55,280 exceeds the actual cash value cap of $41,990 by 31.6%, triggering a mandatory independent damage appraisal under rule LIM-2.",
+    "Fraud model score of 0.87 places the claim in the high-risk band, requiring further validation under rule DEC-1.",
+    "Missing required documentation: independent damage appraisal report must be completed prior to claim settlement."
+   ],
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "decision": "investigate"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "verdicts_after": {
+     "policy": "concern",
+     "damage": "ok"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795871343.293,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "reason": "Per reference data for Multi-vehicle Collision claims, 'unknown' is routine (35.7% share). Furthermore, under policy rule DOC-3, a police report is only mandatory for injury claims exceeding $15,000 (and DOC-2 for theft); here the injury claim is $13,820, so no policy documentation requirement is breached.",
+      "classification": "expected",
+      "value": "unknown"
+     }
+    ],
+    "summary": "Claim C0919 was filed on 2015-02-23 for a multi-vehicle rear collision involving 3 vehicles that occurred on 2015-02-08 in Hillsdale, NY. The incident resulted in reported minor damage, 1 third-party bodily injury, and third-party property damage, with police contacted at the scene. The insured claims a total of $76,010 ($13,820 injury, $6,910 property, and $55,280 vehicle) under an Illinois auto policy bound on 1994-04-01.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 11493,
+   "cached_calls": 0,
+   "seconds": 49.13,
+   "error": null
+  },
+  {
+   "t": 1795871343.293,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795871363.193,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claim components for C0919 fall within the typical 10th-90th percentile range for multi-vehicle collisions with minor damage. Amounts are plausible.",
+    "evidence": [
+     "Incident categorized as Multi-vehicle Collision with Minor Damage; compared against 89 reference claims.",
+     "Injury claim of $13,820 is within typical range ($4,820 to $14,484; median $8,340).",
+     "Property claim of $6,910 is within typical range ($4,386 to $13,520; median $7,850).",
+     "Vehicle claim of $55,280 is within typical range ($28,084 to $59,678; median $44,720).",
+     "Total claim amount of $76,010 is within typical range ($39,504 to $84,604; median $63,300)."
+    ],
+    "confidence": "high",
+    "inflated_components": [],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5361,
+   "cached_calls": 0,
+   "seconds": 19.9,
+   "error": null
+  },
+  {
+   "t": 1795871370.127,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "high",
+    "notes": "The fraud classifier assigns a high risk score of 0.87. However, because the elevated score is heavily driven by insured hobby rather than clear physical evidence of fraud, and roughly 1 in 5 flagged claims is non-fraudulent, the claim warrants investigation rather than outright rejection.",
+    "verdict": "concern",
+    "fraud_score": 0.87,
+    "key_factors": [
+     "High fraud score of 0.87 (decision threshold 0.599)",
+     "insured_hobbies = chess (SHAP +3.792)",
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "High vehicle claim ($55,280) on a 1995 Dodge RAM with Minor Damage severity"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.87, placing the claim in the 'high' risk band above the decision threshold of 0.599.",
+     "explain_fraud_score identified insured_hobbies = chess as the primary factor increasing fraud risk (SHAP +3.792).",
+     "Several factors reduced fraud risk in SHAP analysis: incident_severity = Minor Damage (SHAP -1.059), insured_relationship = own-child (SHAP -0.329), number_of_vehicles_involved = 3 (SHAP -0.322), and witnesses = 0 (SHAP -0.296).",
+     "Claim amount totals $76,010 ($55,280 vehicle claim, $13,820 injury claim, $6,910 property claim) for a 1995 Dodge RAM under a policy bound on 1994-04-01 with incident severity reported as Minor Damage."
+    ],
+    "confidence": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8891,
+   "cached_calls": 0,
+   "seconds": 26.82,
+   "error": null
+  },
+  {
+   "t": 1795871363.672,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Vehicle claim of $55,280 exceeds the actual cash value (ACV) cap of $41,990 by $13,290 under rule LIM-2.",
+     "The vehicle claim exceeds ACV by more than 25% (31.6%), requiring referral for an independent damage appraisal under rule LIM-2.",
+     "Deductible of $1,000 applies under rule LIM-1, yielding a payable amount of $61,720.",
+     "Injury claim of $13,820 is within the $16,000 medical payments sub-limit (LIM-3) and does not exceed the $15,000 threshold requiring a police report under rule DOC-3.",
+     "Total exposure of $76,010 is within policy liability limits of $250,000/$500,000 under rules LIM-4/LIM-5."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-3"
+    ],
+    "payable_amount": 61720,
+    "verdict": "concern",
+    "documentation_required": [
+     "Independent damage appraisal"
+    ],
+    "notes": "Vehicle repair/replacement claim exceeds vehicle ACV and triggers mandatory independent appraisal under LIM-2. Payable amount after ACV cap and deductible is $61,720.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation multi-vehicle third-party bodily injury police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "independent appraisal vehicle claim exceeds ACV"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9136,
+   "cached_calls": 0,
+   "seconds": 20.36,
+   "error": null
+  },
+  {
+   "t": 1795871370.129,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795871383.006,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "payable_amount": 61720,
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "evidence": [
+     "Vehicle claim of $55,280 exceeds the vehicle actual cash value (ACV) cap of $41,990 by $13,290 under rule LIM-2.",
+     "Vehicle claim exceeds ACV by more than 25% (31.6%), requiring referral for an independent damage appraisal under rule LIM-2.",
+     "Policy deductible of $1,000 applies under rule LIM-1, resulting in a net payable amount of $61,720.",
+     "Injury claim of $13,820 is within the medical payments sub-limit of $16,000 under rule LIM-3.",
+     "Total claim exposure of $76,010 is within the policy liability limits of $250,000/$500,000 under rules LIM-4/LIM-5."
+    ],
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked check_limits for claim C0919. While the Damage Agent evaluated peer claim typicality and found the claim amounts plausible, the Policy Agent assessment focuses on policy limits. The vehicle claim of $55,280 exceeds the 1995 Dodge RAM's ACV cap of $41,990 by 31.6%, capping payable vehicle damages and mandating an independent damage appraisal under rule LIM-2. Both findings are compatible as they evaluate distinct aspects (damage distribution vs. contractual policy caps).",
+    "confidence": "high",
+    "verdict": "concern",
+    "documentation_required": [
+     "Independent damage appraisal report"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 7103,
+   "cached_calls": 0,
+   "seconds": 12.87,
+   "error": null
+  },
+  {
+   "t": 1795871419.423,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Incident categorized as Multi-vehicle Collision with Minor Damage; compared against 89 reference claims in typical_range_deviation.",
+     "Injury claim of $13,820 falls within typical range ($4,820 to $14,484; median $8,340).",
+     "Property claim of $6,910 falls within typical range ($4,386 to $13,520; median $7,850).",
+     "Vehicle claim of $55,280 falls within typical range ($28,084 to $59,678; median $44,720).",
+     "Total claim amount of $76,010 falls within typical range ($39,504 to $84,604; median $63,300).",
+     "Benchmarking via find_similar_claims shows past similar multi-vehicle minor damage claims reaching up to $13,160 in injury (C0304) and $46,060 in vehicle damage (C0304)."
+    ],
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations and benchmarked against similar claims. All components fall within the historical 10th-90th percentile range for multi-vehicle collisions with minor damage, so the amounts remain plausible from a damage standpoint. Held compatible with Policy Agent (who flagged contractual ACV cap and mandatory appraisal under LIM-2) and Fraud Agent (who flagged statistical model risk score of 0.87), as their findings address policy coverage limits and fraud indicators rather than physical damage plausibility benchmarks.",
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 16321,
+   "cached_calls": 0,
+   "seconds": 36.41,
+   "error": null
+  },
+  {
+   "t": 1795871445.623,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "insured_hobbies = chess (SHAP +3.792)",
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "fraud_score = 0.87 (high risk band)"
+    ],
+    "verdict": "concern",
+    "confidence": "medium",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.87, above the decision threshold of 0.599, placing the claim in the 'high' risk band (uncertain band is 0.24 to 0.8).",
+     "explain_fraud_score shows the dominant factor elevating the score is insured_hobbies = chess (SHAP +3.792).",
+     "Factors reducing fraud risk in explain_fraud_score include incident_severity = Minor Damage (SHAP -1.059), insured_relationship = own-child (SHAP -0.329), number_of_vehicles_involved = 3 (SHAP -0.322), and witnesses = 0 (SHAP -0.296).",
+     "Total claim amount is $76,010 ($55,280 vehicle, $13,820 injury, $6,910 property) for a 1995 Dodge RAM under a policy bound on 1994-04-01 with 188 months as customer; under DEF-2, third-party bodily_injuries = 1 and property_damage = YES."
+    ],
+    "fraud_score": 0.87,
+    "notes": "Re-checked fraud score and SHAP explanation in light of the Damage Agent's 'ok' verdict. Held compatible: the Damage Agent assessed the plausibility of claim amounts (finding all amounts within typical percentile brackets), whereas Fraud Agent assesses likelihood of fraud based on classifier indicators. While the score of 0.87 falls in the high band, the elevation is driven primarily by demographic/hobby features rather than physical evidence of fabrication. Given the ~20% false positive rate of the classifier and typical claim amounts, the evidence is not overwhelming enough for outright rejection, maintaining verdict at concern for targeted review.",
+    "risk_level": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0919"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0919",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 11657,
+   "cached_calls": 0,
+   "seconds": 26.2,
+   "error": null
+  },
+  {
+   "t": 1795871445.623,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "verdicts_after": {
+      "policy": "concern",
+      "damage": "ok"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795871445.625,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795871456.463,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "rework_reason": "",
+    "confidence": "high",
+    "explanation": "Claim C0919 involves a total claim of $76,010 arising from a three-vehicle collision involving a 1995 Dodge RAM. Under policy rule LIM-2, the claimed vehicle damage of $55,280 exceeds the vehicle's actual cash value cap of $41,990 by 31.6%, triggering a mandatory requirement for an independent damage appraisal. Furthermore, the statistical fraud model assigned a score of 0.87, placing the claim in the high-risk category. In accordance with policy rule DEC-1, this claim should be investigated to secure the independent damage appraisal and verify the vehicle's valuation before any payout is finalized.",
+    "key_reasons": [
+     "Vehicle claim of $55,280 exceeds the actual cash value cap of $41,990 by 31.6%, triggering a mandatory independent damage appraisal under rule LIM-2.",
+     "Fraud model score of 0.87 places the claim in the high-risk band, requiring further validation under rule DEC-1.",
+     "Missing required documentation: independent damage appraisal report must be completed prior to claim settlement."
+    ],
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4086,
+   "cached_calls": 0,
+   "seconds": 10.83,
+   "error": null
+  },
+  {
+   "t": 1795871456.463,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795871456.464,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

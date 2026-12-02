@@ -1,0 +1,394 @@
+{
+ "claim_id": "C0938",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 34.1,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 16825,
+  "cached_calls": 9,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "The insured filed a claim totaling $68,240 following a single-vehicle collision resulting in major front damage on 16 January 2015. While the incident is covered under collision coverage (COV-2) and damage amounts align with historical peer benchmarks, the Fraud specialist returned a verdict of concern. The automated fraud risk score reached 0.847, substantially exceeding the 0.599 decision threshold. The fraud model's main reasons were the major incident severity, an umbrella policy limit of $6,000,000, and a high claim-to-premium ratio of 64.69. In accordance with policy rule DEC-1, any claim where the fraud verdict is concern must be referred for an adjuster investigation prior to settlement.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0938 was filed on 2015-02-03 by a 31-year-old insured following a single-vehicle front collision on 2015-01-16 in Northbrook, NY. The collision resulted in major vehicle damage, with no third-party bodily injuries or third-party property damage reported. The total claim of $68,240 comprises $59,710 for vehicle damage, $8,530 for injuries, and $0 for property damage under a 250/500 policy with a $500 deductible.",
+   "status": "complete",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "value": "unknown",
+     "classification": "expected",
+     "field": "property_damage",
+     "reason": "Per DEF-2, property_damage applies only to third-party property damage; 'unknown' is common in single-vehicle collisions (35.7% of past claims) and no third-party property damage was claimed ($0)."
+    },
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "police_report_available",
+     "reason": "Per DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or injury claims exceeding $15,000; this claim is a single-vehicle collision with an injury claim of $8,530, and 'unknown' occurs in 35.0% of single-vehicle collisions."
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and align well with historical benchmarks for Single Vehicle Collision with Major Damage.",
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation benchmark against 91 Single Vehicle Collision / Major Damage claims shows all claimed components within or below typical ranges (any_above_range: false).",
+     "Injury claim of $8,530 is within typical range ($4,650 to $14,940, median $8,080; +5.6% deviation).",
+     "Vehicle claim of $59,710 is within typical range ($32,550 to $66,570, median $48,440; +23.3% deviation).",
+     "Total claim amount of $68,240 is within typical range ($45,540 to $92,730, median $64,200; +6.3% deviation).",
+     "Property claim is $0 (below typical range of $5,160 to $17,180)."
+    ]
+   },
+   "fraud": {
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "umbrella_limit = 6000000 (+0.508 SHAP)",
+     "claim_to_premium_ratio = 64.69 (+0.403 SHAP)",
+     "insured_education_level = PhD (+0.390 SHAP)",
+     "insured_hobbies = exercise (-0.690 SHAP)"
+    ],
+    "fraud_score": 0.847,
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Claim C0938 received a fraud score of 0.847 (high band, threshold 0.599). Intake reported no initial red flags, but the high score driven by major damage severity, claim-to-premium ratio, and policy parameters warrants a concern verdict for further claims investigation.",
+    "risk_level": "high",
+    "evidence": [
+     "score_fraud returned score 0.847 in the 'high' band, exceeding the decision threshold of 0.599.",
+     "Per Verdict Rule: 'concern: the score is at or above the decision threshold' (0.847 >= 0.599).",
+     "SHAP explanation shows top risk-increasing factors: incident_severity = 'Major Damage' (+2.547 SHAP), umbrella_limit = 6,000,000 (+0.508 SHAP), claim_to_premium_ratio = 64.69 (+0.403 SHAP), and insured_education_level = 'PhD' (+0.390 SHAP).",
+     "Top risk-mitigating factor: insured_hobbies = 'exercise' (-0.690 SHAP)."
+    ]
+   },
+   "policy": {
+    "notes": "All claim components fit within policy coverage, filing timelines, and limit thresholds without requiring additional documentation.",
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under Collision coverage (COV-2).",
+     "Claim filed 18 days after the incident date (2015-01-16 to 2015-02-03), meeting the 30-day reporting requirement (DOC-1).",
+     "Vehicle claim of $59,710 is within the actual cash value limit of $87,552, requiring no independent appraisal (LIM-2).",
+     "Injury claim of $8,530 is within the medical payments sub-limit of $16,000 (LIM-3); because it does not exceed $15,000, a police report is not mandatory (DOC-3).",
+     "Deductible of $500 is applied (LIM-1), leaving a net payable amount of $67,740 (LIM-4/LIM-5 limits not exceeded)."
+    ],
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "payable_amount": 67740,
+    "verdict": "ok"
+   }
+  },
+  "supervisor": {
+   "decision": "investigate",
+   "confidence": "high",
+   "explanation": "The insured filed a claim totaling $68,240 following a single-vehicle collision resulting in major front damage on 16 January 2015. While the incident is covered under collision coverage (COV-2) and damage amounts align with historical peer benchmarks, the Fraud specialist returned a verdict of concern. The automated fraud risk score reached 0.847, substantially exceeding the 0.599 decision threshold. The fraud model's main reasons were the major incident severity, an umbrella policy limit of $6,000,000, and a high claim-to-premium ratio of 64.69. In accordance with policy rule DEC-1, any claim where the fraud verdict is concern must be referred for an adjuster investigation prior to settlement.",
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "key_reasons": [
+    "The Fraud specialist assigned a verdict of concern based on a high fraud risk score of 0.847, which exceeds the threshold of 0.599.",
+    "Key factors driving the elevated fraud score include major damage severity, an umbrella limit of $6,000,000, and a claim-to-premium ratio of 64.69.",
+    "Per rule DEC-1, an investigation is mandatory when the Fraud agent issues a concern verdict."
+   ],
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879264.652,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0938 was filed on 2015-02-03 by a 31-year-old insured following a single-vehicle front collision on 2015-01-16 in Northbrook, NY. The collision resulted in major vehicle damage, with no third-party bodily injuries or third-party property damage reported. The total claim of $68,240 comprises $59,710 for vehicle damage, $8,530 for injuries, and $0 for property damage under a 250/500 policy with a $500 deductible.",
+    "status": "complete",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "value": "unknown",
+      "classification": "expected",
+      "field": "property_damage",
+      "reason": "Per DEF-2, property_damage applies only to third-party property damage; 'unknown' is common in single-vehicle collisions (35.7% of past claims) and no third-party property damage was claimed ($0)."
+     },
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "police_report_available",
+      "reason": "Per DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or injury claims exceeding $15,000; this claim is a single-vehicle collision with an injury claim of $8,530, and 'unknown' occurs in 35.0% of single-vehicle collisions."
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0938"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.25,
+   "error": null
+  },
+  {
+   "t": 1795879264.652,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879264.976,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "inflated_components": [],
+    "notes": "All claimed amounts are plausible and align well with historical benchmarks for Single Vehicle Collision with Major Damage.",
+    "verdict": "ok",
+    "evidence": [
+     "typical_range_deviation benchmark against 91 Single Vehicle Collision / Major Damage claims shows all claimed components within or below typical ranges (any_above_range: false).",
+     "Injury claim of $8,530 is within typical range ($4,650 to $14,940, median $8,080; +5.6% deviation).",
+     "Vehicle claim of $59,710 is within typical range ($32,550 to $66,570, median $48,440; +23.3% deviation).",
+     "Total claim amount of $68,240 is within typical range ($45,540 to $92,730, median $64,200; +6.3% deviation).",
+     "Property claim is $0 (below typical range of $5,160 to $17,180)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0938"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.26,
+   "error": null
+  },
+  {
+   "t": 1795879284.326,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "umbrella_limit = 6000000 (+0.508 SHAP)",
+     "claim_to_premium_ratio = 64.69 (+0.403 SHAP)",
+     "insured_education_level = PhD (+0.390 SHAP)",
+     "insured_hobbies = exercise (-0.690 SHAP)"
+    ],
+    "fraud_score": 0.847,
+    "verdict": "concern",
+    "confidence": "high",
+    "notes": "Claim C0938 received a fraud score of 0.847 (high band, threshold 0.599). Intake reported no initial red flags, but the high score driven by major damage severity, claim-to-premium ratio, and policy parameters warrants a concern verdict for further claims investigation.",
+    "risk_level": "high",
+    "evidence": [
+     "score_fraud returned score 0.847 in the 'high' band, exceeding the decision threshold of 0.599.",
+     "Per Verdict Rule: 'concern: the score is at or above the decision threshold' (0.847 >= 0.599).",
+     "SHAP explanation shows top risk-increasing factors: incident_severity = 'Major Damage' (+2.547 SHAP), umbrella_limit = 6,000,000 (+0.508 SHAP), claim_to_premium_ratio = 64.69 (+0.403 SHAP), and insured_education_level = 'PhD' (+0.390 SHAP).",
+     "Top risk-mitigating factor: insured_hobbies = 'exercise' (-0.690 SHAP)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0938"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0938"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8245,
+   "cached_calls": 0,
+   "seconds": 19.54,
+   "error": null
+  },
+  {
+   "t": 1795879276.034,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claim components fit within policy coverage, filing timelines, and limit thresholds without requiring additional documentation.",
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under Collision coverage (COV-2).",
+     "Claim filed 18 days after the incident date (2015-01-16 to 2015-02-03), meeting the 30-day reporting requirement (DOC-1).",
+     "Vehicle claim of $59,710 is within the actual cash value limit of $87,552, requiring no independent appraisal (LIM-2).",
+     "Injury claim of $8,530 is within the medical payments sub-limit of $16,000 (LIM-3); because it does not exceed $15,000, a police report is not mandatory (DOC-3).",
+     "Deductible of $500 is applied (LIM-1), leaving a net payable amount of $67,740 (LIM-4/LIM-5 limits not exceeded)."
+    ],
+    "documentation_required": [],
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "payable_amount": 67740,
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0938"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report documentation required collision medical records"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "single vehicle collision documentation major damage filing deadline review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4330,
+   "cached_calls": 3,
+   "seconds": 11.09,
+   "error": null
+  },
+  {
+   "t": 1795879284.329,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795879298.467,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "decision": "investigate",
+    "confidence": "high",
+    "explanation": "The insured filed a claim totaling $68,240 following a single-vehicle collision resulting in major front damage on 16 January 2015. While the incident is covered under collision coverage (COV-2) and damage amounts align with historical peer benchmarks, the Fraud specialist returned a verdict of concern. The automated fraud risk score reached 0.847, substantially exceeding the 0.599 decision threshold. The fraud model's main reasons were the major incident severity, an umbrella policy limit of $6,000,000, and a high claim-to-premium ratio of 64.69. In accordance with policy rule DEC-1, any claim where the fraud verdict is concern must be referred for an adjuster investigation prior to settlement.",
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "key_reasons": [
+     "The Fraud specialist assigned a verdict of concern based on a high fraud risk score of 0.847, which exceeds the threshold of 0.599.",
+     "Key factors driving the elevated fraud score include major damage severity, an umbrella limit of $6,000,000, and a claim-to-premium ratio of 64.69.",
+     "Per rule DEC-1, an investigation is mandatory when the Fraud agent issues a concern verdict."
+    ],
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4250,
+   "cached_calls": 0,
+   "seconds": 14.14,
+   "error": null
+  },
+  {
+   "t": 1795879298.468,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879298.47,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

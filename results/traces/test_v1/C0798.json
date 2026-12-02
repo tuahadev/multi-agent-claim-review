@@ -1,0 +1,670 @@
+{
+ "claim_id": "C0798",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 161.8,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 22,
+  "tokens": 74432,
+  "cached_calls": 0,
+  "tool_calls": 14,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0798 is covered under collision coverage (COV-2) and all claimed amounts fall within policy sub-limits (LIM-1 through LIM-5) and benchmark ranges for major damage collisions. However, under review rule DEC-1, an investigation is warranted because the claim presents a high fraud risk, with the statistical fraud screening model scoring 0.923 against an alert threshold of 0.599. The fraud model's primary drivers were the major incident severity, the insured's listed hobby, and the insured's age of 24. Additionally, the loss involves an unwitnessed, single-vehicle side collision with unrecorded police attendance claiming $39,620 in vehicle damage on a 1999 Toyota Camry. Consequently, a referral to the Special Investigation Unit is appropriate before releasing the net payable amount of $54,600.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0798 was filed on February 2, 2015, the same day as a single-vehicle side collision in Northbrook, NY, which resulted in major vehicle damage and 2 third-party bodily injuries. The insured, a 24-year-old armed-forces employee, claims $56,600 in total ($39,620 vehicle, $11,320 injury, $5,660 property) for a 1999 Toyota Camry under a policy with 250/500 limits and a $2,000 deductible. Fire authorities responded, no witnesses were present, and police report availability is unrecorded.",
+   "status": "complete",
+   "red_flags": [],
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "police_report_available",
+     "classification": "expected",
+     "reason": "Per policy DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or injury claims exceeding $15,000. In this single-vehicle collision with an injury claim of $11,320, an unrecorded police report is routine and present in 35% of past single-vehicle collision claims."
+    },
+    {
+     "field": "policy_bind_date",
+     "value": "1999-02-21",
+     "reason": "The policy bind date of 1999-02-21 indicates inception 5,825 days (~16 years) prior to the 2015 incident, conflicting with months_as_customer (46 months) and the insured's age (24, implying policy inception at age 8). Coverage was in force prior to the incident under either metric, making this a recording inconsistency with no bearing on active coverage.",
+     "classification": "data_error"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "All claimed amounts are within the typical range (10th-90th percentile) for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Total claim amount of $56,600 is within the typical range of $45,540 to $92,730 (-11.8% deviation from median $64,200).",
+     "Vehicle claim of $39,620 is within the typical range of $32,550 to $66,570 (-18.2% deviation from median $48,440).",
+     "Injury claim of $11,320 is within the typical range of $4,650 to $14,940 (+40.1% deviation from median $8,080).",
+     "Property claim of $5,660 is within the typical range of $5,160 to $17,180 (-36.8% deviation from median $8,960)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations for claim C0798 across all components; none are above range or near upper thresholds. The Fraud Agent's concern is based on predictive ML fraud scoring and behavioral/demographic indicators (classifier score 0.923, Major Damage, yachting hobby, age 24). Both findings are compatible: the claimed amounts are benchmark-consistent and not inflated for a major damage single-vehicle accident, even though behavioral indicators may flag the claim for fraud review."
+   },
+   "fraud": {
+    "notes": "Re-evaluated claim C0798 in light of Policy and Damage Agent reports. Policy Agent verified contractual coverage (COV-2, DEF-2, DOC-3, LIM-1 through LIM-5), and Damage Agent confirmed claim amounts fall within typical benchmark ranges for major damage collisions. These findings assess coverage eligibility and repair cost benchmarks, whereas the Fraud role evaluates statistical likelihood of fraud. A claim can be covered and within expected dollar ranges while still presenting high fraud risk. With a fraud score of 0.923 (well into the high band), an SIU investigation is warranted (verdict: concern). Immediate rejection is not justified given the ~20% false positive rate and absence of intake red flags. Therefore, the concern verdict is held as compatible.",
+    "verdict": "concern",
+    "risk_level": "high",
+    "fraud_score": 0.923,
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Fraud classifier score: 0.923 (band: high, decision threshold: 0.599).",
+     "Top risk-increasing SHAP factor: incident_severity = Major Damage (+2.547 SHAP).",
+     "Secondary risk-increasing SHAP factor: insured_hobbies = yachting (+0.812 SHAP).",
+     "Third risk-increasing SHAP factor: insured age = 24 (+0.493 SHAP).",
+     "Risk-reducing SHAP factor: property_damage = NO (-0.526 SHAP, third-party property damage per DEF-2).",
+     "Risk-reducing SHAP factor: collision_type = Side Collision (-0.373 SHAP).",
+     "Circumstantial factors: single-vehicle collision with 0 witnesses and police report status unknown claiming $56,600 ($39,620 vehicle claim on a 1999 Toyota Camry)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = yachting (+0.812 SHAP)",
+     "age = 24 (+0.493 SHAP)",
+     "property_damage = NO (-0.526 SHAP)",
+     "collision_type = Side Collision (-0.373 SHAP)"
+    ]
+   },
+   "policy": {
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "DEF-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under collision coverage (COV-2).",
+     "Third-party field property_damage = NO is consistent with an insured personal property claim of $5,660 per DEF-2.",
+     "Injury claim of $11,320 does not exceed the $15,000 threshold of DOC-3, so an unrecorded police report does not withhold payment.",
+     "Vehicle claim of $39,620 is within the actual cash value cap of $49,438 per LIM-2; independent appraisal is not required.",
+     "Injury claim of $11,320 is within the medical payments sub-limit of $16,000 per LIM-3.",
+     "Total exposure of $56,600 is well within the 250k/500k liability limit and $4,000,000 umbrella limit per LIM-4/LIM-5.",
+     "Policy deductible of $2,000 applied per LIM-1, resulting in a payable amount of $54,600."
+    ],
+    "documentation_required": [],
+    "payable_amount": 54600,
+    "verdict": "ok",
+    "notes": "Re-checked policy terms, documentation rules (DOC-3), and coverage limits (LIM-1 through LIM-5). From a policy perspective, the claim is fully covered, timely filed (0 days), and within all policy limits. The Fraud Agent's concern is based on statistical ML model scoring (0.923) regarding incident severity and demographics, which addresses fraud risk rather than policy compliance. Both conclusions are compatible as they evaluate distinct aspects of the claim.",
+    "challenge_response": "held_compatible"
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "decision": "investigate",
+   "explanation": "Claim C0798 is covered under collision coverage (COV-2) and all claimed amounts fall within policy sub-limits (LIM-1 through LIM-5) and benchmark ranges for major damage collisions. However, under review rule DEC-1, an investigation is warranted because the claim presents a high fraud risk, with the statistical fraud screening model scoring 0.923 against an alert threshold of 0.599. The fraud model's primary drivers were the major incident severity, the insured's listed hobby, and the insured's age of 24. Additionally, the loss involves an unwitnessed, single-vehicle side collision with unrecorded police attendance claiming $39,620 in vehicle damage on a 1999 Toyota Camry. Consequently, a referral to the Special Investigation Unit is appropriate before releasing the net payable amount of $54,600.",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Fraud model score of 0.923 exceeds the threshold of 0.599, placing the claim in the high-risk band.",
+    "The fraud model's main drivers were incident severity (Major Damage), insured hobby, and insured age (24).",
+    "Circumstances involve an unwitnessed single-vehicle collision with unrecorded police report claiming $39,620 on a 1999 Toyota Camry.",
+    "Under rule DEC-1, claims presenting high fraud risk must undergo investigation prior to settlement."
+   ],
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "confidence": "high"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795866756.553,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0798 was filed on February 2, 2015, the same day as a single-vehicle side collision in Northbrook, NY, which resulted in major vehicle damage and 2 third-party bodily injuries. The insured, a 24-year-old armed-forces employee, claims $56,600 in total ($39,620 vehicle, $11,320 injury, $5,660 property) for a 1999 Toyota Camry under a policy with 250/500 limits and a $2,000 deductible. Fire authorities responded, no witnesses were present, and police report availability is unrecorded.",
+    "status": "complete",
+    "red_flags": [],
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "police_report_available",
+      "classification": "expected",
+      "reason": "Per policy DOC-2 and DOC-3, a police report is only mandatory for vehicle theft or injury claims exceeding $15,000. In this single-vehicle collision with an injury claim of $11,320, an unrecorded police report is routine and present in 35% of past single-vehicle collision claims."
+     },
+     {
+      "field": "policy_bind_date",
+      "value": "1999-02-21",
+      "reason": "The policy bind date of 1999-02-21 indicates inception 5,825 days (~16 years) prior to the 2015 incident, conflicting with months_as_customer (46 months) and the insured's age (24, implying policy inception at age 8). Coverage was in force prior to the incident under either metric, making this a recording inconsistency with no bearing on active coverage.",
+      "classification": "data_error"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 15267,
+   "cached_calls": 0,
+   "seconds": 61.73,
+   "error": null
+  },
+  {
+   "t": 1795866756.553,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866767.911,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "All claim components are within the typical range (10th-90th percentile) for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Total claim amount of $56,600 is within the typical range of $45,540 to $92,730 (typical median $64,200; -11.8% deviation).",
+     "Injury claim of $11,320 is within the typical range of $4,650 to $14,940 (typical median $8,080; +40.1% deviation).",
+     "Property claim of $5,660 is within the typical range of $5,160 to $17,180 (typical median $8,960; -36.8% deviation).",
+     "Vehicle claim of $39,620 is within the typical range of $32,550 to $66,570 (typical median $48,440; -18.2% deviation)."
+    ],
+    "notes": "No claimed component is above typical range for this incident type and severity. Amounts appear reasonable and consistent with benchmark claims.",
+    "verdict": "ok",
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4649,
+   "cached_calls": 0,
+   "seconds": 11.35,
+   "error": null
+  },
+  {
+   "t": 1795866776.633,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "The fraud classifier returned a high-risk score of 0.923, well above the 0.599 threshold, driven strongly by incident severity (Major Damage) and demographic/hobby factors. Because the classifier carries an approximate 1 in 5 false-positive rate and there are no documented intake red flags establishing direct fraud, an investigation is warranted rather than an immediate outright rejection.",
+    "confidence": "high",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_hobbies: yachting (+0.812 SHAP)",
+     "insured age: 24 (+0.493 SHAP)",
+     "property_damage: NO (-0.526 SHAP)",
+     "collision_type: Side Collision (-0.373 SHAP)"
+    ],
+    "risk_level": "high",
+    "verdict": "concern",
+    "fraud_score": 0.923,
+    "evidence": [
+     "Fraud classifier score: 0.923 (band: high, threshold: 0.599).",
+     "Top SHAP risk-increasing factor: incident_severity = Major Damage (+2.547 SHAP).",
+     "Secondary SHAP risk-increasing factor: insured_hobbies = yachting (+0.812 SHAP).",
+     "Third SHAP risk-increasing factor: insured age = 24 (+0.493 SHAP).",
+     "SHAP risk-lowering factors: property_damage = NO (-0.526 SHAP, third-party per DEF-2) and collision_type = Side Collision (-0.373 SHAP).",
+     "Claim total is $56,600 ($39,620 vehicle claim on a 1999 Toyota Camry, $11,320 injury, $5,660 property) with 0 witnesses and police report status unknown."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8106,
+   "cached_calls": 0,
+   "seconds": 20.07,
+   "error": null
+  },
+  {
+   "t": 1795866776.22,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "COV-2",
+     "DEF-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under Collision coverage per COV-2.",
+     "Under DEF-2, property_damage = NO alongside a property_claim of $5,660 is valid (insured personal property).",
+     "Injury claim of $11,320 is below the $15,000 threshold of DOC-3, so an unrecorded police report does not withhold payment.",
+     "Vehicle claim of $39,620 is within the actual cash value cap of $49,438 per LIM-2; independent appraisal is not required.",
+     "Injury claim of $11,320 is within the medical payments sub-limit of $16,000 per LIM-3.",
+     "Total exposure of $56,600 is within policy liability ($250k/$500k) and umbrella ($4,000,000) limits per LIM-4/LIM-5.",
+     "Policy deductible of $2,000 applied per LIM-1, yielding a payable amount of $54,600."
+    ],
+    "documentation_required": [],
+    "verdict": "ok",
+    "notes": "The claim is fully covered, filed on the same day as the incident, within all applicable policy limits, and requires no additional documentation.",
+    "payable_amount": 54600,
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "bodily injury documentation police report fire authorities single vehicle"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required major damage collision police report"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11297,
+   "cached_calls": 0,
+   "seconds": 19.64,
+   "error": null
+  },
+  {
+   "t": 1795866776.636,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795866796.694,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "DEF-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under collision coverage (COV-2).",
+     "Third-party field property_damage = NO is consistent with an insured personal property claim of $5,660 per DEF-2.",
+     "Injury claim of $11,320 does not exceed the $15,000 threshold of DOC-3, so an unrecorded police report does not withhold payment.",
+     "Vehicle claim of $39,620 is within the actual cash value cap of $49,438 per LIM-2; independent appraisal is not required.",
+     "Injury claim of $11,320 is within the medical payments sub-limit of $16,000 per LIM-3.",
+     "Total exposure of $56,600 is well within the 250k/500k liability limit and $4,000,000 umbrella limit per LIM-4/LIM-5.",
+     "Policy deductible of $2,000 applied per LIM-1, resulting in a payable amount of $54,600."
+    ],
+    "documentation_required": [],
+    "payable_amount": 54600,
+    "verdict": "ok",
+    "notes": "Re-checked policy terms, documentation rules (DOC-3), and coverage limits (LIM-1 through LIM-5). From a policy perspective, the claim is fully covered, timely filed (0 days), and within all policy limits. The Fraud Agent's concern is based on statistical ML model scoring (0.923) regarding incident severity and demographics, which addresses fraud risk rather than policy compliance. Both conclusions are compatible as they evaluate distinct aspects of the claim.",
+    "challenge_response": "held_compatible"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report bodily injury documentation review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 11237,
+   "cached_calls": 0,
+   "seconds": 20.05,
+   "error": null
+  },
+  {
+   "t": 1795866828.128,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "notes": "Re-evaluated claim C0798 in light of Policy and Damage Agent reports. Policy Agent verified contractual coverage (COV-2, DEF-2, DOC-3, LIM-1 through LIM-5), and Damage Agent confirmed claim amounts fall within typical benchmark ranges for major damage collisions. These findings assess coverage eligibility and repair cost benchmarks, whereas the Fraud role evaluates statistical likelihood of fraud. A claim can be covered and within expected dollar ranges while still presenting high fraud risk. With a fraud score of 0.923 (well into the high band), an SIU investigation is warranted (verdict: concern). Immediate rejection is not justified given the ~20% false positive rate and absence of intake red flags. Therefore, the concern verdict is held as compatible.",
+    "verdict": "concern",
+    "risk_level": "high",
+    "fraud_score": 0.923,
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "Fraud classifier score: 0.923 (band: high, decision threshold: 0.599).",
+     "Top risk-increasing SHAP factor: incident_severity = Major Damage (+2.547 SHAP).",
+     "Secondary risk-increasing SHAP factor: insured_hobbies = yachting (+0.812 SHAP).",
+     "Third risk-increasing SHAP factor: insured age = 24 (+0.493 SHAP).",
+     "Risk-reducing SHAP factor: property_damage = NO (-0.526 SHAP, third-party property damage per DEF-2).",
+     "Risk-reducing SHAP factor: collision_type = Side Collision (-0.373 SHAP).",
+     "Circumstantial factors: single-vehicle collision with 0 witnesses and police report status unknown claiming $56,600 ($39,620 vehicle claim on a 1999 Toyota Camry)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = yachting (+0.812 SHAP)",
+     "age = 24 (+0.493 SHAP)",
+     "property_damage = NO (-0.526 SHAP)",
+     "collision_type = Side Collision (-0.373 SHAP)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0798",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12304,
+   "cached_calls": 0,
+   "seconds": 31.43,
+   "error": null
+  },
+  {
+   "t": 1795866842.356,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "challenge_response": "held_compatible",
+    "evidence": [
+     "All claimed amounts are within the typical range (10th-90th percentile) for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Total claim amount of $56,600 is within the typical range of $45,540 to $92,730 (-11.8% deviation from median $64,200).",
+     "Vehicle claim of $39,620 is within the typical range of $32,550 to $66,570 (-18.2% deviation from median $48,440).",
+     "Injury claim of $11,320 is within the typical range of $4,650 to $14,940 (+40.1% deviation from median $8,080).",
+     "Property claim of $5,660 is within the typical range of $5,160 to $17,180 (-36.8% deviation from median $8,960)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "Re-checked typical range deviations for claim C0798 across all components; none are above range or near upper thresholds. The Fraud Agent's concern is based on predictive ML fraud scoring and behavioral/demographic indicators (classifier score 0.923, Major Damage, yachting hobby, age 24). Both findings are compatible: the claimed amounts are benchmark-consistent and not inflated for a major damage single-vehicle accident, even though behavioral indicators may flag the claim for fraud review."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0798"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 6902,
+   "cached_calls": 0,
+   "seconds": 14.23,
+   "error": null
+  },
+  {
+   "t": 1795866842.357,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795866842.359,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866856.604,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "decision": "investigate",
+    "explanation": "Claim C0798 is covered under collision coverage (COV-2) and all claimed amounts fall within policy sub-limits (LIM-1 through LIM-5) and benchmark ranges for major damage collisions. However, under review rule DEC-1, an investigation is warranted because the claim presents a high fraud risk, with the statistical fraud screening model scoring 0.923 against an alert threshold of 0.599. The fraud model's primary drivers were the major incident severity, the insured's listed hobby, and the insured's age of 24. Additionally, the loss involves an unwitnessed, single-vehicle side collision with unrecorded police attendance claiming $39,620 in vehicle damage on a 1999 Toyota Camry. Consequently, a referral to the Special Investigation Unit is appropriate before releasing the net payable amount of $54,600.",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Fraud model score of 0.923 exceeds the threshold of 0.599, placing the claim in the high-risk band.",
+     "The fraud model's main drivers were incident severity (Major Damage), insured hobby, and insured age (24).",
+     "Circumstances involve an unwitnessed single-vehicle collision with unrecorded police report claiming $39,620 on a 1999 Toyota Camry.",
+     "Under rule DEC-1, claims presenting high fraud risk must undergo investigation prior to settlement."
+    ],
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "confidence": "high"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4670,
+   "cached_calls": 0,
+   "seconds": 14.24,
+   "error": null
+  },
+  {
+   "t": 1795866856.606,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866856.608,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

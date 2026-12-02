@@ -1,0 +1,382 @@
+{
+ "claim_id": "C0212",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 91.5,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 37442,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0212 is approved for a net payable amount of $33,320 after applying the $1,000 deductible under rule LIM-1. All claimed amounts are fully covered and within policy limits, including the vehicle physical damage limit (LIM-2) and the medical payments sub-limit (LIM-3). Claimed damages benchmark favorably against peer multi-vehicle collisions of minor severity, with vehicle, property, and total amounts falling below median reference ranges. Required documentation is complete with an available police report per rule DOC-3, supported by three independent witnesses at the scene. The fraud assessment confirmed low overall risk with a score of 0.268 and zero of five similar historical cases involving fraud, driven primarily by the minor severity of the collision, long customer tenure of 335 months, and a low claim-to-premium ratio.",
+ "state": {
+  "intake": {
+   "anomalies": [],
+   "status": "complete",
+   "red_flags": [],
+   "summary": "Claim C0212 involves a 2009 Volkswagen Passat in a multi-vehicle side collision on 24 January 2015 in Riverwood, NY, involving three vehicles and resulting in minor damage. The incident involved two third-party bodily injuries, third-party property damage, three witnesses, an ambulance dispatch, and an available police report. The insured filed the claim on 01 February 2015 for a total of $34,320 ($8,580 injury, $4,290 property, and $21,450 vehicle) under a policy bound on 07 February 2007, with no data validation issues detected."
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation benchmarked against 89 reference claims with Multi-vehicle Collision / Minor Damage: any_above_range = false.",
+     "injury_claim ($8,580) is within the typical range of $4,820 - $14,484 (median $8,340, +2.9% deviation).",
+     "property_claim ($4,290) is below the typical range of $4,386 - $13,520 (median $7,850, -45.4% deviation).",
+     "vehicle_claim ($21,450) is below the typical range of $28,084 - $59,678 (median $44,720, -52.0% deviation).",
+     "total_claim_amount ($34,320) is below the typical range of $39,504 - $84,604 (median $63,300, -45.8% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "All claimed amounts are well within or below typical ranges for a multi-vehicle collision with minor damage. No inflation detected."
+   },
+   "fraud": {
+    "notes": "Claim exhibits low fraud risk despite falling near the lower bound of the classifier uncertain band. Similar case history (0/5 fraud) and strong tenure (335 months) support approval without further fraud investigation.",
+    "fraud_score": 0.268,
+    "evidence": [
+     "score_fraud returned a score of 0.268, falling into the uncertain band [0.24, 0.80] but well below the decision threshold of 0.599.",
+     "SHAP analysis shows primary risk-reducing factors: incident_severity = 'Minor Damage' (SHAP -1.059), claim_to_premium_ratio = 22.31 (SHAP -0.458), and insured age = 50 (SHAP -0.400). Risk-increasing factors were non-incident profile attributes: insured_hobbies = 'yachting' (SHAP +0.812) and umbrella_limit = 6,000,000 (SHAP +0.508).",
+     "find_similar_fraud_cases found 0 of 5 similar past claims (C0858, C0844, C0564, C0165, C0688) were fraudulent (0% vs. 25% base rate).",
+     "Intake reported 0 red flags; insured has an established tenure of 335 months (policy bound 2,908 days prior to incident on 2007-02-07), with 3 witnesses and an available police report.",
+     "Per policy DEF-2, bodily_injuries (2) reflects third parties, consistent with a 3-vehicle collision with ambulance dispatch."
+    ],
+    "key_factors": [
+     "incident_severity: Minor Damage (SHAP -1.059)",
+     "insured_hobbies: yachting (SHAP +0.812)",
+     "umbrella_limit: 6000000 (SHAP +0.508)",
+     "claim_to_premium_ratio: 22.31 (SHAP -0.458)",
+     "age: 50 (SHAP -0.400)",
+     "similar cases fraud rate: 0 of 5 (0%)"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "medium"
+   },
+   "policy": {
+    "evidence": [
+     "Claimed amounts are within all policy limits: vehicle claim of $21,450 is below the ACV limit of $74,362 (LIM-2), and injury claim of $8,580 is below the $12,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $34,320 is well within the 100/300 liability and $6,000,000 umbrella limits (LIM-4, LIM-5).",
+     "Deductible of $1,000 applies per LIM-1, resulting in a net payable amount of $33,320.",
+     "Injury claim ($8,580) does not exceed $15,000 and a police report is already available (DOC-3).",
+     "Claim filed within 8 days of incident, well within standard filing deadlines."
+    ],
+    "notes": "Claim C0212 is fully covered, well within limits, and supported by necessary documentation. Deductible of $1,000 is applied.",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3",
+     "DEF-1",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 33320,
+    "verdict": "ok"
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "All claimed damages ($34,320 gross) are fully covered and within policy limits under LIM-2, LIM-3, and LIM-4, leaving a net payable amount of $33,320 after the $1,000 deductible (LIM-1).",
+    "Damage costs are reasonable and below historical benchmark averages for multi-vehicle collisions with minor damage.",
+    "Documentation is complete with an available police report satisfying rule DOC-3.",
+    "Fraud risk is evaluated as low (score 0.268) with 0 of 5 similar historical cases being fraudulent and long customer tenure of 335 months."
+   ],
+   "escalation_reason": "",
+   "explanation": "Claim C0212 is approved for a net payable amount of $33,320 after applying the $1,000 deductible under rule LIM-1. All claimed amounts are fully covered and within policy limits, including the vehicle physical damage limit (LIM-2) and the medical payments sub-limit (LIM-3). Claimed damages benchmark favorably against peer multi-vehicle collisions of minor severity, with vehicle, property, and total amounts falling below median reference ranges. Required documentation is complete with an available police report per rule DOC-3, supported by three independent witnesses at the scene. The fraud assessment confirmed low overall risk with a score of 0.268 and zero of five similar historical cases involving fraud, driven primarily by the minor severity of the collision, long customer tenure of 335 months, and a low claim-to-premium ratio.",
+   "decision": "approve",
+   "confidence": "high",
+   "rework_agent": "none"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795865426.557,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [],
+    "status": "complete",
+    "red_flags": [],
+    "summary": "Claim C0212 involves a 2009 Volkswagen Passat in a multi-vehicle side collision on 24 January 2015 in Riverwood, NY, involving three vehicles and resulting in minor damage. The incident involved two third-party bodily injuries, third-party property damage, three witnesses, an ambulance dispatch, and an available police report. The insured filed the claim on 01 February 2015 for a total of $34,320 ($8,580 injury, $4,290 property, and $21,450 vehicle) under a policy bound on 07 February 2007, with no data validation issues detected."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10384,
+   "cached_calls": 0,
+   "seconds": 29.38,
+   "error": null
+  },
+  {
+   "t": 1795865426.557,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865439.151,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation benchmarked against 89 reference claims with Multi-vehicle Collision / Minor Damage: any_above_range = false.",
+     "injury_claim ($8,580) is within the typical range of $4,820 - $14,484 (median $8,340, +2.9% deviation).",
+     "property_claim ($4,290) is below the typical range of $4,386 - $13,520 (median $7,850, -45.4% deviation).",
+     "vehicle_claim ($21,450) is below the typical range of $28,084 - $59,678 (median $44,720, -52.0% deviation).",
+     "total_claim_amount ($34,320) is below the typical range of $39,504 - $84,604 (median $63,300, -45.8% deviation)."
+    ],
+    "inflated_components": [],
+    "notes": "All claimed amounts are well within or below typical ranges for a multi-vehicle collision with minor damage. No inflation detected."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4793,
+   "cached_calls": 0,
+   "seconds": 12.59,
+   "error": null
+  },
+  {
+   "t": 1795865451.077,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim exhibits low fraud risk despite falling near the lower bound of the classifier uncertain band. Similar case history (0/5 fraud) and strong tenure (335 months) support approval without further fraud investigation.",
+    "fraud_score": 0.268,
+    "evidence": [
+     "score_fraud returned a score of 0.268, falling into the uncertain band [0.24, 0.80] but well below the decision threshold of 0.599.",
+     "SHAP analysis shows primary risk-reducing factors: incident_severity = 'Minor Damage' (SHAP -1.059), claim_to_premium_ratio = 22.31 (SHAP -0.458), and insured age = 50 (SHAP -0.400). Risk-increasing factors were non-incident profile attributes: insured_hobbies = 'yachting' (SHAP +0.812) and umbrella_limit = 6,000,000 (SHAP +0.508).",
+     "find_similar_fraud_cases found 0 of 5 similar past claims (C0858, C0844, C0564, C0165, C0688) were fraudulent (0% vs. 25% base rate).",
+     "Intake reported 0 red flags; insured has an established tenure of 335 months (policy bound 2,908 days prior to incident on 2007-02-07), with 3 witnesses and an available police report.",
+     "Per policy DEF-2, bodily_injuries (2) reflects third parties, consistent with a 3-vehicle collision with ambulance dispatch."
+    ],
+    "key_factors": [
+     "incident_severity: Minor Damage (SHAP -1.059)",
+     "insured_hobbies: yachting (SHAP +0.812)",
+     "umbrella_limit: 6000000 (SHAP +0.508)",
+     "claim_to_premium_ratio: 22.31 (SHAP -0.458)",
+     "age: 50 (SHAP -0.400)",
+     "similar cases fraud rate: 0 of 5 (0%)"
+    ],
+    "verdict": "ok",
+    "risk_level": "low",
+    "confidence": "medium"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8777,
+   "cached_calls": 0,
+   "seconds": 24.51,
+   "error": null
+  },
+  {
+   "t": 1795865472.456,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claimed amounts are within all policy limits: vehicle claim of $21,450 is below the ACV limit of $74,362 (LIM-2), and injury claim of $8,580 is below the $12,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $34,320 is well within the 100/300 liability and $6,000,000 umbrella limits (LIM-4, LIM-5).",
+     "Deductible of $1,000 applies per LIM-1, resulting in a net payable amount of $33,320.",
+     "Injury claim ($8,580) does not exceed $15,000 and a police report is already available (DOC-3).",
+     "Claim filed within 8 days of incident, well within standard filing deadlines."
+    ],
+    "notes": "Claim C0212 is fully covered, well within limits, and supported by necessary documentation. Deductible of $1,000 is applied.",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "DOC-3",
+     "DEF-1",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "confidence": "high",
+    "payable_amount": 33320,
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0212"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury property damage liability documentation rules"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "minor damage vehicle claim repair estimate inspection review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9180,
+   "cached_calls": 0,
+   "seconds": 45.88,
+   "error": null
+  },
+  {
+   "t": 1795865472.476,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865488.653,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "All claimed damages ($34,320 gross) are fully covered and within policy limits under LIM-2, LIM-3, and LIM-4, leaving a net payable amount of $33,320 after the $1,000 deductible (LIM-1).",
+     "Damage costs are reasonable and below historical benchmark averages for multi-vehicle collisions with minor damage.",
+     "Documentation is complete with an available police report satisfying rule DOC-3.",
+     "Fraud risk is evaluated as low (score 0.268) with 0 of 5 similar historical cases being fraudulent and long customer tenure of 335 months."
+    ],
+    "escalation_reason": "",
+    "explanation": "Claim C0212 is approved for a net payable amount of $33,320 after applying the $1,000 deductible under rule LIM-1. All claimed amounts are fully covered and within policy limits, including the vehicle physical damage limit (LIM-2) and the medical payments sub-limit (LIM-3). Claimed damages benchmark favorably against peer multi-vehicle collisions of minor severity, with vehicle, property, and total amounts falling below median reference ranges. Required documentation is complete with an available police report per rule DOC-3, supported by three independent witnesses at the scene. The fraud assessment confirmed low overall risk with a score of 0.268 and zero of five similar historical cases involving fraud, driven primarily by the minor severity of the collision, long customer tenure of 335 months, and a low claim-to-premium ratio.",
+    "decision": "approve",
+    "confidence": "high",
+    "rework_agent": "none"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4308,
+   "cached_calls": 0,
+   "seconds": 16.17,
+   "error": null
+  },
+  {
+   "t": 1795865488.655,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865488.657,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

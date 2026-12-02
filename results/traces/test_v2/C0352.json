@@ -1,0 +1,376 @@
+{
+ "claim_id": "C0352",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 21.9,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 12936,
+  "cached_calls": 9,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0352 was filed promptly within 2 days of the incident, fully satisfying the reporting timeline under rule DOC-1. All claim components are substantiated and fall within policy terms: the vehicle claim of $36,540 is below the ACV limit under rule LIM-2, and the injury claim of $5,220 is within the $12,000 medical sub-limit under rule LIM-3 without triggering mandatory police reporting under rule DOC-3. The damage specialist confirmed all claimed amounts are consistent with reference benchmarks, and the fraud assessment found minimal risk with an exceptionally low score of 0.079. Applying the standard $500 policy deductible pursuant to rule LIM-1, the final payable amount is $51,700.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "police_report_available",
+     "reason": "Police report availability is unknown, which occurs in 35% of single vehicle collision claims. A police report is not mandatory under DOC-3 because the injury claim of $5,220 does not exceed $15,000, nor under DOC-2 because the incident is not a vehicle theft."
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0352 covers a single-vehicle rear-impact collision involving a 2011 Honda CRV in Riverwood, VA on February 3, 2015. The incident resulted in minor damage, 1 third-party bodily injury, and response by the fire service, with 3 witnesses present. The total claim of $52,200 matches the sum of vehicle ($36,540), property ($10,440), and injury ($5,220) components, and was filed promptly 2 days post-incident.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "notes": "Claimed amounts are plausible and consistent with benchmarks for the incident type and severity.",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage incidents (n=94 reference claims).",
+     "Total claim amount ($52,200) is within typical range ($40,210 - $89,124; median $63,000).",
+     "Vehicle claim ($36,540) is within typical range ($28,600 - $63,315; median $46,220).",
+     "Property claim ($10,440) is within typical range ($4,381 - $15,088; median $7,500).",
+     "Injury claim ($5,220) is within typical range ($4,178 - $15,624; median $7,825)."
+    ],
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "fraud": {
+    "fraud_score": 0.079,
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.079, which is in the 'low' band and well below the decision threshold of 0.599 (uncertain band: 0.24-0.80).",
+     "Intake forwarded zero red flags.",
+     "Per verdict rule: 'ok: every other case. A score below the threshold with no corroboration is ok'."
+    ],
+    "notes": "Claim C0352 presents very low risk of fraud based on model prediction and absence of intake red flags.",
+    "key_factors": [
+     "Fraud score 0.079 in low band",
+     "No intake red flags",
+     "Tenure of 65 months (3,422 days from bind date to incident)"
+    ],
+    "risk_level": "low"
+   },
+   "policy": {
+    "evidence": [
+     "Claim filed 2 days post-incident, well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $36,540 is below the vehicle ACV limit of $80,688 with no appraisal required (LIM-2).",
+     "Injury claim of $5,220 is within the $12,000 medical payments sub-limit (LIM-3); police report is not required since injury claim is <= $15,000 (DOC-3).",
+     "Total exposure is well within the 100/300 liability and umbrella limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applies (LIM-1), leaving a payable amount of $51,700 ($52,200 claimed - $500 deductible).",
+     "Property claim of $10,440 with third-party property_damage = NO is permissible under DEF-2 as insured personal property damage."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "payable_amount": 51700,
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "notes": "Claim is fully covered and complies with all policy limits and documentation requirements."
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "decision": "approve",
+   "documents_requested": [],
+   "confidence": "high",
+   "explanation": "Claim C0352 was filed promptly within 2 days of the incident, fully satisfying the reporting timeline under rule DOC-1. All claim components are substantiated and fall within policy terms: the vehicle claim of $36,540 is below the ACV limit under rule LIM-2, and the injury claim of $5,220 is within the $12,000 medical sub-limit under rule LIM-3 without triggering mandatory police reporting under rule DOC-3. The damage specialist confirmed all claimed amounts are consistent with reference benchmarks, and the fraud assessment found minimal risk with an exceptionally low score of 0.079. Applying the standard $500 policy deductible pursuant to rule LIM-1, the final payable amount is $51,700.",
+   "key_reasons": [
+    "Claim filed within 2 days, satisfying rule DOC-1",
+    "All claim amounts comply with policy limits (LIM-2, LIM-3) and benchmark damage ranges",
+    "No police report required under rule DOC-3 as injury claim ($5,220) is below $15,000",
+    "Fraud risk is low (score 0.079) with no intake red flags",
+    "Net payable amount of $51,700 after applying the $500 deductible under rule LIM-1"
+   ],
+   "recommend_escalation": false,
+   "rework_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879962.326,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "police_report_available",
+      "reason": "Police report availability is unknown, which occurs in 35% of single vehicle collision claims. A police report is not mandatory under DOC-3 because the injury claim of $5,220 does not exceed $15,000, nor under DOC-2 because the incident is not a vehicle theft."
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0352 covers a single-vehicle rear-impact collision involving a 2011 Honda CRV in Riverwood, VA on February 3, 2015. The incident resulted in minor damage, 1 third-party bodily injury, and response by the fire service, with 3 witnesses present. The total claim of $52,200 matches the sum of vehicle ($36,540), property ($10,440), and injury ($5,220) components, and was filed promptly 2 days post-incident.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0352"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.2,
+   "error": null
+  },
+  {
+   "t": 1795879962.326,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879962.588,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "notes": "Claimed amounts are plausible and consistent with benchmarks for the incident type and severity.",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage incidents (n=94 reference claims).",
+     "Total claim amount ($52,200) is within typical range ($40,210 - $89,124; median $63,000).",
+     "Vehicle claim ($36,540) is within typical range ($28,600 - $63,315; median $46,220).",
+     "Property claim ($10,440) is within typical range ($4,381 - $15,088; median $7,500).",
+     "Injury claim ($5,220) is within typical range ($4,178 - $15,624; median $7,825)."
+    ],
+    "confidence": "high",
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0352"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.19,
+   "error": null
+  },
+  {
+   "t": 1795879972.823,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.079,
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.079, which is in the 'low' band and well below the decision threshold of 0.599 (uncertain band: 0.24-0.80).",
+     "Intake forwarded zero red flags.",
+     "Per verdict rule: 'ok: every other case. A score below the threshold with no corroboration is ok'."
+    ],
+    "notes": "Claim C0352 presents very low risk of fraud based on model prediction and absence of intake red flags.",
+    "key_factors": [
+     "Fraud score 0.079 in low band",
+     "No intake red flags",
+     "Tenure of 65 months (3,422 days from bind date to incident)"
+    ],
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0352"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4892,
+   "cached_calls": 0,
+   "seconds": 10.35,
+   "error": null
+  },
+  {
+   "t": 1795879973.601,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Claim filed 2 days post-incident, well within the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $36,540 is below the vehicle ACV limit of $80,688 with no appraisal required (LIM-2).",
+     "Injury claim of $5,220 is within the $12,000 medical payments sub-limit (LIM-3); police report is not required since injury claim is <= $15,000 (DOC-3).",
+     "Total exposure is well within the 100/300 liability and umbrella limits (LIM-4/LIM-5).",
+     "Policy deductible of $500 applies (LIM-1), leaving a payable amount of $51,700 ($52,200 claimed - $500 deductible).",
+     "Property claim of $10,440 with third-party property_damage = NO is permissible under DEF-2 as insured personal property damage."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "payable_amount": 51700,
+    "verdict": "ok",
+    "documentation_required": [],
+    "confidence": "high",
+    "notes": "Claim is fully covered and complies with all policy limits and documentation requirements."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0352"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury documentation police report"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required claim filing deadline review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4445,
+   "cached_calls": 3,
+   "seconds": 11.06,
+   "error": null
+  },
+  {
+   "t": 1795879973.603,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879984.027,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "decision": "approve",
+    "documents_requested": [],
+    "confidence": "high",
+    "explanation": "Claim C0352 was filed promptly within 2 days of the incident, fully satisfying the reporting timeline under rule DOC-1. All claim components are substantiated and fall within policy terms: the vehicle claim of $36,540 is below the ACV limit under rule LIM-2, and the injury claim of $5,220 is within the $12,000 medical sub-limit under rule LIM-3 without triggering mandatory police reporting under rule DOC-3. The damage specialist confirmed all claimed amounts are consistent with reference benchmarks, and the fraud assessment found minimal risk with an exceptionally low score of 0.079. Applying the standard $500 policy deductible pursuant to rule LIM-1, the final payable amount is $51,700.",
+    "key_reasons": [
+     "Claim filed within 2 days, satisfying rule DOC-1",
+     "All claim amounts comply with policy limits (LIM-2, LIM-3) and benchmark damage ranges",
+     "No police report required under rule DOC-3 as injury claim ($5,220) is below $15,000",
+     "Fraud risk is low (score 0.079) with no intake red flags",
+     "Net payable amount of $51,700 after applying the $500 deductible under rule LIM-1"
+    ],
+    "recommend_escalation": false,
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3599,
+   "cached_calls": 0,
+   "seconds": 10.42,
+   "error": null
+  },
+  {
+   "t": 1795879984.028,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879984.029,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

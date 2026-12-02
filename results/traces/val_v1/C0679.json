@@ -1,0 +1,385 @@
+{
+ "claim_id": "C0679",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 65.2,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 37467,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0679 arises from a multi-vehicle collision covered under collision coverage (COV-2) with all policy documentation requirements satisfied, including timely filing within 19 days per DOC-1. The total claim of $32,480 is fully within policy liability and sub-limits (LIM-2, LIM-3, LIM-4), yielding a net payable amount of $31,980 after applying the $500 deductible (LIM-1). The damage evaluation confirmed that repair and injury costs are reasonable and not inflated, with all claimed categories falling below benchmark median ranges for minor multi-vehicle collisions. Furthermore, the fraud risk model produced a low score of 0.04, supported by the claimant's established 148-month customer history and an absence of any red flags. With all underwriting, damage, and fraud criteria met, the claim is approved for settlement.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0679 was reported on 2015-02-03 for a multi-vehicle side collision occurring on 2015-01-15 at 04:00 in Riverwood, NC, involving three vehicles. The insured claims $32,480 in total ($24,360 vehicle, $4,060 property, and $4,060 injury) for minor damage to a 1997 Dodge Neon, with two witnesses and two third-party injuries noted. All claim details validate without errors, the policy was active, and reporting occurred within the 30-day window per DOC-1.",
+   "red_flags": [],
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "NO",
+     "reason": "Under DOC-3, a police report is only mandatory for injury claims exceeding $15,000, and under DOC-2 for theft; neither applies here (injury claim is $4,060), and 32.7% of multi-vehicle collision claims lack a police report.",
+     "classification": "expected",
+     "field": "police_report_available"
+    },
+    {
+     "value": "2015-02-03",
+     "reason": "The claim was filed 19 days after the incident, complying with policy rule DOC-1 requiring filing within 30 days.",
+     "classification": "expected",
+     "field": "filed_date"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are well within or below typical ranges for a minor damage multi-vehicle collision; no components appear inflated.",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range benchmark for Multi-vehicle Collision / Minor Damage across 89 reference claims shows no components above range.",
+     "Injury claim of $4,060 is below the typical range of $4,820 to $14,484 (median $8,340, -51.3% deviation).",
+     "Property claim of $4,060 is below the typical range of $4,386 to $13,520 (median $7,850, -48.3% deviation).",
+     "Vehicle claim of $24,360 is below the typical range of $28,084 to $59,678 (median $44,720, -45.5% deviation).",
+     "Total claim of $32,480 is below the typical range of $39,504 to $84,604 (median $63,300, -48.7% deviation)."
+    ],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "fraud": {
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.04 in the low band (uncertain band: [0.24, 0.8], decision threshold: 0.599).",
+     "Intake forwarded no red flags for claim C0679.",
+     "Claim filed 19 days after the incident, complying with reporting limits per DOC-1.",
+     "Long customer relationship of 148 months (4,660 days between policy bind date 2002-04-13 and incident date 2015-01-15)."
+    ],
+    "fraud_score": 0.04,
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "The claim exhibits very low fraud risk based on the classifier score (0.04) and absence of red flags. No further fraud investigation is needed.",
+    "key_factors": [
+     "Fraud score of 0.04 (low band)",
+     "No intake red flags",
+     "Established customer tenure of 148 months"
+    ]
+   },
+   "policy": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "payable_amount": 31980,
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim filed 19 days after the incident, satisfying the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $24,360 is within the actual cash value cap of $45,562 (LIM-2); no independent appraisal required.",
+     "Injury claim of $4,060 is within the $12,000 medical payments sub-limit (LIM-3) and does not trigger mandatory police report requirements under DOC-3 since it is below $15,000.",
+     "Total claimed exposure ($32,480) is well within policy liability limits of 100/300 ($300,000 per accident) (LIM-4).",
+     "Policy deductible of $500 applies (LIM-1), leaving a payable amount of $31,980."
+    ],
+    "notes": "All coverage, limit, and documentation checks passed with no flags.",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "decision": "approve",
+   "rework_reason": "",
+   "key_reasons": [
+    "Incident is fully covered under collision coverage (COV-2) and filed within the 30-day reporting limit per DOC-1.",
+    "Claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4), with a net payable amount of $31,980 after the $500 deductible (LIM-1).",
+    "Damage evaluation confirmed claimed amounts are not inflated and fall below median benchmarks for minor collision damage.",
+    "Fraud model score is 0.04 (low risk) with no intake red flags and a 148-month customer tenure."
+   ],
+   "confidence": "high",
+   "explanation": "Claim C0679 arises from a multi-vehicle collision covered under collision coverage (COV-2) with all policy documentation requirements satisfied, including timely filing within 19 days per DOC-1. The total claim of $32,480 is fully within policy liability and sub-limits (LIM-2, LIM-3, LIM-4), yielding a net payable amount of $31,980 after applying the $500 deductible (LIM-1). The damage evaluation confirmed that repair and injury costs are reasonable and not inflated, with all claimed categories falling below benchmark median ranges for minor multi-vehicle collisions. Furthermore, the fraud risk model produced a low score of 0.04, supported by the claimant's established 148-month customer history and an absence of any red flags. With all underwriting, damage, and fraud criteria met, the claim is approved for settlement."
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878318.495,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0679 was reported on 2015-02-03 for a multi-vehicle side collision occurring on 2015-01-15 at 04:00 in Riverwood, NC, involving three vehicles. The insured claims $32,480 in total ($24,360 vehicle, $4,060 property, and $4,060 injury) for minor damage to a 1997 Dodge Neon, with two witnesses and two third-party injuries noted. All claim details validate without errors, the policy was active, and reporting occurred within the 30-day window per DOC-1.",
+    "red_flags": [],
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "NO",
+      "reason": "Under DOC-3, a police report is only mandatory for injury claims exceeding $15,000, and under DOC-2 for theft; neither applies here (injury claim is $4,060), and 32.7% of multi-vehicle collision claims lack a police report.",
+      "classification": "expected",
+      "field": "police_report_available"
+     },
+     {
+      "value": "2015-02-03",
+      "reason": "The claim was filed 19 days after the incident, complying with policy rule DOC-1 requiring filing within 30 days.",
+      "classification": "expected",
+      "field": "filed_date"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0679"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "filed_date"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12448,
+   "cached_calls": 0,
+   "seconds": 30.59,
+   "error": null
+  },
+  {
+   "t": 1795878318.495,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878328.88,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are well within or below typical ranges for a minor damage multi-vehicle collision; no components appear inflated.",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range benchmark for Multi-vehicle Collision / Minor Damage across 89 reference claims shows no components above range.",
+     "Injury claim of $4,060 is below the typical range of $4,820 to $14,484 (median $8,340, -51.3% deviation).",
+     "Property claim of $4,060 is below the typical range of $4,386 to $13,520 (median $7,850, -48.3% deviation).",
+     "Vehicle claim of $24,360 is below the typical range of $28,084 to $59,678 (median $44,720, -45.5% deviation).",
+     "Total claim of $32,480 is below the typical range of $39,504 to $84,604 (median $63,300, -48.7% deviation)."
+    ],
+    "confidence": "high",
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0679"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4600,
+   "cached_calls": 0,
+   "seconds": 10.38,
+   "error": null
+  },
+  {
+   "t": 1795878329.903,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.04 in the low band (uncertain band: [0.24, 0.8], decision threshold: 0.599).",
+     "Intake forwarded no red flags for claim C0679.",
+     "Claim filed 19 days after the incident, complying with reporting limits per DOC-1.",
+     "Long customer relationship of 148 months (4,660 days between policy bind date 2002-04-13 and incident date 2015-01-15)."
+    ],
+    "fraud_score": 0.04,
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "The claim exhibits very low fraud risk based on the classifier score (0.04) and absence of red flags. No further fraud investigation is needed.",
+    "key_factors": [
+     "Fraud score of 0.04 (low band)",
+     "No intake red flags",
+     "Established customer tenure of 148 months"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0679"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4804,
+   "cached_calls": 0,
+   "seconds": 11.39,
+   "error": null
+  },
+  {
+   "t": 1795878339.397,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "payable_amount": 31980,
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim filed 19 days after the incident, satisfying the 30-day reporting window (DOC-1).",
+     "Vehicle claim of $24,360 is within the actual cash value cap of $45,562 (LIM-2); no independent appraisal required.",
+     "Injury claim of $4,060 is within the $12,000 medical payments sub-limit (LIM-3) and does not trigger mandatory police report requirements under DOC-3 since it is below $15,000.",
+     "Total claimed exposure ($32,480) is well within policy liability limits of 100/300 ($300,000 per accident) (LIM-4).",
+     "Policy deductible of $500 applies (LIM-1), leaving a payable amount of $31,980."
+    ],
+    "notes": "All coverage, limit, and documentation checks passed with no flags.",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0679"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required multi-vehicle third party injury documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi-vehicle collision liability property damage documentation"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11708,
+   "cached_calls": 0,
+   "seconds": 20.88,
+   "error": null
+  },
+  {
+   "t": 1795878339.401,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795878353.055,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "decision": "approve",
+    "rework_reason": "",
+    "key_reasons": [
+     "Incident is fully covered under collision coverage (COV-2) and filed within the 30-day reporting limit per DOC-1.",
+     "Claimed amounts are within policy limits (LIM-2, LIM-3, LIM-4), with a net payable amount of $31,980 after the $500 deductible (LIM-1).",
+     "Damage evaluation confirmed claimed amounts are not inflated and fall below median benchmarks for minor collision damage.",
+     "Fraud model score is 0.04 (low risk) with no intake red flags and a 148-month customer tenure."
+    ],
+    "confidence": "high",
+    "explanation": "Claim C0679 arises from a multi-vehicle collision covered under collision coverage (COV-2) with all policy documentation requirements satisfied, including timely filing within 19 days per DOC-1. The total claim of $32,480 is fully within policy liability and sub-limits (LIM-2, LIM-3, LIM-4), yielding a net payable amount of $31,980 after applying the $500 deductible (LIM-1). The damage evaluation confirmed that repair and injury costs are reasonable and not inflated, with all claimed categories falling below benchmark median ranges for minor multi-vehicle collisions. Furthermore, the fraud risk model produced a low score of 0.04, supported by the claimant's established 148-month customer history and an absence of any red flags. With all underwriting, damage, and fraud criteria met, the claim is approved for settlement."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3907,
+   "cached_calls": 0,
+   "seconds": 13.65,
+   "error": null
+  },
+  {
+   "t": 1795878353.056,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878353.059,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

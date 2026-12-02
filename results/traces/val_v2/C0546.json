@@ -1,0 +1,394 @@
+{
+ "claim_id": "C0546",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 61.5,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 32624,
+  "cached_calls": 3,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0546 is approved for payment in the net amount of $71,740. The incident was reported 10 days after the collision, satisfying DOC-1, and no additional documentation is required under DOC-3 because the injury claim of $13,720 falls below the $15,000 threshold. Under LIM-3, the medical payments sub-limit is capped at $12,000, so the $1,720 claimed above this limit is not payable. Applying the $2,000 comprehensive/collision deductible under LIM-1 yields the final payable amount of $71,740 ($48,020 vehicle plus $13,720 property plus $12,000 capped injury minus $2,000 deductible). All damage figures are consistent with benchmark ranges for total loss collisions, and fraud risk is low with a score of 0.219.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "reason": "Policy rules DOC-2 (theft) and DOC-3 (injury claim > $15,000) do not mandate a police report for this single vehicle collision with an injury claim of $13,720; 'unknown' is typical, appearing in 35.0% of single vehicle collision claims.",
+     "field": "police_report_available",
+     "value": "unknown",
+     "classification": "expected"
+    },
+    {
+     "classification": "expected",
+     "reason": "Per DEF-2, property_damage pertains to third-party damage and is independent of the first-party property claim; an 'unknown' value occurs in 35.7% of single vehicle collision claims.",
+     "value": "unknown",
+     "field": "property_damage"
+    },
+    {
+     "field": "auto_year",
+     "classification": "data_error",
+     "value": "2002",
+     "reason": "Per DEF-4, implausible make/model/year combinations are data errors; the Audi A5 was not introduced until 2007, making a 2002 Audi A5 an impossible combination."
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0546 was filed on 2015-01-17 for a single-vehicle side collision occurring on 2015-01-07 in Hillsdale, VA, resulting in a rated total loss. The insured claims a total of $75,460 ($13,720 injury, $13,720 property, and $48,020 vehicle) against a policy bound on 2002-06-30 with 100/300 limits and a $2,000 deductible. An ambulance was dispatched, two witnesses were noted, and no third-party bodily injuries occurred.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "notes": "No components exceed the typical benchmark range for a total loss single-vehicle collision. In accordance with policy DEF-2, non-zero injury/property claims alongside zero third-party bodily injuries are standard. Amounts appear plausible.",
+    "confidence": "high",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th\u201390th percentile) based on 92 benchmark claims for Single Vehicle Collision / Total Loss.",
+     "Injury claim of $13,720 is within the typical range of $4,716 to $14,988 (median $7,290).",
+     "Property claim of $13,720 is within the typical range of $4,741 to $14,082 (median $7,040).",
+     "Vehicle claim of $48,020 is within the typical range of $32,774 to $56,952 (median $45,295).",
+     "Total claim amount of $75,460 is within the typical range of $45,010 to $81,232 (median $60,520)."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "fraud_score": 0.219,
+    "notes": "Claim C0546 exhibits low fraud risk based on the model score and absence of red flags.",
+    "evidence": [
+     "Fraud score is 0.219, which falls in the 'low' band (< 0.24, uncertain band [0.24, 0.8]).",
+     "The fraud score 0.219 is well below the decision threshold of 0.599.",
+     "Intake forwarded no red flags.",
+     "Per the verdict rule, a score below the decision threshold with no independent corroboration or red flags is rated 'ok'."
+    ],
+    "key_factors": [
+     "Fraud score 0.219 (band: low, threshold: 0.599)",
+     "Long tenure as customer (230 months)",
+     "No red flags forwarded by Intake"
+    ]
+   },
+   "policy": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "notes": "Claim is covered, but a sub-limit is exceeded (LIM-3). No mandatory documentation is missing as injury claim is under the $15,000 threshold of DOC-3, and claim was filed within 10 days.",
+    "payable_amount": 71740,
+    "evidence": [
+     "Under LIM-3, the medical payments sub-limit is $12,000; the claimed injury amount of $13,720 exceeds this limit by $1,720, which is not payable.",
+     "Under LIM-2, the vehicle claim of $48,020 is within the actual cash value cap of $55,879; no appraisal is required.",
+     "Under LIM-1, the policy deductible of $2,000 is applied.",
+     "Under LIM-4/LIM-5, total exposure of $75,460 is within policy liability limits ($100,000 / $300,000).",
+     "Payable amount after limits and deductible is $71,740 (total non-payable is $3,720)."
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "documentation_required": []
+   }
+  },
+  "supervisor": {
+   "confidence": "high",
+   "rework_reason": "",
+   "rework_agent": "none",
+   "documents_requested": [],
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "decision": "approve",
+   "key_reasons": [
+    "Claim is fully covered with no fraud indicators (fraud score 0.219, 230 months customer tenure).",
+    "Injury claim of $13,720 exceeds the LIM-3 medical sub-limit of $12,000, leaving $1,720 non-payable.",
+    "Application of the $2,000 deductible under LIM-1 results in a net payable amount of $71,740.",
+    "Component damages fall within standard benchmarks for single-vehicle total loss claims."
+   ],
+   "explanation": "Claim C0546 is approved for payment in the net amount of $71,740. The incident was reported 10 days after the collision, satisfying DOC-1, and no additional documentation is required under DOC-3 because the injury claim of $13,720 falls below the $15,000 threshold. Under LIM-3, the medical payments sub-limit is capped at $12,000, so the $1,720 claimed above this limit is not payable. Applying the $2,000 comprehensive/collision deductible under LIM-1 yields the final payable amount of $71,740 ($48,020 vehicle plus $13,720 property plus $12,000 capped injury minus $2,000 deductible). All damage figures are consistent with benchmark ranges for total loss collisions, and fraud risk is low with a score of 0.219."
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879163.401,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "reason": "Policy rules DOC-2 (theft) and DOC-3 (injury claim > $15,000) do not mandate a police report for this single vehicle collision with an injury claim of $13,720; 'unknown' is typical, appearing in 35.0% of single vehicle collision claims.",
+      "field": "police_report_available",
+      "value": "unknown",
+      "classification": "expected"
+     },
+     {
+      "classification": "expected",
+      "reason": "Per DEF-2, property_damage pertains to third-party damage and is independent of the first-party property claim; an 'unknown' value occurs in 35.7% of single vehicle collision claims.",
+      "value": "unknown",
+      "field": "property_damage"
+     },
+     {
+      "field": "auto_year",
+      "classification": "data_error",
+      "value": "2002",
+      "reason": "Per DEF-4, implausible make/model/year combinations are data errors; the Audi A5 was not introduced until 2007, making a 2002 Audi A5 an impossible combination."
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0546 was filed on 2015-01-17 for a single-vehicle side collision occurring on 2015-01-07 in Hillsdale, VA, resulting in a rated total loss. The insured claims a total of $75,460 ($13,720 injury, $13,720 property, and $48,020 vehicle) against a policy bound on 2002-06-30 with 100/300 limits and a $2,000 deductible. An ambulance was dispatched, two witnesses were noted, and no third-party bodily injuries occurred.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 5280,
+   "cached_calls": 3,
+   "seconds": 23.74,
+   "error": null
+  },
+  {
+   "t": 1795879163.401,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879180.7,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "notes": "No components exceed the typical benchmark range for a total loss single-vehicle collision. In accordance with policy DEF-2, non-zero injury/property claims alongside zero third-party bodily injuries are standard. Amounts appear plausible.",
+    "confidence": "high",
+    "evidence": [
+     "All claimed amounts fall within the typical range (10th\u201390th percentile) based on 92 benchmark claims for Single Vehicle Collision / Total Loss.",
+     "Injury claim of $13,720 is within the typical range of $4,716 to $14,988 (median $7,290).",
+     "Property claim of $13,720 is within the typical range of $4,741 to $14,082 (median $7,040).",
+     "Vehicle claim of $48,020 is within the typical range of $32,774 to $56,952 (median $45,295).",
+     "Total claim amount of $75,460 is within the typical range of $45,010 to $81,232 (median $60,520)."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5455,
+   "cached_calls": 0,
+   "seconds": 17.29,
+   "error": null
+  },
+  {
+   "t": 1795879174.349,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "risk_level": "low",
+    "fraud_score": 0.219,
+    "notes": "Claim C0546 exhibits low fraud risk based on the model score and absence of red flags.",
+    "evidence": [
+     "Fraud score is 0.219, which falls in the 'low' band (< 0.24, uncertain band [0.24, 0.8]).",
+     "The fraud score 0.219 is well below the decision threshold of 0.599.",
+     "Intake forwarded no red flags.",
+     "Per the verdict rule, a score below the decision threshold with no independent corroboration or red flags is rated 'ok'."
+    ],
+    "key_factors": [
+     "Fraud score 0.219 (band: low, threshold: 0.599)",
+     "Long tenure as customer (230 months)",
+     "No red flags forwarded by Intake"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 5069,
+   "cached_calls": 0,
+   "seconds": 10.93,
+   "error": null
+  },
+  {
+   "t": 1795879185.101,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3"
+    ],
+    "notes": "Claim is covered, but a sub-limit is exceeded (LIM-3). No mandatory documentation is missing as injury claim is under the $15,000 threshold of DOC-3, and claim was filed within 10 days.",
+    "payable_amount": 71740,
+    "evidence": [
+     "Under LIM-3, the medical payments sub-limit is $12,000; the claimed injury amount of $13,720 exceeds this limit by $1,720, which is not payable.",
+     "Under LIM-2, the vehicle claim of $48,020 is within the actual cash value cap of $55,879; no appraisal is required.",
+     "Under LIM-1, the policy deductible of $2,000 is applied.",
+     "Under LIM-4/LIM-5, total exposure of $75,460 is within policy liability limits ($100,000 / $300,000).",
+     "Payable amount after limits and deductible is $71,740 (total non-payable is $3,720)."
+    ],
+    "verdict": "concern",
+    "confidence": "high",
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0546"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "medical injury documentation police report requirements single vehicle"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "DOC-1 DOC-4 documentation required"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12328,
+   "cached_calls": 0,
+   "seconds": 21.68,
+   "error": null
+  },
+  {
+   "t": 1795879185.104,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795879201.189,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "rework_reason": "",
+    "rework_agent": "none",
+    "documents_requested": [],
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "decision": "approve",
+    "key_reasons": [
+     "Claim is fully covered with no fraud indicators (fraud score 0.219, 230 months customer tenure).",
+     "Injury claim of $13,720 exceeds the LIM-3 medical sub-limit of $12,000, leaving $1,720 non-payable.",
+     "Application of the $2,000 deductible under LIM-1 results in a net payable amount of $71,740.",
+     "Component damages fall within standard benchmarks for single-vehicle total loss claims."
+    ],
+    "explanation": "Claim C0546 is approved for payment in the net amount of $71,740. The incident was reported 10 days after the collision, satisfying DOC-1, and no additional documentation is required under DOC-3 because the injury claim of $13,720 falls below the $15,000 threshold. Under LIM-3, the medical payments sub-limit is capped at $12,000, so the $1,720 claimed above this limit is not payable. Applying the $2,000 comprehensive/collision deductible under LIM-1 yields the final payable amount of $71,740 ($48,020 vehicle plus $13,720 property plus $12,000 capped injury minus $2,000 deductible). All damage figures are consistent with benchmark ranges for total loss collisions, and fraud risk is low with a score of 0.219."
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4492,
+   "cached_calls": 0,
+   "seconds": 16.08,
+   "error": null
+  },
+  {
+   "t": 1795879201.19,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879201.192,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

@@ -1,0 +1,377 @@
+{
+ "claim_id": "C0128",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 75.5,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 42820,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0128 involves a single-vehicle collision resulting in $63,840 in total claimed damages, which falls within applicable policy limits and damage benchmarks under LIM-1 through LIM-5. However, under review policy DEC-1, an investigation is required because the fraud evaluation identified a medium risk level with a fraud score of 0.741, exceeding the 0.599 review threshold. The fraud model's main reasons for concern included the major damage severity, the presence of three witnesses, and the single-vehicle accident profile. Furthermore, 3 out of the 5 most comparable historical claims (60%) were determined to be fraudulent, well above the 25% baseline rate. The claim should therefore be referred for investigation to resolve these fraud indicators before any settlement can be approved.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "summary": "Claim C0128 is a single-vehicle front collision involving a 2006 BMW X5 that occurred on February 6, 2015, in Northbend, NY, resulting in major damage. The fire department responded, a police report is available, and three witnesses were present. The total claimed amount is $63,840 ($42,560 vehicle, $10,640 property, and $10,640 injury) under an Ohio policy bound on May 13, 2001, and filed on March 6, 2015.",
+   "anomalies": [],
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are consistent with incident severity and within normal distribution for comparable claims. No indicators of inflation found.",
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall well within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (benchmark of 91 reference claims).",
+     "Injury claim of $10,640 is within typical range ($4,650 to $14,940, median $8,080). Per policy DEF-2, bodily_injuries=0 refers to third parties and does not preclude first-party injury claims.",
+     "Property claim of $10,640 is within typical range ($5,160 to $17,180, median $8,960).",
+     "Vehicle claim of $42,560 is within typical range ($32,550 to $66,570, median $48,440).",
+     "Total claim amount of $63,840 is within typical range ($45,540 to $92,730, median $64,200), deviating by only -0.6% from the median."
+    ],
+    "inflated_components": []
+   },
+   "fraud": {
+    "confidence": "medium",
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "number_of_vehicles_involved = 1 (+0.243 SHAP)",
+     "insured_hobbies = basketball (-1.011 SHAP)",
+     "incident_type = Single Vehicle Collision (-0.257 SHAP)"
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.741,
+    "evidence": [
+     "Classifier fraud score of 0.741 falls in the uncertain band [0.24, 0.80], exceeding the decision threshold of 0.599.",
+     "SHAP analysis shows primary positive risk driver is incident_severity='Major Damage' (+2.547), along with witnesses=3 (+0.343) and number_of_vehicles_involved=1 (+0.243); offset partially by insured_hobbies='basketball' (-1.011) and incident_type='Single Vehicle Collision' (-0.257).",
+     "Among 5 most similar past claims, 3 of 5 (60%) were determined to be fraud, substantially higher than the 25% historical baseline rate."
+    ],
+    "notes": "Fraud score is 0.741 in the uncertain band, supported by an elevated rate of fraud among similar past claims (3 of 5). Investigation is warranted, justifying a verdict of concern."
+   },
+   "policy": {
+    "documentation_required": [],
+    "notes": "The claim is fully covered, falls within all policy limits, meets filing deadlines and documentation standards, and has a valid deductible applied.",
+    "evidence": [
+     "Claim filed 28 days after the incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $42,560 is below the vehicle ACV limit of $65,791, with no appraisal required (LIM-2).",
+     "Injury claim of $10,640 is within the $12,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $63,840 is within the 100/300 liability limits (LIM-4/LIM-5).",
+     "Police report is available ('YES'), satisfying documentation requirements (DOC-3).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a net payable amount of $61,840."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DEF-2"
+    ],
+    "confidence": "high",
+    "payable_amount": 61840,
+    "verdict": "ok"
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "decision": "investigate",
+   "confidence": "high",
+   "key_reasons": [
+    "Fraud risk is rated medium with a fraud score of 0.741, which exceeds the review threshold of 0.599 (DEC-1).",
+    "Historical comparison shows 3 of the 5 most similar claims (60%) were determined to be fraudulent versus a 25% baseline.",
+    "The fraud model flagged elevated risk due to major incident severity, three reported witnesses, and a single-vehicle crash profile."
+   ],
+   "explanation": "Claim C0128 involves a single-vehicle collision resulting in $63,840 in total claimed damages, which falls within applicable policy limits and damage benchmarks under LIM-1 through LIM-5. However, under review policy DEC-1, an investigation is required because the fraud evaluation identified a medium risk level with a fraud score of 0.741, exceeding the 0.599 review threshold. The fraud model's main reasons for concern included the major damage severity, the presence of three witnesses, and the single-vehicle accident profile. Furthermore, 3 out of the 5 most comparable historical claims (60%) were determined to be fraudulent, well above the 25% baseline rate. The claim should therefore be referred for investigation to resolve these fraud indicators before any settlement can be approved.",
+   "recommend_escalation": false,
+   "rework_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795875940.941,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "summary": "Claim C0128 is a single-vehicle front collision involving a 2006 BMW X5 that occurred on February 6, 2015, in Northbend, NY, resulting in major damage. The fire department responded, a police report is available, and three witnesses were present. The total claimed amount is $63,840 ($42,560 vehicle, $10,640 property, and $10,640 injury) under an Ohio policy bound on May 13, 2001, and filed on March 6, 2015.",
+    "anomalies": [],
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "insured_relationship"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 13853,
+   "cached_calls": 0,
+   "seconds": 39.93,
+   "error": null
+  },
+  {
+   "t": 1795875940.941,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795875951.681,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are consistent with incident severity and within normal distribution for comparable claims. No indicators of inflation found.",
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "All claim components fall well within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (benchmark of 91 reference claims).",
+     "Injury claim of $10,640 is within typical range ($4,650 to $14,940, median $8,080). Per policy DEF-2, bodily_injuries=0 refers to third parties and does not preclude first-party injury claims.",
+     "Property claim of $10,640 is within typical range ($5,160 to $17,180, median $8,960).",
+     "Vehicle claim of $42,560 is within typical range ($32,550 to $66,570, median $48,440).",
+     "Total claim amount of $63,840 is within typical range ($45,540 to $92,730, median $64,200), deviating by only -0.6% from the median."
+    ],
+    "inflated_components": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4488,
+   "cached_calls": 0,
+   "seconds": 10.74,
+   "error": null
+  },
+  {
+   "t": 1795875958.044,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "medium",
+    "risk_level": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "witnesses = 3 (+0.343 SHAP)",
+     "number_of_vehicles_involved = 1 (+0.243 SHAP)",
+     "insured_hobbies = basketball (-1.011 SHAP)",
+     "incident_type = Single Vehicle Collision (-0.257 SHAP)"
+    ],
+    "verdict": "concern",
+    "fraud_score": 0.741,
+    "evidence": [
+     "Classifier fraud score of 0.741 falls in the uncertain band [0.24, 0.80], exceeding the decision threshold of 0.599.",
+     "SHAP analysis shows primary positive risk driver is incident_severity='Major Damage' (+2.547), along with witnesses=3 (+0.343) and number_of_vehicles_involved=1 (+0.243); offset partially by insured_hobbies='basketball' (-1.011) and incident_type='Single Vehicle Collision' (-0.257).",
+     "Among 5 most similar past claims, 3 of 5 (60%) were determined to be fraud, substantially higher than the 25% historical baseline rate."
+    ],
+    "notes": "Fraud score is 0.741 in the uncertain band, supported by an elevated rate of fraud among similar past claims (3 of 5). Investigation is warranted, justifying a verdict of concern."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7884,
+   "cached_calls": 0,
+   "seconds": 17.09,
+   "error": null
+  },
+  {
+   "t": 1795875960.851,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "notes": "The claim is fully covered, falls within all policy limits, meets filing deadlines and documentation standards, and has a valid deductible applied.",
+    "evidence": [
+     "Claim filed 28 days after the incident, meeting the 30-day deadline (DOC-1).",
+     "Vehicle claim of $42,560 is below the vehicle ACV limit of $65,791, with no appraisal required (LIM-2).",
+     "Injury claim of $10,640 is within the $12,000 medical payments sub-limit (LIM-3).",
+     "Total exposure of $63,840 is within the 100/300 liability limits (LIM-4/LIM-5).",
+     "Police report is available ('YES'), satisfying documentation requirements (DOC-3).",
+     "Policy deductible of $2,000 applies (LIM-1), resulting in a net payable amount of $61,840."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DEF-2"
+    ],
+    "confidence": "high",
+    "payable_amount": 61840,
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0128"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party property damage injury claim documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property claim documentation filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12509,
+   "cached_calls": 0,
+   "seconds": 19.89,
+   "error": null
+  },
+  {
+   "t": 1795875960.852,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795875976.423,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "decision": "investigate",
+    "confidence": "high",
+    "key_reasons": [
+     "Fraud risk is rated medium with a fraud score of 0.741, which exceeds the review threshold of 0.599 (DEC-1).",
+     "Historical comparison shows 3 of the 5 most similar claims (60%) were determined to be fraudulent versus a 25% baseline.",
+     "The fraud model flagged elevated risk due to major incident severity, three reported witnesses, and a single-vehicle crash profile."
+    ],
+    "explanation": "Claim C0128 involves a single-vehicle collision resulting in $63,840 in total claimed damages, which falls within applicable policy limits and damage benchmarks under LIM-1 through LIM-5. However, under review policy DEC-1, an investigation is required because the fraud evaluation identified a medium risk level with a fraud score of 0.741, exceeding the 0.599 review threshold. The fraud model's main reasons for concern included the major damage severity, the presence of three witnesses, and the single-vehicle accident profile. Furthermore, 3 out of the 5 most comparable historical claims (60%) were determined to be fraudulent, well above the 25% baseline rate. The claim should therefore be referred for investigation to resolve these fraud indicators before any settlement can be approved.",
+    "recommend_escalation": false,
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4086,
+   "cached_calls": 0,
+   "seconds": 15.57,
+   "error": null
+  },
+  {
+   "t": 1795875976.423,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795875976.424,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

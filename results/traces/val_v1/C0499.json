@@ -1,0 +1,370 @@
+{
+ "claim_id": "C0499",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 431.7,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 48541,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0499 is covered under Collision coverage for a single-vehicle collision (rule COV-2), with all documentation requirements satisfied by the available police report (rule DOC-3). The vehicle claim of $53,360 is within the vehicle actual cash value limit of $87,552 (rule LIM-2), and all damage components are consistent with typical ranges for minor collisions with no signs of inflation. While the claimed injury amount of $13,340 exceeds the $12,000 medical payments sub-limit under rule LIM-3, the $1,340 excess is excluded from coverage, and the $1,000 deductible is applied under rule LIM-1. The fraud model indicates very low risk with a score of 0.033, supported by the policyholder's 304 months of tenure and zero red flags. Therefore, I recommend approving the claim for a net payable amount of $71,030.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "summary": "Claim C0499 was filed on 2015-02-01 for a single-vehicle side collision occurring on 2015-01-21 in Northbend, NC. The policy was bound on 2001-09-25 with 100/300 coverage limits and a $1,000 deductible, involving 1 third-party injury and third-party property damage. Total claimed damages of $73,370 ($13,340 injury, $6,670 property, and $53,360 vehicle) exactly equal the sum of the itemized components.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "reason": "Under policy DEF-4, implausible make/model/year combinations are classified as a data error; Saab ceased production of the 95 prior to model year 2013.",
+     "field": "auto_year",
+     "value": "2013",
+     "classification": "data_error"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation: All claim components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage across 94 reference claims.",
+     "Injury claim of $13,340 is within the typical range ($4,178 to $15,624, median $7,825).",
+     "Property claim of $6,670 is within the typical range ($4,381 to $15,088, median $7,500).",
+     "Vehicle claim of $53,360 is within the typical range ($28,600 to $63,315, median $46,220).",
+     "Total claim amount of $73,370 is within the typical range ($40,210 to $89,124, median $63,000)."
+    ],
+    "verdict": "ok",
+    "inflated_components": [],
+    "notes": "All claimed components are consistent with typical amounts for minor single-vehicle collisions. No components appear inflated."
+   },
+   "fraud": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.033, placing the claim in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags for claim C0499.",
+     "Insured has been a customer for 304 months with 4,866 days from policy bind date (2001-09-25) to incident date (2015-01-21).",
+     "Per Evidence Policy Rule 2, band 'low' with no red flags from Intake permits committing on the score alone."
+    ],
+    "fraud_score": 0.033,
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "Claim C0499 presents very low fraud risk based on classifier score and clean intake profile.",
+    "key_factors": [
+     "Fraud score 0.033 (low band)",
+     "Tenured customer (304 months, 4866 days policy to incident)",
+     "No intake red flags"
+    ],
+    "verdict": "ok"
+   },
+   "policy": {
+    "documentation_required": [],
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "verdict": "concern",
+    "evidence": [
+     "Single-vehicle collision is a covered incident type under Collision coverage (rule COV-2).",
+     "The vehicle claim of $53,360 is within the vehicle ACV limit of $87,552 (rule LIM-2).",
+     "The injury claim of $13,340 exceeds the medical payments sub-limit of $12,000 by $1,340, which is not payable (rule LIM-3).",
+     "A $1,000 deductible applies to the claim (rule LIM-1).",
+     "Total payable amount is $71,030 after applying the $1,000 deductible and deducting the $1,340 excess injury claim.",
+     "Police report is available ('YES'), satisfying documentation requirements (rule DOC-3)."
+    ],
+    "payable_amount": 71030,
+    "notes": "Claim C0499 is covered, but marked as concern because the injury claim exceeds the medical payments sub-limit under LIM-3. Excess of $1,340 is excluded from the payable total along with the $1,000 deductible."
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "decision": "approve",
+   "confidence": "high",
+   "escalation_reason": "",
+   "recommend_escalation": false,
+   "explanation": "Claim C0499 is covered under Collision coverage for a single-vehicle collision (rule COV-2), with all documentation requirements satisfied by the available police report (rule DOC-3). The vehicle claim of $53,360 is within the vehicle actual cash value limit of $87,552 (rule LIM-2), and all damage components are consistent with typical ranges for minor collisions with no signs of inflation. While the claimed injury amount of $13,340 exceeds the $12,000 medical payments sub-limit under rule LIM-3, the $1,340 excess is excluded from coverage, and the $1,000 deductible is applied under rule LIM-1. The fraud model indicates very low risk with a score of 0.033, supported by the policyholder's 304 months of tenure and zero red flags. Therefore, I recommend approving the claim for a net payable amount of $71,030.",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Single-vehicle collision is covered under Collision coverage (rule COV-2) and documentation is complete with a police report on file (rule DOC-3).",
+    "Vehicle claim of $53,360 is within the actual cash value limit of $87,552 (rule LIM-2), and all damage amounts fall within typical benchmark ranges.",
+    "Total payable amount is adjusted to $71,030 after applying the $1,000 deductible (rule LIM-1) and excluding the $1,340 excess over the $12,000 medical payments sub-limit (rule LIM-3).",
+    "Fraud risk is low with a score of 0.033, extensive customer tenure of 304 months, and no intake red flags."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876504.062,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "summary": "Claim C0499 was filed on 2015-02-01 for a single-vehicle side collision occurring on 2015-01-21 in Northbend, NC. The policy was bound on 2001-09-25 with 100/300 coverage limits and a $1,000 deductible, involving 1 third-party injury and third-party property damage. Total claimed damages of $73,370 ($13,340 injury, $6,670 property, and $53,360 vehicle) exactly equal the sum of the itemized components.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "reason": "Under policy DEF-4, implausible make/model/year combinations are classified as a data error; Saab ceased production of the 95 prior to model year 2013.",
+      "field": "auto_year",
+      "value": "2013",
+      "classification": "data_error"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0499"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12043,
+   "cached_calls": 0,
+   "seconds": 41.66,
+   "error": null
+  },
+  {
+   "t": 1795876504.062,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876514.433,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation: All claim components fall within the typical range (10th-90th percentile) for Single Vehicle Collision / Minor Damage across 94 reference claims.",
+     "Injury claim of $13,340 is within the typical range ($4,178 to $15,624, median $7,825).",
+     "Property claim of $6,670 is within the typical range ($4,381 to $15,088, median $7,500).",
+     "Vehicle claim of $53,360 is within the typical range ($28,600 to $63,315, median $46,220).",
+     "Total claim amount of $73,370 is within the typical range ($40,210 to $89,124, median $63,000)."
+    ],
+    "verdict": "ok",
+    "inflated_components": [],
+    "notes": "All claimed components are consistent with typical amounts for minor single-vehicle collisions. No components appear inflated."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0499"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4530,
+   "cached_calls": 0,
+   "seconds": 10.37,
+   "error": null
+  },
+  {
+   "t": 1795876515.438,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "score_fraud returned a fraud score of 0.033, placing the claim in the 'low' band (decision threshold 0.599, uncertain band [0.24, 0.8]).",
+     "Intake forwarded no red flags for claim C0499.",
+     "Insured has been a customer for 304 months with 4,866 days from policy bind date (2001-09-25) to incident date (2015-01-21).",
+     "Per Evidence Policy Rule 2, band 'low' with no red flags from Intake permits committing on the score alone."
+    ],
+    "fraud_score": 0.033,
+    "confidence": "high",
+    "risk_level": "low",
+    "notes": "Claim C0499 presents very low fraud risk based on classifier score and clean intake profile.",
+    "key_factors": [
+     "Fraud score 0.033 (low band)",
+     "Tenured customer (304 months, 4866 days policy to incident)",
+     "No intake red flags"
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0499"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4711,
+   "cached_calls": 0,
+   "seconds": 11.36,
+   "error": null
+  },
+  {
+   "t": 1795876525.614,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "verdict": "concern",
+    "evidence": [
+     "Single-vehicle collision is a covered incident type under Collision coverage (rule COV-2).",
+     "The vehicle claim of $53,360 is within the vehicle ACV limit of $87,552 (rule LIM-2).",
+     "The injury claim of $13,340 exceeds the medical payments sub-limit of $12,000 by $1,340, which is not payable (rule LIM-3).",
+     "A $1,000 deductible applies to the claim (rule LIM-1).",
+     "Total payable amount is $71,030 after applying the $1,000 deductible and deducting the $1,340 excess injury claim.",
+     "Police report is available ('YES'), satisfying documentation requirements (rule DOC-3)."
+    ],
+    "payable_amount": 71030,
+    "notes": "Claim C0499 is covered, but marked as concern because the injury claim exceeds the medical payments sub-limit under LIM-3. Excess of $1,340 is excluded from the payable total along with the $1,000 deductible."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0499"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third-party bodily injury property damage documentation medical records"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "authorities contacted other minor damage single vehicle collision review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11881,
+   "cached_calls": 0,
+   "seconds": 21.53,
+   "error": null
+  },
+  {
+   "t": 1795876525.616,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795876894.12,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "decision": "approve",
+    "confidence": "high",
+    "escalation_reason": "",
+    "recommend_escalation": false,
+    "explanation": "Claim C0499 is covered under Collision coverage for a single-vehicle collision (rule COV-2), with all documentation requirements satisfied by the available police report (rule DOC-3). The vehicle claim of $53,360 is within the vehicle actual cash value limit of $87,552 (rule LIM-2), and all damage components are consistent with typical ranges for minor collisions with no signs of inflation. While the claimed injury amount of $13,340 exceeds the $12,000 medical payments sub-limit under rule LIM-3, the $1,340 excess is excluded from coverage, and the $1,000 deductible is applied under rule LIM-1. The fraud model indicates very low risk with a score of 0.033, supported by the policyholder's 304 months of tenure and zero red flags. Therefore, I recommend approving the claim for a net payable amount of $71,030.",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Single-vehicle collision is covered under Collision coverage (rule COV-2) and documentation is complete with a police report on file (rule DOC-3).",
+     "Vehicle claim of $53,360 is within the actual cash value limit of $87,552 (rule LIM-2), and all damage amounts fall within typical benchmark ranges.",
+     "Total payable amount is adjusted to $71,030 after applying the $1,000 deductible (rule LIM-1) and excluding the $1,340 excess over the $12,000 medical payments sub-limit (rule LIM-3).",
+     "Fraud risk is low with a score of 0.033, extensive customer tenure of 304 months, and no intake red flags."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 15376,
+   "cached_calls": 0,
+   "seconds": 368.5,
+   "error": null
+  },
+  {
+   "t": 1795876894.121,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876894.123,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

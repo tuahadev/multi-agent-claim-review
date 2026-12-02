@@ -1,0 +1,411 @@
+{
+ "claim_id": "C0251",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 43.3,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 18656,
+  "cached_calls": 9,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0251 is recommended for formal claims investigation under rule DEC-1 due to an elevated fraud screening score and identified component inflation. The fraud screening model returned a high risk score of 0.952, well above the 0.599 review threshold, driven primarily by the major incident severity, demographic characteristics, and high umbrella policy limit. Furthermore, the damage review flagged potential inflation, noting that the $58,800 vehicle claim and $14,700 property claim both exceed the 90th percentile benchmarks (+27.8% and +89.4% above median levels, respectively) and surpass all comparable peer claims. While the multi-vehicle collision is an eligible loss type under collision coverage (COV-2), an adjuster and SIU examination are required to verify the physical damage and component costs before any settlement can be authorized.",
+ "state": {
+  "intake": {
+   "summary": "Claim C0251 is a multi-vehicle side collision involving 3 vehicles that occurred on 2015-02-27 at 2:00 AM in Northbend, SC. The accident resulted in 1 third-party bodily injury and major damage, with 2 witnesses present. The insured claims $80,850 in total ($58,800 vehicle claim, $14,700 property claim, and $7,350 injury claim) under an Ohio policy bound on 2002-09-22, and the claim was filed on 2015-03-18 (19 days post-incident).",
+   "anomalies": [
+    {
+     "field": "police_report_available",
+     "reason": "Per DOC-3, a police report is mandatory only for theft claims (DOC-2) or injury claims exceeding $15,000; here the injury claim is $7,350. Furthermore, reference data indicates 32.7% of multi-vehicle collision claims lack a police report.",
+     "classification": "expected",
+     "value": "NO"
+    },
+    {
+     "field": "months_as_customer",
+     "reason": "The policy was bound on 2002-09-22 (149 months prior to incident), whereas months_as_customer is 111 months; given the insured's age (27) and relationship ('other-relative'), this is consistent with being added to an existing policy around age 17-18.",
+     "value": "111",
+     "classification": "expected"
+    }
+   ],
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "typical_range_deviation: vehicle_claim of $58,800 exceeds the 90th percentile ($54,654; median $46,000, +27.8% deviation) for Multi-vehicle Collision / Major Damage claims.",
+     "typical_range_deviation: property_claim of $14,700 exceeds the 90th percentile ($14,596; median $7,760, +89.4% deviation).",
+     "typical_range_deviation: total_claim_amount of $80,850 exceeds the 90th percentile ($78,562; median $64,100, +26.1% deviation).",
+     "find_similar_claims: The median vehicle_claim among 5 most similar claims is $51,440 and median total_claim_amount is $69,480. Claim C0251 exceeds all 5 similar claims in both vehicle_claim (next highest $54,390) and total_claim_amount (next highest $77,110).",
+     "typical_range_deviation: injury_claim of $7,350 is within typical range ($4,754 to $14,452; median $7,460)."
+    ],
+    "notes": "Both vehicle and property claim amounts are above the 90th percentile benchmark for similar multi-vehicle collisions with major damage, pushing the total claim amount above typical ranges and beyond all closely matched reference claims. Needs adjuster review for potential component inflation.",
+    "confidence": "high",
+    "verdict": "concern",
+    "inflated_components": [
+     "property_claim",
+     "vehicle_claim",
+     "total_claim_amount"
+    ]
+   },
+   "fraud": {
+    "notes": "Claim C0251 yielded a high fraud score of 0.952, well above the 0.599 threshold, driven mainly by severe damage and policy/demographic attributes. Requires detailed adjuster review / SIU examination.",
+    "fraud_score": 0.952,
+    "evidence": [
+     "Fraud score is 0.952 (band: high), which is at or above the decision threshold of 0.599.",
+     "Verdict rule applied: 'concern' because the score is at or above the decision threshold (0.952 >= 0.599). Reject is not warranted as there is no overwhelming independent evidence of fraud (no Intake red flags).",
+     "SHAP explanation indicates primary risk-increasing drivers: incident_severity = Major Damage (+2.547 SHAP), insured_hobbies = yachting (+0.812 SHAP), umbrella_limit = 5,000,000 (+0.400 SHAP), and age = 27 (+0.390 SHAP).",
+     "SHAP risk-lowering factor: property_damage = NO (-0.526 SHAP)."
+    ],
+    "risk_level": "high",
+    "confidence": "high",
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = yachting (+0.812 SHAP)",
+     "property_damage = NO (-0.526 SHAP)",
+     "umbrella_limit = 5000000 (+0.400 SHAP)",
+     "age = 27 (+0.390 SHAP)"
+    ]
+   },
+   "policy": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All policy requirements and limits are met. No documentation gaps or review triggers identified.",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim filed 19 days after the incident, satisfying the 30-day reporting requirement (DOC-1).",
+     "Vehicle claim of $58,800 is below the vehicle actual cash value cap of $80,688; no appraisal needed (LIM-2).",
+     "Injury claim of $7,350 is within the $16,000 medical payments sub-limit (LIM-3) and does not exceed $15,000, so no police report is required (DOC-3).",
+     "Total claim exposure of $80,850 is well within the 250/500 CSL liability and $5,000,000 umbrella limits (LIM-4/LIM-5).",
+     "Deductible of $500 applied (LIM-1), leaving a payable amount of $80,350."
+    ],
+    "payable_amount": 80350
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "confidence": "high",
+   "explanation": "Claim C0251 is recommended for formal claims investigation under rule DEC-1 due to an elevated fraud screening score and identified component inflation. The fraud screening model returned a high risk score of 0.952, well above the 0.599 review threshold, driven primarily by the major incident severity, demographic characteristics, and high umbrella policy limit. Furthermore, the damage review flagged potential inflation, noting that the $58,800 vehicle claim and $14,700 property claim both exceed the 90th percentile benchmarks (+27.8% and +89.4% above median levels, respectively) and surpass all comparable peer claims. While the multi-vehicle collision is an eligible loss type under collision coverage (COV-2), an adjuster and SIU examination are required to verify the physical damage and component costs before any settlement can be authorized.",
+   "decision": "investigate",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Fraud screening score of 0.952 significantly exceeds the review threshold of 0.599, resulting in a specialist verdict of concern.",
+    "Damage review flagged potential component inflation, with the $58,800 vehicle claim and $14,700 property claim exceeding 90th percentile benchmarks and all five similar reference claims.",
+    "Total claimed amount of $80,850 deviates +26.1% above the median for major-damage multi-vehicle collisions."
+   ],
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878982.867,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "summary": "Claim C0251 is a multi-vehicle side collision involving 3 vehicles that occurred on 2015-02-27 at 2:00 AM in Northbend, SC. The accident resulted in 1 third-party bodily injury and major damage, with 2 witnesses present. The insured claims $80,850 in total ($58,800 vehicle claim, $14,700 property claim, and $7,350 injury claim) under an Ohio policy bound on 2002-09-22, and the claim was filed on 2015-03-18 (19 days post-incident).",
+    "anomalies": [
+     {
+      "field": "police_report_available",
+      "reason": "Per DOC-3, a police report is mandatory only for theft claims (DOC-2) or injury claims exceeding $15,000; here the injury claim is $7,350. Furthermore, reference data indicates 32.7% of multi-vehicle collision claims lack a police report.",
+      "classification": "expected",
+      "value": "NO"
+     },
+     {
+      "field": "months_as_customer",
+      "reason": "The policy was bound on 2002-09-22 (149 months prior to incident), whereas months_as_customer is 111 months; given the insured's age (27) and relationship ('other-relative'), this is consistent with being added to an existing policy around age 17-18.",
+      "value": "111",
+      "classification": "expected"
+     }
+    ],
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.18,
+   "error": null
+  },
+  {
+   "t": 1795878982.867,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795878983.56,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "typical_range_deviation: vehicle_claim of $58,800 exceeds the 90th percentile ($54,654; median $46,000, +27.8% deviation) for Multi-vehicle Collision / Major Damage claims.",
+     "typical_range_deviation: property_claim of $14,700 exceeds the 90th percentile ($14,596; median $7,760, +89.4% deviation).",
+     "typical_range_deviation: total_claim_amount of $80,850 exceeds the 90th percentile ($78,562; median $64,100, +26.1% deviation).",
+     "find_similar_claims: The median vehicle_claim among 5 most similar claims is $51,440 and median total_claim_amount is $69,480. Claim C0251 exceeds all 5 similar claims in both vehicle_claim (next highest $54,390) and total_claim_amount (next highest $77,110).",
+     "typical_range_deviation: injury_claim of $7,350 is within typical range ($4,754 to $14,452; median $7,460)."
+    ],
+    "notes": "Both vehicle and property claim amounts are above the 90th percentile benchmark for similar multi-vehicle collisions with major damage, pushing the total claim amount above typical ranges and beyond all closely matched reference claims. Needs adjuster review for potential component inflation.",
+    "confidence": "high",
+    "verdict": "concern",
+    "inflated_components": [
+     "property_claim",
+     "vehicle_claim",
+     "total_claim_amount"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.66,
+   "error": null
+  },
+  {
+   "t": 1795879011.425,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claim C0251 yielded a high fraud score of 0.952, well above the 0.599 threshold, driven mainly by severe damage and policy/demographic attributes. Requires detailed adjuster review / SIU examination.",
+    "fraud_score": 0.952,
+    "evidence": [
+     "Fraud score is 0.952 (band: high), which is at or above the decision threshold of 0.599.",
+     "Verdict rule applied: 'concern' because the score is at or above the decision threshold (0.952 >= 0.599). Reject is not warranted as there is no overwhelming independent evidence of fraud (no Intake red flags).",
+     "SHAP explanation indicates primary risk-increasing drivers: incident_severity = Major Damage (+2.547 SHAP), insured_hobbies = yachting (+0.812 SHAP), umbrella_limit = 5,000,000 (+0.400 SHAP), and age = 27 (+0.390 SHAP).",
+     "SHAP risk-lowering factor: property_damage = NO (-0.526 SHAP)."
+    ],
+    "risk_level": "high",
+    "confidence": "high",
+    "verdict": "concern",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "insured_hobbies = yachting (+0.812 SHAP)",
+     "property_damage = NO (-0.526 SHAP)",
+     "umbrella_limit = 5000000 (+0.400 SHAP)",
+     "age = 27 (+0.390 SHAP)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9860,
+   "cached_calls": 0,
+   "seconds": 28.45,
+   "error": null
+  },
+  {
+   "t": 1795878993.016,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "verdict": "ok",
+    "confidence": "high",
+    "notes": "All policy requirements and limits are met. No documentation gaps or review triggers identified.",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "evidence": [
+     "Multi-vehicle collision is a covered incident type under Collision coverage (COV-2).",
+     "Claim filed 19 days after the incident, satisfying the 30-day reporting requirement (DOC-1).",
+     "Vehicle claim of $58,800 is below the vehicle actual cash value cap of $80,688; no appraisal needed (LIM-2).",
+     "Injury claim of $7,350 is within the $16,000 medical payments sub-limit (LIM-3) and does not exceed $15,000, so no police report is required (DOC-3).",
+     "Total claim exposure of $80,850 is well within the 250/500 CSL liability and $5,000,000 umbrella limits (LIM-4/LIM-5).",
+     "Deductible of $500 applied (LIM-1), leaving a payable amount of $80,350."
+    ],
+    "payable_amount": 80350
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0251"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 0,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report requirement bodily injury multi vehicle collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required major damage collision filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 4193,
+   "cached_calls": 2,
+   "seconds": 9.96,
+   "error": null
+  },
+  {
+   "t": 1795879011.427,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, policy vs fraud"
+   ]
+  },
+  {
+   "t": 1795879025.986,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "confidence": "high",
+    "explanation": "Claim C0251 is recommended for formal claims investigation under rule DEC-1 due to an elevated fraud screening score and identified component inflation. The fraud screening model returned a high risk score of 0.952, well above the 0.599 review threshold, driven primarily by the major incident severity, demographic characteristics, and high umbrella policy limit. Furthermore, the damage review flagged potential inflation, noting that the $58,800 vehicle claim and $14,700 property claim both exceed the 90th percentile benchmarks (+27.8% and +89.4% above median levels, respectively) and surpass all comparable peer claims. While the multi-vehicle collision is an eligible loss type under collision coverage (COV-2), an adjuster and SIU examination are required to verify the physical damage and component costs before any settlement can be authorized.",
+    "decision": "investigate",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Fraud screening score of 0.952 significantly exceeds the review threshold of 0.599, resulting in a specialist verdict of concern.",
+     "Damage review flagged potential component inflation, with the $58,800 vehicle claim and $14,700 property claim exceeding 90th percentile benchmarks and all five similar reference claims.",
+     "Total claimed amount of $80,850 deviates +26.1% above the median for major-damage multi-vehicle collisions."
+    ],
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4603,
+   "cached_calls": 0,
+   "seconds": 14.55,
+   "error": null
+  },
+  {
+   "t": 1795879025.987,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879025.989,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

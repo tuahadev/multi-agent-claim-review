@@ -1,0 +1,398 @@
+{
+ "claim_id": "C0173",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 71.7,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 40351,
+  "cached_calls": 0,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0173 involves a multi-vehicle collision resulting in $48,100 in total claimed damages, corresponding to a net payable amount of $47,600 after the $500 policy deductible under rule LIM-1. While policy documentation and component amounts satisfy all applicable coverage limits under rules LIM-2, LIM-3, and LIM-4/LIM-5, the statistical fraud model returned a score of 0.842, categorizing the claim as high risk. The fraud model's primary driver was the incident severity being recorded as major damage. Under decision policy DEC-1, claims exhibiting high fraud risk require an investigation before any payment can be authorized. A claims investigator should review the available police report and obtain statements from the two listed witnesses to substantiate the circumstances of the loss.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "classification": "expected",
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage describes third-party property damage; lookup confirms 36.0% of multi-vehicle collision claims have an unknown value, making this common and expected."
+    },
+    {
+     "value": "8",
+     "field": "months_as_customer",
+     "reason": "Policy bind date is 2003-02-11, which is 4,395 days (~144 months) prior to the incident on 2015-02-23, conflicting with the recorded 8 months as customer.",
+     "classification": "data_error"
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0173 is a multi-vehicle front collision involving 3 vehicles that occurred on 23 February 2015 in Hillsdale, PA, causing major damage to the insured's 2014 Volkswagen Jetta. Authorities (Fire) were contacted, a police report is available, and 2 witnesses were present. The total claim of $48,100 exactly reconciles with its components ($11,100 injury, $7,400 property, and $29,600 vehicle) and was filed 8 days after the incident under a policy bound on 11 February 2003."
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are reasonable and plausible for a multi-vehicle collision with major damage. No inflation detected.",
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range deviation analysis against 105 Multi-vehicle Collision / Major Damage claims shows no components above the typical range (any_above_range: false).",
+     "Injury claim of $11,100 is within the typical range ($4,754 - $14,452, median $7,460).",
+     "Property claim of $7,400 is within the typical range ($5,014 - $14,596, median $7,760).",
+     "Vehicle claim of $29,600 is below the typical range ($31,260 - $54,654, median $46,000).",
+     "Total claim amount of $48,100 is within the typical range ($43,500 - $78,562, median $64,100)."
+    ]
+   },
+   "fraud": {
+    "notes": "The statistical classifier places claim C0173 in the high fraud risk band (score 0.842), largely driven by incident severity (Major Damage). However, corroborating circumstances (police report available, fire department contacted, 2 witnesses) indicate that outright rejection is not justified. A verdict of concern is warranted for targeted investigation.",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_education_level: MD (+0.318 SHAP)",
+     "insured_hobbies: kayaking (-0.507 SHAP)",
+     "months_as_customer: 8 (-0.402 SHAP)",
+     "number_of_vehicles_involved: 3 (-0.322 SHAP)"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned fraud score 0.842 (high band, above decision threshold 0.599).",
+     "SHAP explanation reveals incident_severity = 'Major Damage' is the primary driver elevating risk (SHAP +2.547), followed by insured_education_level = 'MD' (SHAP +0.318).",
+     "Mitigating factors include insured_hobbies = 'kayaking' (SHAP -0.507), months_as_customer = 8 (SHAP -0.402), and number_of_vehicles_involved = 3 (SHAP -0.322).",
+     "Police report is available (YES), Fire authorities attended, and 2 witnesses were present, indicating legitimate accident corroboration despite the high statistical score."
+    ],
+    "fraud_score": 0.842,
+    "risk_level": "high",
+    "verdict": "concern"
+   },
+   "policy": {
+    "payable_amount": 47600,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 8 days after incident date (2015-02-23 to 2015-03-03), meeting the 30-day deadline under DOC-1.",
+     "Vehicle claim of $29,600 is well below the vehicle ACV limit of $91,200 (LIM-2), and does not require an independent appraisal.",
+     "Injury claim of $11,100 complies with the MedPay sub-limit of $16,000 (LIM-3); per DOC-3, injury claims under $15,000 do not require police reports, though a police report is present (police_report_available = YES).",
+     "Total exposure of $48,100 is within the 250/500 policy limits and $4,000,000 umbrella limit (LIM-4/LIM-5).",
+     "Per LIM-1, the $500 policy deductible applies, resulting in a net payable amount of $47,600.",
+     "Under DEF-2, bodily_injuries = 0 and property_damage = 'unknown' refer to third parties and do not conflict with the insured's first-party injury ($11,100) and property ($7,400) claims."
+    ],
+    "documentation_required": [],
+    "notes": "All policy limits and documentation requirements are satisfied. Claim is approved for payment."
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "key_reasons": [
+    "Fraud model score of 0.842 places the claim in the high-risk category, primarily driven by the major damage severity classification.",
+    "Under policy DEC-1, claims with high fraud risk must be investigated prior to settlement.",
+    "Corroborating elements (police report available, fire department dispatched, and two witnesses) require verification by an investigator."
+   ],
+   "decision": "investigate",
+   "rework_agent": "none",
+   "explanation": "Claim C0173 involves a multi-vehicle collision resulting in $48,100 in total claimed damages, corresponding to a net payable amount of $47,600 after the $500 policy deductible under rule LIM-1. While policy documentation and component amounts satisfy all applicable coverage limits under rules LIM-2, LIM-3, and LIM-4/LIM-5, the statistical fraud model returned a score of 0.842, categorizing the claim as high risk. The fraud model's primary driver was the incident severity being recorded as major damage. Under decision policy DEC-1, claims exhibiting high fraud risk require an investigation before any payment can be authorized. A claims investigator should review the available police report and obtain statements from the two listed witnesses to substantiate the circumstances of the loss.",
+   "rework_reason": "",
+   "confidence": "high",
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876187.65,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "classification": "expected",
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage describes third-party property damage; lookup confirms 36.0% of multi-vehicle collision claims have an unknown value, making this common and expected."
+     },
+     {
+      "value": "8",
+      "field": "months_as_customer",
+      "reason": "Policy bind date is 2003-02-11, which is 4,395 days (~144 months) prior to the incident on 2015-02-23, conflicting with the recorded 8 months as customer.",
+      "classification": "data_error"
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0173 is a multi-vehicle front collision involving 3 vehicles that occurred on 23 February 2015 in Hillsdale, PA, causing major damage to the insured's 2014 Volkswagen Jetta. Authorities (Fire) were contacted, a police report is available, and 2 witnesses were present. The total claim of $48,100 exactly reconciles with its components ($11,100 injury, $7,400 property, and $29,600 vehicle) and was filed 8 days after the incident under a policy bound on 11 February 2003."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0173"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11243,
+   "cached_calls": 0,
+   "seconds": 32.13,
+   "error": null
+  },
+  {
+   "t": 1795876187.65,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876197.17,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are reasonable and plausible for a multi-vehicle collision with major damage. No inflation detected.",
+    "confidence": "high",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "Typical range deviation analysis against 105 Multi-vehicle Collision / Major Damage claims shows no components above the typical range (any_above_range: false).",
+     "Injury claim of $11,100 is within the typical range ($4,754 - $14,452, median $7,460).",
+     "Property claim of $7,400 is within the typical range ($5,014 - $14,596, median $7,760).",
+     "Vehicle claim of $29,600 is below the typical range ($31,260 - $54,654, median $46,000).",
+     "Total claim amount of $48,100 is within the typical range ($43,500 - $78,562, median $64,100)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0173"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4400,
+   "cached_calls": 0,
+   "seconds": 9.52,
+   "error": null
+  },
+  {
+   "t": 1795876209.861,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "The statistical classifier places claim C0173 in the high fraud risk band (score 0.842), largely driven by incident severity (Major Damage). However, corroborating circumstances (police report available, fire department contacted, 2 witnesses) indicate that outright rejection is not justified. A verdict of concern is warranted for targeted investigation.",
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "insured_education_level: MD (+0.318 SHAP)",
+     "insured_hobbies: kayaking (-0.507 SHAP)",
+     "months_as_customer: 8 (-0.402 SHAP)",
+     "number_of_vehicles_involved: 3 (-0.322 SHAP)"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "score_fraud returned fraud score 0.842 (high band, above decision threshold 0.599).",
+     "SHAP explanation reveals incident_severity = 'Major Damage' is the primary driver elevating risk (SHAP +2.547), followed by insured_education_level = 'MD' (SHAP +0.318).",
+     "Mitigating factors include insured_hobbies = 'kayaking' (SHAP -0.507), months_as_customer = 8 (SHAP -0.402), and number_of_vehicles_involved = 3 (SHAP -0.322).",
+     "Police report is available (YES), Fire authorities attended, and 2 witnesses were present, indicating legitimate accident corroboration despite the high statistical score."
+    ],
+    "fraud_score": 0.842,
+    "risk_level": "high",
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0173"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0173",
+      "top_k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8170,
+   "cached_calls": 0,
+   "seconds": 22.2,
+   "error": null
+  },
+  {
+   "t": 1795876201.982,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 47600,
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 8 days after incident date (2015-02-23 to 2015-03-03), meeting the 30-day deadline under DOC-1.",
+     "Vehicle claim of $29,600 is well below the vehicle ACV limit of $91,200 (LIM-2), and does not require an independent appraisal.",
+     "Injury claim of $11,100 complies with the MedPay sub-limit of $16,000 (LIM-3); per DOC-3, injury claims under $15,000 do not require police reports, though a police report is present (police_report_available = YES).",
+     "Total exposure of $48,100 is within the 250/500 policy limits and $4,000,000 umbrella limit (LIM-4/LIM-5).",
+     "Per LIM-1, the $500 policy deductible applies, resulting in a net payable amount of $47,600.",
+     "Under DEF-2, bodily_injuries = 0 and property_damage = 'unknown' refer to third parties and do not conflict with the insured's first-party injury ($11,100) and property ($7,400) claims."
+    ],
+    "documentation_required": [],
+    "notes": "All policy limits and documentation requirements are satisfied. Claim is approved for payment."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0173"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "injury claim medical documentation property damage multi-vehicle"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline incident report documentation requirements"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11979,
+   "cached_calls": 0,
+   "seconds": 14.32,
+   "error": null
+  },
+  {
+   "t": 1795876209.864,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876227.158,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "key_reasons": [
+     "Fraud model score of 0.842 places the claim in the high-risk category, primarily driven by the major damage severity classification.",
+     "Under policy DEC-1, claims with high fraud risk must be investigated prior to settlement.",
+     "Corroborating elements (police report available, fire department dispatched, and two witnesses) require verification by an investigator."
+    ],
+    "decision": "investigate",
+    "rework_agent": "none",
+    "explanation": "Claim C0173 involves a multi-vehicle collision resulting in $48,100 in total claimed damages, corresponding to a net payable amount of $47,600 after the $500 policy deductible under rule LIM-1. While policy documentation and component amounts satisfy all applicable coverage limits under rules LIM-2, LIM-3, and LIM-4/LIM-5, the statistical fraud model returned a score of 0.842, categorizing the claim as high risk. The fraud model's primary driver was the incident severity being recorded as major damage. Under decision policy DEC-1, claims exhibiting high fraud risk require an investigation before any payment can be authorized. A claims investigator should review the available police report and obtain statements from the two listed witnesses to substantiate the circumstances of the loss.",
+    "rework_reason": "",
+    "confidence": "high",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4559,
+   "cached_calls": 0,
+   "seconds": 17.29,
+   "error": null
+  },
+  {
+   "t": 1795876227.159,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876227.161,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

@@ -1,0 +1,652 @@
+{
+ "claim_id": "C0540",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 98.1,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 23,
+  "tokens": 49477,
+  "cached_calls": 10,
+  "tool_calls": 15,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0540 involves a single-vehicle collision resulting in $83,160 in total claimed damages, which complies with coverage limits and documentation requirements under rules LIM-1 through LIM-5, DOC-1, and DOC-3. However, the Fraud specialist returned a verdict of concern based on a high statistical risk score of 0.939, well exceeding the threshold of 0.599. The fraud model's primary risk drivers included the reported major damage severity and a very high claim-to-premium ratio of 76.08 ($83,160 claimed against an annual premium of $1,093.07). Pursuant to decision policy DEC-1, a verdict of concern from the Fraud specialist requires referral to a claims investigator prior to settlement.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "Third-party property damage status is recorded as unknown because information was not captured at intake (policy DEF-2); this is a recording omission that does not impede claim assessment.",
+     "classification": "data_error",
+     "field": "property_damage"
+    }
+   ],
+   "status": "complete",
+   "summary": "Claim C0540 was filed on January 25, 2015, 19 days after a single-vehicle front collision that occurred at midnight on January 6, 2015, in Hillsdale, VA, involving a 2011 Volkswagen Jetta. The collision resulted in major vehicle damage and two third-party bodily injuries, with non-emergency authorities contacted and no police report filed. The insured claims a total of $83,160 ($62,370 vehicle, $13,860 property, and $6,930 injury) under an Ohio policy bound on January 9, 2002.",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "evidence": [
+     "All claimed components fall within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Injury claim of $6,930 is within the typical range of $4,650 to $14,940 (median $8,080).",
+     "Property claim of $13,860 is within the typical range of $5,160 to $17,180 (median $8,960).",
+     "Vehicle claim of $62,370 is within the typical range of $32,550 to $66,570 (median $48,440).",
+     "Total claim of $83,160 is within the typical range of $45,540 to $92,730 (median $64,200)."
+    ],
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "notes": "Re-checked the claim amounts against typical ranges for Single Vehicle Collision with Major Damage. All components (injury, property, vehicle, total) fall within historical 10th-90th percentiles, showing no evidence of inflation. The Fraud Agent's concern is based on an elevated fraud model score (0.939) driven by incident severity and claim-to-premium ratio, which pertains to behavioral/statistical fraud risk rather than damage amount reasonableness. Both assessments are compatible as they evaluate distinct aspects of the claim.",
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "confidence": "high",
+    "fraud_score": 0.939,
+    "evidence": [
+     "Verdict rule applied: Fraud score is at or above the decision threshold (score 0.939 >= decision threshold 0.599, band 'high'), dictating a verdict of 'concern'.",
+     "SHAP factor 1: incident_severity = 'Major Damage' strongly elevates risk (+2.547 SHAP).",
+     "SHAP factor 2: claim_to_premium_ratio = 76.08 elevates risk (+0.635 SHAP), with a total claim of $83,160 against an annual premium of $1,093.07.",
+     "SHAP factors 3 & 4: insured_education_level = 'PhD' (+0.390 SHAP) and umbrella_limit = 4,000,000 (+0.292 SHAP) further increase risk, partially offset by policy_csl = '500/1000' (-0.310 SHAP)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio = 76.08 (+0.635 SHAP)",
+     "insured_education_level = PhD (+0.390 SHAP)",
+     "umbrella_limit = 4000000 (+0.292 SHAP)",
+     "policy_csl = 500/1000 (-0.310 SHAP)"
+    ],
+    "challenge_response": "held_compatible",
+    "risk_level": "high",
+    "verdict": "concern",
+    "notes": "Re-examined findings against the Policy and Damage agents' reports. Policy Agent verified compliance with coverage terms, sub-limits, and documentation rules (LIM-1-5, DOC-1, DOC-3), while Damage Agent confirmed claim amounts fall within typical 10th-90th percentile ranges for major damage collisions. These assessments address coverage eligibility and cost plausibility, whereas the Fraud Agent assesses statistical risk indicators. A claim may be valid on paper and within cost distributions yet still exhibit high predictive fraud risk (score 0.939, high band). Both evaluations can hold simultaneously; thus, held_compatible is selected and the verdict remains 'concern'."
+   },
+   "policy": {
+    "confidence": "high",
+    "documentation_required": [],
+    "payable_amount": 82660,
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked policy coverage, documentation requirements, and limits following the Fraud Agent's concern verdict. The Fraud Agent's verdict is based purely on a statistical fraud risk model (score 0.939, driven by incident severity and claim-to-premium ratio). Under policy rules, all coverages and limits are verified, no documentation is missing, and no policy review rule triggers an investigation. Because the Fraud Agent's evaluation concerns statistical risk while the Policy Agent's evaluation concerns policy terms and limits, both conclusions are compatible and the Policy verdict of 'ok' is maintained.",
+    "verdict": "ok",
+    "evidence": [
+     "Vehicle claim of $62,370 is within the actual cash value limit of $80,688 (LIM-2).",
+     "Injury claim of $6,930 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $83,160 is within the combined liability and umbrella limits of $5,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied pursuant to LIM-1, resulting in a net payable amount of $82,660.",
+     "Claim was filed 19 days after the incident, satisfying the 30-day filing deadline under DOC-1.",
+     "Under DOC-3, a police report is only required when injury_claim exceeds $15,000; at $6,930, no police report is required."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ]
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0540 involves a single-vehicle collision resulting in $83,160 in total claimed damages, which complies with coverage limits and documentation requirements under rules LIM-1 through LIM-5, DOC-1, and DOC-3. However, the Fraud specialist returned a verdict of concern based on a high statistical risk score of 0.939, well exceeding the threshold of 0.599. The fraud model's primary risk drivers included the reported major damage severity and a very high claim-to-premium ratio of 76.08 ($83,160 claimed against an annual premium of $1,093.07). Pursuant to decision policy DEC-1, a verdict of concern from the Fraud specialist requires referral to a claims investigator prior to settlement.",
+   "key_reasons": [
+    "Fraud specialist issued a verdict of concern due to an elevated fraud risk score of 0.939 exceeding the decision threshold of 0.599.",
+    "The fraud model's main risk factors were the major incident severity and a high claim-to-premium ratio of 76.08.",
+    "Under rule DEC-1, an investigate decision is required whenever the Fraud agent's verdict is concern."
+   ],
+   "documents_requested": [],
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "confidence": "high",
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "decision": "investigate"
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "verdicts_after": {
+     "damage": "ok",
+     "fraud": "concern"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "fraud"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795880348.223,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "Third-party property damage status is recorded as unknown because information was not captured at intake (policy DEF-2); this is a recording omission that does not impede claim assessment.",
+      "classification": "data_error",
+      "field": "property_damage"
+     }
+    ],
+    "status": "complete",
+    "summary": "Claim C0540 was filed on January 25, 2015, 19 days after a single-vehicle front collision that occurred at midnight on January 6, 2015, in Hillsdale, VA, involving a 2011 Volkswagen Jetta. The collision resulted in major vehicle damage and two third-party bodily injuries, with non-emergency authorities contacted and no police report filed. The insured claims a total of $83,160 ($62,370 vehicle, $13,860 property, and $6,930 injury) under an Ohio policy bound on January 9, 2002.",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.21,
+   "error": null
+  },
+  {
+   "t": 1795880348.223,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795880348.528,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "notes": "All damage components are within historical ranges for single vehicle collisions involving major damage. No inflation detected.",
+    "verdict": "ok",
+    "inflated_components": [],
+    "evidence": [
+     "All claimed components fall within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Injury claim of $6,930 is within the typical range of $4,650 to $14,940 (median $8,080).",
+     "Property claim of $13,860 is within the typical range of $5,160 to $17,180 (median $8,960).",
+     "Vehicle claim of $62,370 is within the typical range of $32,550 to $66,570 (median $48,440).",
+     "Total claim of $83,160 is within the typical range of $45,540 to $92,730 (median $64,200)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 0,
+   "cached_calls": 2,
+   "seconds": 0.25,
+   "error": null
+  },
+  {
+   "t": 1795880376.142,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.939,
+    "notes": "Claim C0540 produced a fraud score of 0.939, placing it in the high band well above the 0.599 decision threshold. In accordance with the evidence policy for high-band claims with no Intake red flags, the score was explained via SHAP. Incident severity and claim-to-premium ratio are the leading drivers of elevated risk. Under the Verdict rule, a score at or above the decision threshold warrants a verdict of concern.",
+    "verdict": "concern",
+    "risk_level": "high",
+    "confidence": "high",
+    "evidence": [
+     "Verdict rule applied: The fraud score is at or above the decision threshold (score 0.939 >= decision threshold 0.599, band 'high'), which dictates a 'concern' verdict.",
+     "SHAP explanation factor 1: incident_severity = 'Major Damage' raises risk (+2.547 SHAP).",
+     "SHAP explanation factor 2: claim_to_premium_ratio = 76.08 raises risk (+0.635 SHAP) with a total claim amount of $83,160 against an annual premium of $1,093.07.",
+     "SHAP explanation factors 3 & 4: insured_education_level = 'PhD' (+0.390 SHAP) and umbrella_limit = 4,000,000 (+0.292 SHAP) both increase estimated fraud risk."
+    ],
+    "key_factors": [
+     "incident_severity: Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio: 76.08 (+0.635 SHAP)",
+     "insured_education_level: PhD (+0.390 SHAP)",
+     "umbrella_limit: 4,000,000 (+0.292 SHAP)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9372,
+   "cached_calls": 0,
+   "seconds": 27.79,
+   "error": null
+  },
+  {
+   "t": 1795880348.818,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 82660,
+    "confidence": "high",
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ],
+    "notes": "Claim fits policy rules and all amounts are within policy limits with no additional documentation required.",
+    "evidence": [
+     "Vehicle claim of $62,370 is within the actual cash value limit of $80,688 (LIM-2).",
+     "Injury claim of $6,930 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $83,160 is well within the combined liability and umbrella limits of $5,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied pursuant to LIM-1, resulting in a net payable amount of $82,660.",
+     "The claim was filed 19 days after the incident, satisfying the 30-day reporting deadline (DOC-1).",
+     "A police report is not required for the injury component under DOC-3 because the injury claim ($6,930) does not exceed $15,000."
+    ],
+    "verdict": "ok",
+    "documentation_required": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "third party bodily injury documentation police report requirement"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required police report property damage filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.35,
+   "error": null
+  },
+  {
+   "t": 1795880376.145,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs fraud",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795880396.664,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "documentation_required": [],
+    "payable_amount": 82660,
+    "challenge_response": "held_compatible",
+    "notes": "Re-checked policy coverage, documentation requirements, and limits following the Fraud Agent's concern verdict. The Fraud Agent's verdict is based purely on a statistical fraud risk model (score 0.939, driven by incident severity and claim-to-premium ratio). Under policy rules, all coverages and limits are verified, no documentation is missing, and no policy review rule triggers an investigation. Because the Fraud Agent's evaluation concerns statistical risk while the Policy Agent's evaluation concerns policy terms and limits, both conclusions are compatible and the Policy verdict of 'ok' is maintained.",
+    "verdict": "ok",
+    "evidence": [
+     "Vehicle claim of $62,370 is within the actual cash value limit of $80,688 (LIM-2).",
+     "Injury claim of $6,930 is within the medical payments sub-limit of $20,000 (LIM-3).",
+     "Total claim exposure of $83,160 is within the combined liability and umbrella limits of $5,000,000 (LIM-4/LIM-5).",
+     "Policy deductible of $500 applied pursuant to LIM-1, resulting in a net payable amount of $82,660.",
+     "Claim was filed 19 days after the incident, satisfying the 30-day filing deadline under DOC-1.",
+     "Under DOC-3, a police report is only required when injury_claim exceeds $15,000; at $6,930, no police report is required."
+    ],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "mandatory review referral special investigation large claim threshold"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation requirements collision witness property damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 16158,
+   "cached_calls": 0,
+   "seconds": 20.51,
+   "error": null
+  },
+  {
+   "t": 1795880419.486,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "fraud_score": 0.939,
+    "evidence": [
+     "Verdict rule applied: Fraud score is at or above the decision threshold (score 0.939 >= decision threshold 0.599, band 'high'), dictating a verdict of 'concern'.",
+     "SHAP factor 1: incident_severity = 'Major Damage' strongly elevates risk (+2.547 SHAP).",
+     "SHAP factor 2: claim_to_premium_ratio = 76.08 elevates risk (+0.635 SHAP), with a total claim of $83,160 against an annual premium of $1,093.07.",
+     "SHAP factors 3 & 4: insured_education_level = 'PhD' (+0.390 SHAP) and umbrella_limit = 4,000,000 (+0.292 SHAP) further increase risk, partially offset by policy_csl = '500/1000' (-0.310 SHAP)."
+    ],
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "claim_to_premium_ratio = 76.08 (+0.635 SHAP)",
+     "insured_education_level = PhD (+0.390 SHAP)",
+     "umbrella_limit = 4000000 (+0.292 SHAP)",
+     "policy_csl = 500/1000 (-0.310 SHAP)"
+    ],
+    "challenge_response": "held_compatible",
+    "risk_level": "high",
+    "verdict": "concern",
+    "notes": "Re-examined findings against the Policy and Damage agents' reports. Policy Agent verified compliance with coverage terms, sub-limits, and documentation rules (LIM-1-5, DOC-1, DOC-3), while Damage Agent confirmed claim amounts fall within typical 10th-90th percentile ranges for major damage collisions. These assessments address coverage eligibility and cost plausibility, whereas the Fraud Agent assesses statistical risk indicators. A claim may be valid on paper and within cost distributions yet still exhibit high predictive fraud risk (score 0.939, high band). Both evaluations can hold simultaneously; thus, held_compatible is selected and the verdict remains 'concern'."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 12923,
+   "cached_calls": 0,
+   "seconds": 22.82,
+   "error": null
+  },
+  {
+   "t": 1795880436.358,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "All claimed components fall within the typical 10th-90th percentile range for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Injury claim of $6,930 is within the typical range of $4,650 to $14,940 (median $8,080).",
+     "Property claim of $13,860 is within the typical range of $5,160 to $17,180 (median $8,960).",
+     "Vehicle claim of $62,370 is within the typical range of $32,550 to $66,570 (median $48,440).",
+     "Total claim of $83,160 is within the typical range of $45,540 to $92,730 (median $64,200)."
+    ],
+    "challenge_response": "held_compatible",
+    "inflated_components": [],
+    "notes": "Re-checked the claim amounts against typical ranges for Single Vehicle Collision with Major Damage. All components (injury, property, vehicle, total) fall within historical 10th-90th percentiles, showing no evidence of inflation. The Fraud Agent's concern is based on an elevated fraud model score (0.939) driven by incident severity and claim-to-premium ratio, which pertains to behavioral/statistical fraud risk rather than damage amount reasonableness. Both assessments are compatible as they evaluate distinct aspects of the claim.",
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0540"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 6945,
+   "cached_calls": 0,
+   "seconds": 16.87,
+   "error": null
+  },
+  {
+   "t": 1795880436.358,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "verdicts_after": {
+      "damage": "ok",
+      "fraud": "concern"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795880436.361,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795880446.093,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0540 involves a single-vehicle collision resulting in $83,160 in total claimed damages, which complies with coverage limits and documentation requirements under rules LIM-1 through LIM-5, DOC-1, and DOC-3. However, the Fraud specialist returned a verdict of concern based on a high statistical risk score of 0.939, well exceeding the threshold of 0.599. The fraud model's primary risk drivers included the reported major damage severity and a very high claim-to-premium ratio of 76.08 ($83,160 claimed against an annual premium of $1,093.07). Pursuant to decision policy DEC-1, a verdict of concern from the Fraud specialist requires referral to a claims investigator prior to settlement.",
+    "key_reasons": [
+     "Fraud specialist issued a verdict of concern due to an elevated fraud risk score of 0.939 exceeding the decision threshold of 0.599.",
+     "The fraud model's main risk factors were the major incident severity and a high claim-to-premium ratio of 76.08.",
+     "Under rule DEC-1, an investigate decision is required whenever the Fraud agent's verdict is concern."
+    ],
+    "documents_requested": [],
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "confidence": "high",
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4079,
+   "cached_calls": 0,
+   "seconds": 9.73,
+   "error": null
+  },
+  {
+   "t": 1795880446.094,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795880446.096,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

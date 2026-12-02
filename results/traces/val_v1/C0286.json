@@ -1,0 +1,409 @@
+{
+ "claim_id": "C0286",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 84.2,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 15,
+  "tokens": 44992,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0286 should be referred for investigation in accordance with policy DEC-1 due to missing documentation and medium fraud risk. The incident occurred on January 7, 2015, but was not reported until March 5, 2015; this 57-day delay exceeds the standard 30-day deadline and triggers policy rule DOC-1, requiring a written explanation from the insured before payment can proceed. Additionally, the fraud evaluation assigned a medium-risk score of 0.388, where the fraud model's main reasons were the $6,000,000 umbrella policy limit and an elevated claim-to-premium ratio of 63.62. While the claimed damages totaling $63,910 (payable at $62,910 after the $1,000 deductible under LIM-1) are within policy limits and consistent with peer collision damages, an adjuster must secure the required explanation and review the claim before disbursement.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "field": "filed_date",
+     "reason": "The claim was reported on 2015-03-05, 57 days after the incident on 2015-01-07, violating policy rule DOC-1 which requires claims to be reported within 30 days of the incident.",
+     "classification": "red_flag",
+     "value": "2015-03-05"
+    },
+    {
+     "value": "NO",
+     "classification": "expected",
+     "field": "police_report_available",
+     "reason": "No police report is required under DOC-2 (applies to theft) or DOC-3 (applies to injury claims exceeding $15,000, whereas here injury_claim is $5,810); approximately 32.7% of multi-vehicle collision claims have no police report."
+    }
+   ],
+   "red_flags": [
+    "The claim was filed 57 days after the incident (filed 2015-03-05 vs. incident 2015-01-07), violating the 30-day reporting deadline specified in policy rule DOC-1."
+   ],
+   "summary": "Claim C0286 involves a 3-vehicle rear collision occurring on 07 January 2015 in Hillsdale, SC, resulting in a total loss, 2 third-party bodily injuries, and third-party property damage. The total claim is $63,910, split into $5,810 injury, $11,620 property, and $46,480 vehicle damage, with all component sums matching the total. The claim was reported on 05 March 2015 (57 days after the incident), which exceeds the 30-day filing requirement under policy rule DOC-1.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "inflated_components": [],
+    "notes": "All claimed damage amounts (injury, property, vehicle, and total) are within the typical 10th-90th percentile ranges for comparable multi-vehicle total loss collisions. No inflated components identified.",
+    "confidence": "high",
+    "evidence": [
+     "Injury claim of $5,810 is within the typical range of $3,922 to $14,900 (median $7,120) for Multi-vehicle Collision / Total Loss incidents.",
+     "Property claim of $11,620 is within the typical range of $4,296 to $14,260 (median $7,470).",
+     "Vehicle claim of $46,480 is within the typical range of $28,316 to $59,526 (median $44,010).",
+     "Total claim amount of $63,910 is within the typical range of $39,784 to $84,064 (median $60,750) across 103 reference claims."
+    ],
+    "verdict": "ok"
+   },
+   "fraud": {
+    "verdict": "concern",
+    "fraud_score": 0.388,
+    "risk_level": "medium",
+    "notes": "Claim C0286 falls in the uncertain fraud band (score 0.388). While similar case history indicates a low fraud incidence (20% vs 25% baseline) and collision characteristics mitigate risk, the combination of an exceptionally high umbrella policy ($6M), high claim-to-premium ratio (63.62), and a DOC-1 late filing violation (57 days vs 30-day limit) warrants medium risk and manual investigation.",
+    "evidence": [
+     "Fraud score is 0.388, falling into the uncertain band [0.24, 0.8] with decision threshold 0.599.",
+     "Policy rule DOC-1 violation flagged by Intake: claim filed 57 days after the incident (incident 2015-01-07, filed 2015-03-05), exceeding the 30-day reporting deadline.",
+     "SHAP analysis shows primary positive fraud risk drivers: umbrella_limit of $6,000,000 (SHAP +0.508) and claim_to_premium_ratio of 63.62 (SHAP +0.382).",
+     "SHAP analysis shows primary negative risk drivers: incident_severity 'Total Loss' (SHAP -0.619), 3 vehicles involved (SHAP -0.322), and 0 witnesses (SHAP -0.296).",
+     "Similar past cases: 1 of 5 (20%) historical claims with matching profile were fraudulent, compared to the ~25% population base rate."
+    ],
+    "confidence": "medium",
+    "key_factors": [
+     "umbrella_limit = $6,000,000 (SHAP +0.508)",
+     "claim_to_premium_ratio = 63.62 (SHAP +0.382)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)",
+     "witnesses = 0 (SHAP -0.296)"
+    ]
+   },
+   "policy": {
+    "payable_amount": 62910,
+    "documentation_required": [
+     "Written explanation from insured for the filing delay (claim filed 57 days post-incident, falling in 31\u201360 day window under DOC-1)"
+    ],
+    "evidence": [
+     "Claim C0286 is a Multi-vehicle Collision covered under Collision coverage (COV-2).",
+     "Claim was reported 57 days after the incident date (incident 2015-01-07, filed 2015-03-05), which falls within the 31\u201360 day window under DOC-1 requiring a written explanation for delay prior to payment.",
+     "Vehicle claim of $46,480 is within the ACV limit of $49,438 (LIM-2); injury claim of $5,810 is within the medical payments sub-limit of $12,000 (LIM-3); total exposure is within the liability and umbrella limits (LIM-4/LIM-5).",
+     "Injury claim ($5,810) does not exceed $15,000, so lack of a police report does not withhold payment under DOC-3.",
+     "Deductible of $1,000 applied under LIM-1, leaving payable amount of $62,910 with no appraisal needed."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "COV-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "notes": "Claim is eligible and amounts are within limits, but payment requires the insured's written explanation for late filing per DOC-1. Routine statements from other drivers will also be requested per DOC-4 without delaying payment.",
+    "verdict": "concern",
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "escalation_reason": "",
+   "rework_agent": "none",
+   "confidence": "high",
+   "explanation": "Claim C0286 should be referred for investigation in accordance with policy DEC-1 due to missing documentation and medium fraud risk. The incident occurred on January 7, 2015, but was not reported until March 5, 2015; this 57-day delay exceeds the standard 30-day deadline and triggers policy rule DOC-1, requiring a written explanation from the insured before payment can proceed. Additionally, the fraud evaluation assigned a medium-risk score of 0.388, where the fraud model's main reasons were the $6,000,000 umbrella policy limit and an elevated claim-to-premium ratio of 63.62. While the claimed damages totaling $63,910 (payable at $62,910 after the $1,000 deductible under LIM-1) are within policy limits and consistent with peer collision damages, an adjuster must secure the required explanation and review the claim before disbursement.",
+   "key_reasons": [
+    "Under policy rule DOC-1, the claim was reported 57 days after the incident, exceeding the 30-day deadline and requiring a written explanation for the delay prior to payment.",
+    "The fraud assessment categorized the claim as medium risk with a score of 0.388, primarily driven by the $6,000,000 umbrella limit and a claim-to-premium ratio of 63.62."
+   ],
+   "decision": "investigate",
+   "rework_reason": "",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876265.395,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "field": "filed_date",
+      "reason": "The claim was reported on 2015-03-05, 57 days after the incident on 2015-01-07, violating policy rule DOC-1 which requires claims to be reported within 30 days of the incident.",
+      "classification": "red_flag",
+      "value": "2015-03-05"
+     },
+     {
+      "value": "NO",
+      "classification": "expected",
+      "field": "police_report_available",
+      "reason": "No police report is required under DOC-2 (applies to theft) or DOC-3 (applies to injury claims exceeding $15,000, whereas here injury_claim is $5,810); approximately 32.7% of multi-vehicle collision claims have no police report."
+     }
+    ],
+    "red_flags": [
+     "The claim was filed 57 days after the incident (filed 2015-03-05 vs. incident 2015-01-07), violating the 30-day reporting deadline specified in policy rule DOC-1."
+    ],
+    "summary": "Claim C0286 involves a 3-vehicle rear collision occurring on 07 January 2015 in Hillsdale, SC, resulting in a total loss, 2 third-party bodily injuries, and third-party property damage. The total claim is $63,910, split into $5,810 injury, $11,620 property, and $46,480 vehicle damage, with all component sums matching the total. The claim was reported on 05 March 2015 (57 days after the incident), which exceeds the 30-day filing requirement under policy rule DOC-1.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "filed_date"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11774,
+   "cached_calls": 0,
+   "seconds": 34.86,
+   "error": null
+  },
+  {
+   "t": 1795876265.395,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876276.681,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "inflated_components": [],
+    "notes": "All claimed damage amounts (injury, property, vehicle, and total) are within the typical 10th-90th percentile ranges for comparable multi-vehicle total loss collisions. No inflated components identified.",
+    "confidence": "high",
+    "evidence": [
+     "Injury claim of $5,810 is within the typical range of $3,922 to $14,900 (median $7,120) for Multi-vehicle Collision / Total Loss incidents.",
+     "Property claim of $11,620 is within the typical range of $4,296 to $14,260 (median $7,470).",
+     "Vehicle claim of $46,480 is within the typical range of $28,316 to $59,526 (median $44,010).",
+     "Total claim amount of $63,910 is within the typical range of $39,784 to $84,064 (median $60,750) across 103 reference claims."
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4664,
+   "cached_calls": 0,
+   "seconds": 11.28,
+   "error": null
+  },
+  {
+   "t": 1795876295.371,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "fraud_score": 0.388,
+    "risk_level": "medium",
+    "notes": "Claim C0286 falls in the uncertain fraud band (score 0.388). While similar case history indicates a low fraud incidence (20% vs 25% baseline) and collision characteristics mitigate risk, the combination of an exceptionally high umbrella policy ($6M), high claim-to-premium ratio (63.62), and a DOC-1 late filing violation (57 days vs 30-day limit) warrants medium risk and manual investigation.",
+    "evidence": [
+     "Fraud score is 0.388, falling into the uncertain band [0.24, 0.8] with decision threshold 0.599.",
+     "Policy rule DOC-1 violation flagged by Intake: claim filed 57 days after the incident (incident 2015-01-07, filed 2015-03-05), exceeding the 30-day reporting deadline.",
+     "SHAP analysis shows primary positive fraud risk drivers: umbrella_limit of $6,000,000 (SHAP +0.508) and claim_to_premium_ratio of 63.62 (SHAP +0.382).",
+     "SHAP analysis shows primary negative risk drivers: incident_severity 'Total Loss' (SHAP -0.619), 3 vehicles involved (SHAP -0.322), and 0 witnesses (SHAP -0.296).",
+     "Similar past cases: 1 of 5 (20%) historical claims with matching profile were fraudulent, compared to the ~25% population base rate."
+    ],
+    "confidence": "medium",
+    "key_factors": [
+     "umbrella_limit = $6,000,000 (SHAP +0.508)",
+     "claim_to_premium_ratio = 63.62 (SHAP +0.382)",
+     "incident_severity = Total Loss (SHAP -0.619)",
+     "number_of_vehicles_involved = 3 (SHAP -0.322)",
+     "witnesses = 0 (SHAP -0.296)"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12209,
+   "cached_calls": 0,
+   "seconds": 29.95,
+   "error": null
+  },
+  {
+   "t": 1795876285.662,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 62910,
+    "documentation_required": [
+     "Written explanation from insured for the filing delay (claim filed 57 days post-incident, falling in 31\u201360 day window under DOC-1)"
+    ],
+    "evidence": [
+     "Claim C0286 is a Multi-vehicle Collision covered under Collision coverage (COV-2).",
+     "Claim was reported 57 days after the incident date (incident 2015-01-07, filed 2015-03-05), which falls within the 31\u201360 day window under DOC-1 requiring a written explanation for delay prior to payment.",
+     "Vehicle claim of $46,480 is within the ACV limit of $49,438 (LIM-2); injury claim of $5,810 is within the medical payments sub-limit of $12,000 (LIM-3); total exposure is within the liability and umbrella limits (LIM-4/LIM-5).",
+     "Injury claim ($5,810) does not exceed $15,000, so lack of a police report does not withhold payment under DOC-3.",
+     "Deductible of $1,000 applied under LIM-1, leaving payable amount of $62,910 with no appraisal needed."
+    ],
+    "rules_cited": [
+     "DOC-1",
+     "COV-2",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5"
+    ],
+    "notes": "Claim is eligible and amounts are within limits, but payment requires the insured's written explanation for late filing per DOC-1. Routine statements from other drivers will also be requested per DOC-4 without delaying payment.",
+    "verdict": "concern",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0286"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "late filing deadline 30 days police report multi-vehicle collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required third party bodily injury property damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11289,
+   "cached_calls": 0,
+   "seconds": 20.22,
+   "error": null
+  },
+  {
+   "t": 1795876295.375,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876314.712,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "escalation_reason": "",
+    "rework_agent": "none",
+    "confidence": "high",
+    "explanation": "Claim C0286 should be referred for investigation in accordance with policy DEC-1 due to missing documentation and medium fraud risk. The incident occurred on January 7, 2015, but was not reported until March 5, 2015; this 57-day delay exceeds the standard 30-day deadline and triggers policy rule DOC-1, requiring a written explanation from the insured before payment can proceed. Additionally, the fraud evaluation assigned a medium-risk score of 0.388, where the fraud model's main reasons were the $6,000,000 umbrella policy limit and an elevated claim-to-premium ratio of 63.62. While the claimed damages totaling $63,910 (payable at $62,910 after the $1,000 deductible under LIM-1) are within policy limits and consistent with peer collision damages, an adjuster must secure the required explanation and review the claim before disbursement.",
+    "key_reasons": [
+     "Under policy rule DOC-1, the claim was reported 57 days after the incident, exceeding the 30-day deadline and requiring a written explanation for the delay prior to payment.",
+     "The fraud assessment categorized the claim as medium risk with a score of 0.388, primarily driven by the $6,000,000 umbrella limit and a claim-to-premium ratio of 63.62."
+    ],
+    "decision": "investigate",
+    "rework_reason": "",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 5056,
+   "cached_calls": 0,
+   "seconds": 19.33,
+   "error": null
+  },
+  {
+   "t": 1795876314.712,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876314.715,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

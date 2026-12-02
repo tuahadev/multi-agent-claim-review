@@ -1,0 +1,377 @@
+{
+ "claim_id": "C0911",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 21.4,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v2",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 12969,
+  "cached_calls": 10,
+  "tool_calls": 9,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0911 involves a multi-vehicle collision resulting in a total loss, which is fully covered under Collision coverage (COV-2). The incident was reported within 25 days, meeting the 30-day filing deadline (DOC-1), and an official police report is on file (DOC-3). All damage components align with historical benchmarks for similar collisions, with vehicle damage ($43,620) below the vehicle actual cash value cap (LIM-2) and injury costs ($14,540) within the $20,000 medical payments limit (LIM-3). The fraud assessment indicates low risk with a score of 0.207 and no investigative red flags. After applying the $2,000 policy deductible pursuant to LIM-1, the claim is approved for a payable total of $63,430.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "summary": "Claim C0911 was filed on 2015-03-02 for a multi-vehicle front collision occurring on 2015-02-05 in Northbend, WV, involving a 2001 Jeep Wrangler that resulted in a total loss. Two vehicles were involved with one witness present, the police were contacted, and a police report is available. The insured claimed a total of $65,430 ($14,540 injury, $7,270 property, and $43,620 vehicle claim) under a 500/1000 CSL policy bound on 2001-02-20.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "value": "unknown",
+     "field": "property_damage",
+     "reason": "Per policy DEF-2, property_damage reflects third-party damage; reference data for multi-vehicle collisions shows 36% of past claims have 'unknown' recorded, making this an expected value that does not impact claim viability.",
+     "classification": "expected"
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts are reasonable and consistent with benchmark ranges for a multi-vehicle total loss collision.",
+    "evidence": [
+     "Per typical_range_deviation for Multi-vehicle Collision / Total Loss (103 reference claims), all components are within typical p10-p90 ranges: total claim of $65,430 (range $39,784 - $84,064, median $60,750), vehicle claim of $43,620 (range $28,316 - $59,526, median $44,010), property claim of $7,270 (range $4,296 - $14,260, median $7,470), and injury claim of $14,540 (range $3,922 - $14,900, median $7,120).",
+     "Per policy DEF-2, bodily_injuries = 0 reflects third-party injuries, making the insured's first-party injury claim of $14,540 normal and non-contradictory.",
+     "Per find_similar_claims (k=5), total claim amount ($65,430) and vehicle claim ($43,620) align closely with similar incident medians ($61,600 total, $44,000 vehicle), with comparable claims also showing elevated injury claims (e.g., C0326 at $12,100 injury, $66,550 total)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "fraud": {
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score is well below decision threshold (0.207 vs 0.599)",
+     "Low risk band classification",
+     "No Intake red flags"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.207, placing it in the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.80]).",
+     "Intake forwarded no red flags. Per Evidence Policy step 2, claims in the 'low' band without red flags can be committed on the score alone.",
+     "Per Verdict Rule, claims with a score below the decision threshold (0.207 < 0.599) without corroborating fraud indicators qualify as 'ok'."
+    ],
+    "fraud_score": 0.207,
+    "verdict": "ok",
+    "notes": "Claim C0911 presents low fraud risk with a score of 0.207 and no suspicious indicators forwarded from intake. Police report is available and policy has been active for ~14 years (5,098 days).",
+    "confidence": "high"
+   },
+   "policy": {
+    "documentation_required": [],
+    "payable_amount": 63430,
+    "evidence": [
+     "Multi-vehicle Collision is covered under Collision coverage (COV-2).",
+     "Claim was filed 25 days after the incident, complying with the 30-day reporting deadline (DOC-1).",
+     "Vehicle claim of $43,620 does not exceed the ACV cap of $53,644, requiring no independent appraisal (LIM-2).",
+     "Injury claim of $14,540 is within the $20,000 medical payments sub-limit (LIM-3), and a police report is available (DOC-3).",
+     "Deductible of $2,000 is applied under LIM-1, resulting in a payable amount of $63,430.",
+     "Total claimed exposure of $65,430 is well within the 500/1000 liability limits (LIM-4/LIM-5)."
+    ],
+    "notes": "All coverage and documentation requirements are satisfied, all amounts are within policy limits, and the policy has been active for over 13 years.",
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "verdict": "ok"
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "explanation": "Claim C0911 involves a multi-vehicle collision resulting in a total loss, which is fully covered under Collision coverage (COV-2). The incident was reported within 25 days, meeting the 30-day filing deadline (DOC-1), and an official police report is on file (DOC-3). All damage components align with historical benchmarks for similar collisions, with vehicle damage ($43,620) below the vehicle actual cash value cap (LIM-2) and injury costs ($14,540) within the $20,000 medical payments limit (LIM-3). The fraud assessment indicates low risk with a score of 0.207 and no investigative red flags. After applying the $2,000 policy deductible pursuant to LIM-1, the claim is approved for a payable total of $63,430.",
+   "confidence": "high",
+   "decision": "approve",
+   "rework_reason": "",
+   "rework_agent": "none",
+   "key_reasons": [
+    "Collision coverage is confirmed under COV-2 for a multi-vehicle total loss incident.",
+    "Claim was timely reported at 25 days (DOC-1) and a police report is available (DOC-3).",
+    "Damages are verified as reasonable and fall within policy sub-limits (LIM-2, LIM-3).",
+    "Fraud model score is low at 0.207 with no red flags or suspicious indicators.",
+    "Net payable amount of $63,430 is approved after deducting the $2,000 deductible (LIM-1)."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795879264.588,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "summary": "Claim C0911 was filed on 2015-03-02 for a multi-vehicle front collision occurring on 2015-02-05 in Northbend, WV, involving a 2001 Jeep Wrangler that resulted in a total loss. Two vehicles were involved with one witness present, the police were contacted, and a police report is available. The insured claimed a total of $65,430 ($14,540 injury, $7,270 property, and $43,620 vehicle claim) under a 500/1000 CSL policy bound on 2001-02-20.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "value": "unknown",
+      "field": "property_damage",
+      "reason": "Per policy DEF-2, property_damage reflects third-party damage; reference data for multi-vehicle collisions shows 36% of past claims have 'unknown' recorded, making this an expected value that does not impact claim viability.",
+      "classification": "expected"
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0911"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "property_damage",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "months_as_customer"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 0,
+   "cached_calls": 4,
+   "seconds": 0.2,
+   "error": null
+  },
+  {
+   "t": 1795879264.588,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795879265.138,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts are reasonable and consistent with benchmark ranges for a multi-vehicle total loss collision.",
+    "evidence": [
+     "Per typical_range_deviation for Multi-vehicle Collision / Total Loss (103 reference claims), all components are within typical p10-p90 ranges: total claim of $65,430 (range $39,784 - $84,064, median $60,750), vehicle claim of $43,620 (range $28,316 - $59,526, median $44,010), property claim of $7,270 (range $4,296 - $14,260, median $7,470), and injury claim of $14,540 (range $3,922 - $14,900, median $7,120).",
+     "Per policy DEF-2, bodily_injuries = 0 reflects third-party injuries, making the insured's first-party injury claim of $14,540 normal and non-contradictory.",
+     "Per find_similar_claims (k=5), total claim amount ($65,430) and vehicle claim ($43,620) align closely with similar incident medians ($61,600 total, $44,000 vehicle), with comparable claims also showing elevated injury claims (e.g., C0326 at $12,100 injury, $66,550 total)."
+    ],
+    "inflated_components": [],
+    "verdict": "ok",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0911"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0911",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 0,
+   "cached_calls": 3,
+   "seconds": 0.53,
+   "error": null
+  },
+  {
+   "t": 1795879274.401,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "key_factors": [
+     "Fraud score is well below decision threshold (0.207 vs 0.599)",
+     "Low risk band classification",
+     "No Intake red flags"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.207, placing it in the 'low' band (threshold: 0.599, uncertain band: [0.24, 0.80]).",
+     "Intake forwarded no red flags. Per Evidence Policy step 2, claims in the 'low' band without red flags can be committed on the score alone.",
+     "Per Verdict Rule, claims with a score below the decision threshold (0.207 < 0.599) without corroborating fraud indicators qualify as 'ok'."
+    ],
+    "fraud_score": 0.207,
+    "verdict": "ok",
+    "notes": "Claim C0911 presents low fraud risk with a score of 0.207 and no suspicious indicators forwarded from intake. Police report is available and policy has been active for ~14 years (5,098 days).",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0911"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4837,
+   "cached_calls": 0,
+   "seconds": 9.77,
+   "error": null
+  },
+  {
+   "t": 1795879276.569,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "documentation_required": [],
+    "payable_amount": 63430,
+    "evidence": [
+     "Multi-vehicle Collision is covered under Collision coverage (COV-2).",
+     "Claim was filed 25 days after the incident, complying with the 30-day reporting deadline (DOC-1).",
+     "Vehicle claim of $43,620 does not exceed the ACV cap of $53,644, requiring no independent appraisal (LIM-2).",
+     "Injury claim of $14,540 is within the $20,000 medical payments sub-limit (LIM-3), and a police report is available (DOC-3).",
+     "Deductible of $2,000 is applied under LIM-1, resulting in a payable amount of $63,430.",
+     "Total claimed exposure of $65,430 is well within the 500/1000 liability limits (LIM-4/LIM-5)."
+    ],
+    "notes": "All coverage and documentation requirements are satisfied, all amounts are within policy limits, and the policy has been active for over 13 years.",
+    "confidence": "high",
+    "rules_cited": [
+     "COV-2",
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4"
+    ],
+    "verdict": "ok"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0911"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "multi vehicle collision injury documentation proof of loss"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "injury medical payments documentation required filing deadline"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 4185,
+   "cached_calls": 3,
+   "seconds": 11.88,
+   "error": null
+  },
+  {
+   "t": 1795879276.572,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795879285.767,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "explanation": "Claim C0911 involves a multi-vehicle collision resulting in a total loss, which is fully covered under Collision coverage (COV-2). The incident was reported within 25 days, meeting the 30-day filing deadline (DOC-1), and an official police report is on file (DOC-3). All damage components align with historical benchmarks for similar collisions, with vehicle damage ($43,620) below the vehicle actual cash value cap (LIM-2) and injury costs ($14,540) within the $20,000 medical payments limit (LIM-3). The fraud assessment indicates low risk with a score of 0.207 and no investigative red flags. After applying the $2,000 policy deductible pursuant to LIM-1, the claim is approved for a payable total of $63,430.",
+    "confidence": "high",
+    "decision": "approve",
+    "rework_reason": "",
+    "rework_agent": "none",
+    "key_reasons": [
+     "Collision coverage is confirmed under COV-2 for a multi-vehicle total loss incident.",
+     "Claim was timely reported at 25 days (DOC-1) and a police report is available (DOC-3).",
+     "Damages are verified as reasonable and fall within policy sub-limits (LIM-2, LIM-3).",
+     "Fraud model score is low at 0.207 with no red flags or suspicious indicators.",
+     "Net payable amount of $63,430 is approved after deducting the $2,000 deductible (LIM-1)."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3947,
+   "cached_calls": 0,
+   "seconds": 9.19,
+   "error": null
+  },
+  {
+   "t": 1795879285.768,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795879285.769,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

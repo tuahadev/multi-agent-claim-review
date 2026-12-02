@@ -1,0 +1,369 @@
+{
+ "claim_id": "C0171",
+ "outcome": "final",
+ "final_decision": "approve",
+ "supervisor_recommendation": "approve",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 82.8,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 13,
+  "tokens": 35751,
+  "cached_calls": 0,
+  "tool_calls": 8,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0171 is approved for a net payable amount of $51,600 following the application of the $2,000 policy deductible under rule LIM-1. The claim was submitted within the 30-day deadline under DOC-1, and all vehicle, injury, and property figures comply with policy sub-limits under LIM-2, LIM-3, and LIM-4/LIM-5. Documentation requirements are met, with a police report on file and emergency services dispatched to the scene. Additionally, the claimed damage amounts align with historical benchmarks for single-vehicle total losses, and the fraud screening model indicates low risk with a score of 0.203 and no intake red flags.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "classification": "expected",
+     "value": "unknown",
+     "field": "property_damage",
+     "reason": "Third-party property damage status is recorded as unknown, which is routine per policy DEF-2 and occurs in 35.7% of historical single-vehicle collision claims."
+    }
+   ],
+   "summary": "Claim C0171 involves a single-vehicle rear collision occurring on 2015-02-26 at 1:00 in Riverwood, PA, resulting in a total loss of the insured's 2007 Volkswagen Jetta. The insured claims a total of $53,600 ($40,200 vehicle, $6,700 injury, $6,700 property) under an Ohio policy bound on 2012-11-22. Emergency medical services (ambulance) were contacted, one witness was documented, and a police report is on file.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation: All claim components are within the typical 10th-90th percentile range for Single Vehicle Collision / Total Loss (n=92 reference claims).",
+     "injury_claim of $6,700 is within the typical range of $4,716 to $14,988 (median $7,290, -8.1% deviation).",
+     "property_claim of $6,700 is within the typical range of $4,741 to $14,082 (median $7,040, -4.8% deviation).",
+     "vehicle_claim of $40,200 is within the typical range of $32,774 to $56,952 (median $45,295, -11.2% deviation).",
+     "total_claim_amount of $53,600 is within the typical range of $45,010 to $81,232 (median $60,520, -11.4% deviation)."
+    ],
+    "notes": "All claimed amounts are reasonable and within expected historical parameters for a total loss single-vehicle collision."
+   },
+   "fraud": {
+    "evidence": [
+     "Fraud classifier returned a fraud score of 0.203, placing the claim in the 'low' band (threshold for uncertain band is 0.24-0.80).",
+     "No red flags were forwarded by Intake.",
+     "In accordance with fraud evidence policy, claims in band 'low' with no red flags from Intake require no further explanation tools and can be committed on score alone."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "fraud_score": 0.203,
+    "key_factors": [
+     "Low fraud score (0.203) below uncertain threshold",
+     "Zero intake red flags"
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0171 has a low estimated probability of fraud (0.203). No red flags were identified during intake. Recommended verdict is ok."
+   },
+   "policy": {
+    "payable_amount": 51600,
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 24 days after incident (2015-02-26 to 2015-03-22), complying with the 30-day deadline under DOC-1.",
+     "Vehicle claim of $40,200 is within the ACV cap of $68,532 under LIM-2; no independent appraisal required.",
+     "Injury claim of $6,700 is within the $16,000 medical payments sub-limit under LIM-3. Police report is available, and injury claim is below the $15,000 threshold under DOC-3.",
+     "Policy deductible of $2,000 applied under LIM-1, resulting in a net payable amount of $51,600.",
+     "Total claim of $53,600 is well within policy liability limits of $250,000/$500,000 under LIM-4/LIM-5.",
+     "Per DEF-2, bodily_injuries = 0 and property_damage = unknown do not preclude first-party injury or property claims."
+    ],
+    "notes": "Claim C0171 meets all policy terms and coverage limits. No documentation deficiencies or review flags identified.",
+    "confidence": "high"
+   }
+  },
+  "supervisor": {
+   "key_reasons": [
+    "Coverage confirmed within policy limits under LIM-1, LIM-2, LIM-3, and LIM-4/LIM-5, resulting in a net payable amount of $51,600 after the $2,000 deductible.",
+    "Documentation is complete and compliant, with a police report on file and submission within the 30-day deadline under DOC-1.",
+    "Damage amounts for vehicle, injury, and property are within typical historical percentiles for total loss single-vehicle collisions.",
+    "Fraud risk is rated low with an automated score of 0.203 and zero intake red flags."
+   ],
+   "decision": "approve",
+   "confidence": "high",
+   "rework_agent": "none",
+   "recommend_escalation": false,
+   "rework_reason": "",
+   "explanation": "Claim C0171 is approved for a net payable amount of $51,600 following the application of the $2,000 policy deductible under rule LIM-1. The claim was submitted within the 30-day deadline under DOC-1, and all vehicle, injury, and property figures comply with policy sub-limits under LIM-2, LIM-3, and LIM-4/LIM-5. Documentation requirements are met, with a police report on file and emergency services dispatched to the scene. Additionally, the claimed damage amounts align with historical benchmarks for single-vehicle total losses, and the fraud screening model indicates low risk with a score of 0.203 and no intake red flags.",
+   "escalation_reason": ""
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795865184.044,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "classification": "expected",
+      "value": "unknown",
+      "field": "property_damage",
+      "reason": "Third-party property damage status is recorded as unknown, which is routine per policy DEF-2 and occurs in 35.7% of historical single-vehicle collision claims."
+     }
+    ],
+    "summary": "Claim C0171 involves a single-vehicle rear collision occurring on 2015-02-26 at 1:00 in Riverwood, PA, resulting in a total loss of the insured's 2007 Volkswagen Jetta. The insured claims a total of $53,600 ($40,200 vehicle, $6,700 injury, $6,700 property) under an Ohio policy bound on 2012-11-22. Emergency medical services (ambulance) were contacted, one witness was documented, and a police report is on file.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0171"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11556,
+   "cached_calls": 0,
+   "seconds": 36.14,
+   "error": null
+  },
+  {
+   "t": 1795865184.044,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865193.115,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation: All claim components are within the typical 10th-90th percentile range for Single Vehicle Collision / Total Loss (n=92 reference claims).",
+     "injury_claim of $6,700 is within the typical range of $4,716 to $14,988 (median $7,290, -8.1% deviation).",
+     "property_claim of $6,700 is within the typical range of $4,741 to $14,082 (median $7,040, -4.8% deviation).",
+     "vehicle_claim of $40,200 is within the typical range of $32,774 to $56,952 (median $45,295, -11.2% deviation).",
+     "total_claim_amount of $53,600 is within the typical range of $45,010 to $81,232 (median $60,520, -11.4% deviation)."
+    ],
+    "notes": "All claimed amounts are reasonable and within expected historical parameters for a total loss single-vehicle collision."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0171"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4383,
+   "cached_calls": 0,
+   "seconds": 9.07,
+   "error": null
+  },
+  {
+   "t": 1795865193.297,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "evidence": [
+     "Fraud classifier returned a fraud score of 0.203, placing the claim in the 'low' band (threshold for uncertain band is 0.24-0.80).",
+     "No red flags were forwarded by Intake.",
+     "In accordance with fraud evidence policy, claims in band 'low' with no red flags from Intake require no further explanation tools and can be committed on score alone."
+    ],
+    "confidence": "high",
+    "verdict": "ok",
+    "fraud_score": 0.203,
+    "key_factors": [
+     "Low fraud score (0.203) below uncertain threshold",
+     "Zero intake red flags"
+    ],
+    "risk_level": "low",
+    "notes": "Claim C0171 has a low estimated probability of fraud (0.203). No red flags were identified during intake. Recommended verdict is ok."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0171"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4477,
+   "cached_calls": 0,
+   "seconds": 9.24,
+   "error": null
+  },
+  {
+   "t": 1795865215.726,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "payable_amount": 51600,
+    "rules_cited": [
+     "DOC-1",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4/LIM-5",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "documentation_required": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claim filed 24 days after incident (2015-02-26 to 2015-03-22), complying with the 30-day deadline under DOC-1.",
+     "Vehicle claim of $40,200 is within the ACV cap of $68,532 under LIM-2; no independent appraisal required.",
+     "Injury claim of $6,700 is within the $16,000 medical payments sub-limit under LIM-3. Police report is available, and injury claim is below the $15,000 threshold under DOC-3.",
+     "Policy deductible of $2,000 applied under LIM-1, resulting in a net payable amount of $51,600.",
+     "Total claim of $53,600 is well within policy liability limits of $250,000/$500,000 under LIM-4/LIM-5.",
+     "Per DEF-2, bodily_injuries = 0 and property_damage = unknown do not preclude first-party injury or property claims."
+    ],
+    "notes": "Claim C0171 meets all policy terms and coverage limits. No documentation deficiencies or review flags identified.",
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0171"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "single vehicle collision property claim medical records documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline total loss vehicle appraisal required"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11381,
+   "cached_calls": 0,
+   "seconds": 31.67,
+   "error": null
+  },
+  {
+   "t": 1795865215.754,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865230.577,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Coverage confirmed within policy limits under LIM-1, LIM-2, LIM-3, and LIM-4/LIM-5, resulting in a net payable amount of $51,600 after the $2,000 deductible.",
+     "Documentation is complete and compliant, with a police report on file and submission within the 30-day deadline under DOC-1.",
+     "Damage amounts for vehicle, injury, and property are within typical historical percentiles for total loss single-vehicle collisions.",
+     "Fraud risk is rated low with an automated score of 0.203 and zero intake red flags."
+    ],
+    "decision": "approve",
+    "confidence": "high",
+    "rework_agent": "none",
+    "recommend_escalation": false,
+    "rework_reason": "",
+    "explanation": "Claim C0171 is approved for a net payable amount of $51,600 following the application of the $2,000 policy deductible under rule LIM-1. The claim was submitted within the 30-day deadline under DOC-1, and all vehicle, injury, and property figures comply with policy sub-limits under LIM-2, LIM-3, and LIM-4/LIM-5. Documentation requirements are met, with a police report on file and emergency services dispatched to the scene. Additionally, the claimed damage amounts align with historical benchmarks for single-vehicle total losses, and the fraud screening model indicates low risk with a score of 0.203 and no intake red flags.",
+    "escalation_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3954,
+   "cached_calls": 0,
+   "seconds": 14.82,
+   "error": null
+  },
+  {
+   "t": 1795865230.579,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865230.582,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "approve"
+  }
+ ]
+}

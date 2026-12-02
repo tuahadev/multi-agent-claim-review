@@ -1,0 +1,417 @@
+{
+ "claim_id": "C0561",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 69.2,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 39945,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0561 requires further investigation due to missing documentation, limit overruns, and an elevated fraud risk score. Under policy rule DOC-3, an injury claim exceeding $15,000 requires an official police report or equivalent medical documentation, which is currently absent for the claimed $16,820 injury amount. Furthermore, under rule LIM-3, the medical payments sub-limit of $16,000 is exceeded by $820, and the injury claim is more than double the median benchmark for minor damage collisions. Finally, the automated fraud screening placed this claim in the high-risk band with a score of 0.912, driven by a high claim-to-premium ratio of 88.93 on a minor damage incident.",
+ "state": {
+  "intake": {
+   "status": "complete",
+   "anomalies": [
+    {
+     "classification": "red_flag",
+     "field": "police_report_available",
+     "value": "NO",
+     "reason": "Per policy rule DOC-3, a police report is required when injury_claim exceeds $15,000; here injury_claim is $16,820 and police_report_available is NO."
+    },
+    {
+     "field": "bodily_injuries",
+     "reason": "Per policy rule DEF-2, bodily_injuries records third-party injuries; bodily_injuries = 0 alongside an injury_claim of $16,820 is expected when first-party injuries occur.",
+     "value": "0",
+     "classification": "expected"
+    },
+    {
+     "reason": "Per policy rule DEF-2, property_damage applies to third parties; property_damage = NO alongside a property_claim of $8,410 is expected when only first-party property is involved.",
+     "value": "NO",
+     "field": "property_damage",
+     "classification": "expected"
+    }
+   ],
+   "summary": "Claim C0561 is a single-vehicle front collision involving a 2009 Ford Escape that occurred in Arlington, NY on 2015-02-04 at 23:00 and was filed on 2015-02-08. Total claimed damages are $84,100 ($16,820 injury, $8,410 property, and $58,870 vehicle) with incident severity listed as minor damage and zero third-party injuries or property damage. The fire department responded, but no police report is available.",
+   "red_flags": [
+    "Per policy rule DOC-3, a police report is required for injury claims over $15,000, but no police report was obtained for this $16,820 injury claim."
+   ]
+  },
+  "reports": {
+   "damage": {
+    "verdict": "concern",
+    "evidence": [
+     "typical_range_deviation: injury_claim of $16,820 exceeds the 90th percentile ($15,624) for Single Vehicle Collision with Minor Damage (p10: $4,178, median: $7,825, p90: $15,624; +115.0% above median across 94 claims).",
+     "find_similar_claims: median injury claim among 5 similar claims is $7,100, which is less than half of the claimed $16,820.",
+     "Rule DOC-3: A police report is required for injury claims over $15,000, but police_report_available is 'NO' for this $16,820 injury claim."
+    ],
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "confidence": "high",
+    "notes": "Vehicle claim ($58,870), property claim ($8,410), and total claim ($84,100) fall within their typical 10th-90th percentile ranges for minor damage, though total and vehicle claims are near the upper bound. The injury claim is elevated above the 90th percentile and lacks the required police report under DOC-3."
+   },
+   "fraud": {
+    "fraud_score": 0.912,
+    "confidence": "medium",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.912 (band: high, threshold: 0.599).",
+     "Intake red flag confirmed under policy rule DOC-3: an injury claim of $16,820 exceeds the $15,000 threshold requiring a police report, but police_report_available is 'NO'.",
+     "explain_fraud_score shows the top factors elevating risk are insured_hobbies = chess (SHAP +3.792), claim_to_premium_ratio = 88.93 (SHAP +0.896), and umbrella_limit = $5,000,000 (SHAP +0.400); factors lowering risk are incident_severity = Minor Damage (SHAP -1.059) and property_damage = NO (SHAP -0.526).",
+     "find_similar_fraud_cases found 0 of 5 similar historical cases (C0167, C0583, C0718, C0866, C0178) were fraud (0% vs 25% baseline), indicating that the profile is not consistently fraudulent in historical outcomes."
+    ],
+    "verdict": "concern",
+    "key_factors": [
+     "High fraud score of 0.912 (high band)",
+     "DOC-3 violation: injury claim of $16,820 without required police report",
+     "High claim-to-premium ratio of 88.93 with $84,100 claimed on minor damage",
+     "0 of 5 similar historical cases were fraud"
+    ],
+    "notes": "The statistical classifier generated a high fraud score (0.912), largely driven by insured_hobbies (chess) and a high claim-to-premium ratio (88.93), compounded by a missing police report violating DOC-3 for an injury claim of $16,820. However, 0 of 5 similar past claims were actually fraudulent. Because the evidence is mixed and not overwhelming, a verdict of concern is recommended for further investigation rather than an outright rejection.",
+    "risk_level": "high"
+   },
+   "policy": {
+    "verdict": "concern",
+    "documentation_required": [
+     "Police report or equivalent medical documentation for injury claim over $15,000 (DOC-3)"
+    ],
+    "notes": "Claim C0561 has a medical payments sub-limit overrun ($820 excess per LIM-3) and lacks a required police report for the $16,820 injury claim (DOC-3). Payment of the injury component should be withheld until proper documentation is provided.",
+    "rules_cited": [
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "payable_amount": 81280,
+    "evidence": [
+     "Rule LIM-3: Injury claim of $16,820 exceeds the medical payments sub-limit of $16,000; excess of $820 is not payable.",
+     "Rule DOC-3: Injury claim exceeds $15,000 and police_report_available is 'NO'; payment of the injury component is withheld until a police report or equivalent medical documentation is submitted.",
+     "Rule LIM-1: Deductible of $2,000 applies.",
+     "Rule LIM-2: Vehicle claim of $58,870 is within the actual cash value cap of $74,362.",
+     "check_limits indicates total payable after limits and deductible is $81,280."
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "rework_reason": "",
+   "explanation": "Claim C0561 requires further investigation due to missing documentation, limit overruns, and an elevated fraud risk score. Under policy rule DOC-3, an injury claim exceeding $15,000 requires an official police report or equivalent medical documentation, which is currently absent for the claimed $16,820 injury amount. Furthermore, under rule LIM-3, the medical payments sub-limit of $16,000 is exceeded by $820, and the injury claim is more than double the median benchmark for minor damage collisions. Finally, the automated fraud screening placed this claim in the high-risk band with a score of 0.912, driven by a high claim-to-premium ratio of 88.93 on a minor damage incident.",
+   "key_reasons": [
+    "Rule DOC-3 violation: The $16,820 injury claim exceeds the $15,000 threshold requiring a police report or equivalent medical documentation, which is missing.",
+    "Rule LIM-3 sub-limit overrun: Claimed injury amount of $16,820 exceeds the $16,000 medical payments limit by $820.",
+    "Inflated injury claim: Claimed injury amount is 115% above the median for minor damage single-vehicle collisions and exceeds the 90th percentile benchmark ($15,624).",
+    "High fraud model score of 0.912, driven primarily by an elevated claim-to-premium ratio of 88.93 for an incident classified as minor damage."
+   ],
+   "decision": "investigate",
+   "confidence": "high",
+   "escalation_reason": "",
+   "recommend_escalation": false
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795866272.496,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "status": "complete",
+    "anomalies": [
+     {
+      "classification": "red_flag",
+      "field": "police_report_available",
+      "value": "NO",
+      "reason": "Per policy rule DOC-3, a police report is required when injury_claim exceeds $15,000; here injury_claim is $16,820 and police_report_available is NO."
+     },
+     {
+      "field": "bodily_injuries",
+      "reason": "Per policy rule DEF-2, bodily_injuries records third-party injuries; bodily_injuries = 0 alongside an injury_claim of $16,820 is expected when first-party injuries occur.",
+      "value": "0",
+      "classification": "expected"
+     },
+     {
+      "reason": "Per policy rule DEF-2, property_damage applies to third parties; property_damage = NO alongside a property_claim of $8,410 is expected when only first-party property is involved.",
+      "value": "NO",
+      "field": "property_damage",
+      "classification": "expected"
+     }
+    ],
+    "summary": "Claim C0561 is a single-vehicle front collision involving a 2009 Ford Escape that occurred in Arlington, NY on 2015-02-04 at 23:00 and was filed on 2015-02-08. Total claimed damages are $84,100 ($16,820 injury, $8,410 property, and $58,870 vehicle) with incident severity listed as minor damage and zero third-party injuries or property damage. The fire department responded, but no police report is available.",
+    "red_flags": [
+     "Per policy rule DOC-3, a police report is required for injury claims over $15,000, but no police report was obtained for this $16,820 injury claim."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "police_report_available"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "authorities_contacted"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11715,
+   "cached_calls": 0,
+   "seconds": 33.28,
+   "error": null
+  },
+  {
+   "t": 1795866272.496,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795866292.26,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "evidence": [
+     "typical_range_deviation: injury_claim of $16,820 exceeds the 90th percentile ($15,624) for Single Vehicle Collision with Minor Damage (p10: $4,178, median: $7,825, p90: $15,624; +115.0% above median across 94 claims).",
+     "find_similar_claims: median injury claim among 5 similar claims is $7,100, which is less than half of the claimed $16,820.",
+     "Rule DOC-3: A police report is required for injury claims over $15,000, but police_report_available is 'NO' for this $16,820 injury claim."
+    ],
+    "inflated_components": [
+     "injury_claim"
+    ],
+    "confidence": "high",
+    "notes": "Vehicle claim ($58,870), property claim ($8,410), and total claim ($84,100) fall within their typical 10th-90th percentile ranges for minor damage, though total and vehicle claims are near the upper bound. The injury claim is elevated above the 90th percentile and lacks the required police report under DOC-3."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7954,
+   "cached_calls": 0,
+   "seconds": 19.76,
+   "error": null
+  },
+  {
+   "t": 1795866297.474,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.912,
+    "confidence": "medium",
+    "evidence": [
+     "score_fraud returned a fraud score of 0.912 (band: high, threshold: 0.599).",
+     "Intake red flag confirmed under policy rule DOC-3: an injury claim of $16,820 exceeds the $15,000 threshold requiring a police report, but police_report_available is 'NO'.",
+     "explain_fraud_score shows the top factors elevating risk are insured_hobbies = chess (SHAP +3.792), claim_to_premium_ratio = 88.93 (SHAP +0.896), and umbrella_limit = $5,000,000 (SHAP +0.400); factors lowering risk are incident_severity = Minor Damage (SHAP -1.059) and property_damage = NO (SHAP -0.526).",
+     "find_similar_fraud_cases found 0 of 5 similar historical cases (C0167, C0583, C0718, C0866, C0178) were fraud (0% vs 25% baseline), indicating that the profile is not consistently fraudulent in historical outcomes."
+    ],
+    "verdict": "concern",
+    "key_factors": [
+     "High fraud score of 0.912 (high band)",
+     "DOC-3 violation: injury claim of $16,820 without required police report",
+     "High claim-to-premium ratio of 88.93 with $84,100 claimed on minor damage",
+     "0 of 5 similar historical cases were fraud"
+    ],
+    "notes": "The statistical classifier generated a high fraud score (0.912), largely driven by insured_hobbies (chess) and a high claim-to-premium ratio (88.93), compounded by a missing police report violating DOC-3 for an injury claim of $16,820. However, 0 of 5 similar past claims were actually fraudulent. Because the evidence is mixed and not overwhelming, a verdict of concern is recommended for further investigation rather than an outright rejection.",
+    "risk_level": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9030,
+   "cached_calls": 0,
+   "seconds": 24.97,
+   "error": null
+  },
+  {
+   "t": 1795866287.44,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "documentation_required": [
+     "Police report or equivalent medical documentation for injury claim over $15,000 (DOC-3)"
+    ],
+    "notes": "Claim C0561 has a medical payments sub-limit overrun ($820 excess per LIM-3) and lacks a required police report for the $16,820 injury claim (DOC-3). Payment of the injury component should be withheld until proper documentation is provided.",
+    "rules_cited": [
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "payable_amount": 81280,
+    "evidence": [
+     "Rule LIM-3: Injury claim of $16,820 exceeds the medical payments sub-limit of $16,000; excess of $820 is not payable.",
+     "Rule DOC-3: Injury claim exceeds $15,000 and police_report_available is 'NO'; payment of the injury component is withheld until a police report or equivalent medical documentation is submitted.",
+     "Rule LIM-1: Deductible of $2,000 applies.",
+     "Rule LIM-2: Vehicle claim of $58,870 is within the actual cash value cap of $74,362.",
+     "check_limits indicates total payable after limits and deductible is $81,280."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0561"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required documentation injury claims"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 7379,
+   "cached_calls": 0,
+   "seconds": 14.92,
+   "error": null
+  },
+  {
+   "t": 1795866297.475,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795866308.429,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "rework_reason": "",
+    "explanation": "Claim C0561 requires further investigation due to missing documentation, limit overruns, and an elevated fraud risk score. Under policy rule DOC-3, an injury claim exceeding $15,000 requires an official police report or equivalent medical documentation, which is currently absent for the claimed $16,820 injury amount. Furthermore, under rule LIM-3, the medical payments sub-limit of $16,000 is exceeded by $820, and the injury claim is more than double the median benchmark for minor damage collisions. Finally, the automated fraud screening placed this claim in the high-risk band with a score of 0.912, driven by a high claim-to-premium ratio of 88.93 on a minor damage incident.",
+    "key_reasons": [
+     "Rule DOC-3 violation: The $16,820 injury claim exceeds the $15,000 threshold requiring a police report or equivalent medical documentation, which is missing.",
+     "Rule LIM-3 sub-limit overrun: Claimed injury amount of $16,820 exceeds the $16,000 medical payments limit by $820.",
+     "Inflated injury claim: Claimed injury amount is 115% above the median for minor damage single-vehicle collisions and exceeds the 90th percentile benchmark ($15,624).",
+     "High fraud model score of 0.912, driven primarily by an elevated claim-to-premium ratio of 88.93 for an incident classified as minor damage."
+    ],
+    "decision": "investigate",
+    "confidence": "high",
+    "escalation_reason": "",
+    "recommend_escalation": false
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 3867,
+   "cached_calls": 0,
+   "seconds": 10.95,
+   "error": null
+  },
+  {
+   "t": 1795866308.429,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795866308.43,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

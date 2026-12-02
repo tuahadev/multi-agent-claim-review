@@ -1,0 +1,394 @@
+{
+ "claim_id": "C0050",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 174.4,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 15,
+  "tokens": 55954,
+  "cached_calls": 0,
+  "tool_calls": 11,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0050 should be referred for further investigation due to inflated injury costs, policy limit caps, and a medium fraud risk assessment. The insured submitted an injury claim of $16,360 following a minor-damage collision, exceeding the typical 90th percentile of $14,484 and standing 96.2% above the benchmark median of $8,340. Additionally, under policy rules LIM-2 and LIM-3, the claim exceeds coverage sub-limits by $9,799 for vehicle actual cash value ($47,461 cap) and by $360 for medical payments ($16,000 cap), reducing the payable total to $69,641 after the $2,000 deductible (LIM-1). Furthermore, the fraud screening model evaluated the claim at medium risk with a score of 0.349, where the model's main reasons for concern included the $7,000,000 umbrella limit, customer tenure, and three witnesses. An investigator should examine detailed medical documentation to confirm the legitimacy and scope of the claimed bodily injuries before finalizing payment.",
+ "state": {
+  "intake": {
+   "red_flags": [],
+   "anomalies": [
+    {
+     "classification": "expected",
+     "field": "property_damage",
+     "value": "unknown",
+     "reason": "Per policy DEF-2, property_damage records whether third-party property was damaged; reference data indicates that 36% of multi-vehicle collision claims record 'unknown' for this field, making this an expected occurrence with no adverse impact on claim usability."
+    }
+   ],
+   "summary": "Claim C0050 involves a multi-vehicle front collision occurring on January 3, 2015, in Riverwood, NY, involving three vehicles and rated as minor damage. The 59-year-old insured filed the claim on January 24, 2015 (21 days post-incident) for a total of $81,800 ($57,260 vehicle, $16,360 injury, and $8,180 property) under a policy bound on January 10, 2004. The fire service was contacted, three witnesses were present, a police report is available, and there were zero third-party bodily injuries.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "notes": "Injury claim component is above the 90th percentile for minor damage multi-vehicle collisions and should be reviewed against medical records. Other components are within normal parameters.",
+    "verdict": "concern",
+    "confidence": "high",
+    "evidence": [
+     "Claimed injury amount of $16,360 exceeds the typical 90th percentile ($14,484) for Multi-vehicle Collision / Minor Damage claims (typical median: $8,340; deviation: +96.2%).",
+     "In comparison with similar incidents, the median injury claim was $6,630, making the claimed $16,360 substantially elevated, although comparable claim C0907 had an injury claim of $16,180.",
+     "Vehicle claim ($57,260), property claim ($8,180), and total claim amount ($81,800) all fall within their respective typical ranges (vehicle: $28,084\u2013$59,678; property: $4,386\u2013$13,520; total: $39,504\u2013$84,604)."
+    ],
+    "inflated_components": [
+     "injury_claim"
+    ]
+   },
+   "fraud": {
+    "fraud_score": 0.349,
+    "risk_level": "medium",
+    "verdict": "concern",
+    "evidence": [
+     "Fraud score is 0.349, falling into the uncertain band [0.24, 0.80] against decision threshold 0.599.",
+     "SHAP analysis shows top factors pushing score up: umbrella_limit of $7,000,000 (+0.616), months_as_customer of 430 (+0.535), and witnesses count of 3 (+0.343).",
+     "SHAP analysis shows top factors reducing risk: incident_severity of Minor Damage (-1.059) and age of 59 (-0.709).",
+     "Similar case search found 1 of 5 (20%) most similar historical claims (C0657) resulted in fraud, comparable to the ~25% portfolio base rate.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = unknown describe third parties; an injury claim of $16,360 by the insured is not contradictory."
+    ],
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "age = 59 (SHAP -0.709)",
+     "umbrella_limit = $7,000,000 (SHAP +0.616)",
+     "months_as_customer = 430 (SHAP +0.535)",
+     "witnesses = 3 (SHAP +0.343)"
+    ],
+    "notes": "The fraud score of 0.349 falls in the uncertain band [0.24, 0.80]. While incident severity (Minor Damage) and insured age (59) reduce fraud likelihood, significant positive SHAP drivers (umbrella limit of $7,000,000, tenure of 430 months, and 3 witnesses) along with 1 of 5 similar cases being fraud warrant review. Risk level is medium and verdict is concern."
+   },
+   "policy": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $57,260 exceeds the actual cash value limit of $47,461 under rule LIM-2, resulting in $9,799 not payable.",
+     "Injury claim of $16,360 exceeds the medical payments sub-limit of $16,000 under rule LIM-3, resulting in $360 not payable.",
+     "Policy deductible of $2,000 applies under rule LIM-1.",
+     "Injury claim exceeds $15,000 but police report is available (YES), satisfying documentation requirement DOC-3.",
+     "Total claimed amount is $81,800 with $12,159 not payable, leaving a payable amount of $69,641."
+    ],
+    "confidence": "high",
+    "notes": "Claim is covered, but policy sub-limits for vehicle actual cash value and medical payments were exceeded, adjusting total payable amount to $69,641.",
+    "payable_amount": 69641,
+    "documentation_required": [],
+    "verdict": "concern"
+   }
+  },
+  "supervisor": {
+   "explanation": "Claim C0050 should be referred for further investigation due to inflated injury costs, policy limit caps, and a medium fraud risk assessment. The insured submitted an injury claim of $16,360 following a minor-damage collision, exceeding the typical 90th percentile of $14,484 and standing 96.2% above the benchmark median of $8,340. Additionally, under policy rules LIM-2 and LIM-3, the claim exceeds coverage sub-limits by $9,799 for vehicle actual cash value ($47,461 cap) and by $360 for medical payments ($16,000 cap), reducing the payable total to $69,641 after the $2,000 deductible (LIM-1). Furthermore, the fraud screening model evaluated the claim at medium risk with a score of 0.349, where the model's main reasons for concern included the $7,000,000 umbrella limit, customer tenure, and three witnesses. An investigator should examine detailed medical documentation to confirm the legitimacy and scope of the claimed bodily injuries before finalizing payment.",
+   "rework_agent": "none",
+   "decision": "investigate",
+   "rework_reason": "",
+   "confidence": "high",
+   "recommend_escalation": false,
+   "key_reasons": [
+    "The $16,360 injury claim is substantially elevated for a minor-damage collision, exceeding the 90th percentile benchmark ($14,484) and sitting 96.2% above the median ($8,340).",
+    "Policy sub-limits were exceeded under rules LIM-2 (vehicle actual cash value exceeded by $9,799) and LIM-3 (medical payments limit exceeded by $360), capping the adjusted payable amount at $69,641 after the $2,000 deductible (LIM-1).",
+    "The fraud model flagged the claim with a medium risk level and a score of 0.349, driven primarily by the high $7,000,000 umbrella policy limit, tenure, and witness count."
+   ]
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795865181.867,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [],
+    "anomalies": [
+     {
+      "classification": "expected",
+      "field": "property_damage",
+      "value": "unknown",
+      "reason": "Per policy DEF-2, property_damage records whether third-party property was damaged; reference data indicates that 36% of multi-vehicle collision claims record 'unknown' for this field, making this an expected occurrence with no adverse impact on claim usability."
+     }
+    ],
+    "summary": "Claim C0050 involves a multi-vehicle front collision occurring on January 3, 2015, in Riverwood, NY, involving three vehicles and rated as minor damage. The 59-year-old insured filed the claim on January 24, 2015 (21 days post-incident) for a total of $81,800 ($57,260 vehicle, $16,360 injury, and $8,180 property) under a policy bound on January 10, 2004. The fire service was contacted, three witnesses were present, a police report is available, and there were zero third-party bodily injuries.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Multi-vehicle Collision",
+      "field": "property_damage"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Multi-vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11292,
+   "cached_calls": 0,
+   "seconds": 33.97,
+   "error": null
+  },
+  {
+   "t": 1795865181.867,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865201.735,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Injury claim component is above the 90th percentile for minor damage multi-vehicle collisions and should be reviewed against medical records. Other components are within normal parameters.",
+    "verdict": "concern",
+    "confidence": "high",
+    "evidence": [
+     "Claimed injury amount of $16,360 exceeds the typical 90th percentile ($14,484) for Multi-vehicle Collision / Minor Damage claims (typical median: $8,340; deviation: +96.2%).",
+     "In comparison with similar incidents, the median injury claim was $6,630, making the claimed $16,360 substantially elevated, although comparable claim C0907 had an injury claim of $16,180.",
+     "Vehicle claim ($57,260), property claim ($8,180), and total claim amount ($81,800) all fall within their respective typical ranges (vehicle: $28,084\u2013$59,678; property: $4,386\u2013$13,520; total: $39,504\u2013$84,604)."
+    ],
+    "inflated_components": [
+     "injury_claim"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8286,
+   "cached_calls": 0,
+   "seconds": 19.86,
+   "error": null
+  },
+  {
+   "t": 1795865303.732,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "fraud_score": 0.349,
+    "risk_level": "medium",
+    "verdict": "concern",
+    "evidence": [
+     "Fraud score is 0.349, falling into the uncertain band [0.24, 0.80] against decision threshold 0.599.",
+     "SHAP analysis shows top factors pushing score up: umbrella_limit of $7,000,000 (+0.616), months_as_customer of 430 (+0.535), and witnesses count of 3 (+0.343).",
+     "SHAP analysis shows top factors reducing risk: incident_severity of Minor Damage (-1.059) and age of 59 (-0.709).",
+     "Similar case search found 1 of 5 (20%) most similar historical claims (C0657) resulted in fraud, comparable to the ~25% portfolio base rate.",
+     "Per policy DEF-2, bodily_injuries = 0 and property_damage = unknown describe third parties; an injury claim of $16,360 by the insured is not contradictory."
+    ],
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Minor Damage (SHAP -1.059)",
+     "age = 59 (SHAP -0.709)",
+     "umbrella_limit = $7,000,000 (SHAP +0.616)",
+     "months_as_customer = 430 (SHAP +0.535)",
+     "witnesses = 3 (SHAP +0.343)"
+    ],
+    "notes": "The fraud score of 0.349 falls in the uncertain band [0.24, 0.80]. While incident severity (Minor Damage) and insured age (59) reduce fraud likelihood, significant positive SHAP drivers (umbrella limit of $7,000,000, tenure of 430 months, and 3 witnesses) along with 1 of 5 similar cases being fraud warrant review. Risk level is medium and verdict is concern."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 19981,
+   "cached_calls": 0,
+   "seconds": 121.85,
+   "error": null
+  },
+  {
+   "t": 1795865215.753,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "DOC-3"
+    ],
+    "evidence": [
+     "Vehicle claim of $57,260 exceeds the actual cash value limit of $47,461 under rule LIM-2, resulting in $9,799 not payable.",
+     "Injury claim of $16,360 exceeds the medical payments sub-limit of $16,000 under rule LIM-3, resulting in $360 not payable.",
+     "Policy deductible of $2,000 applies under rule LIM-1.",
+     "Injury claim exceeds $15,000 but police report is available (YES), satisfying documentation requirement DOC-3.",
+     "Total claimed amount is $81,800 with $12,159 not payable, leaving a payable amount of $69,641."
+    ],
+    "confidence": "high",
+    "notes": "Claim is covered, but policy sub-limits for vehicle actual cash value and medical payments were exceeded, adjusting total payable amount to $69,641.",
+    "payable_amount": 69641,
+    "documentation_required": [],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0050"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "injury claim medical records documentation multi-vehicle collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required collision claim proof loss filing"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11804,
+   "cached_calls": 0,
+   "seconds": 33.87,
+   "error": null
+  },
+  {
+   "t": 1795865303.738,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865322.201,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "explanation": "Claim C0050 should be referred for further investigation due to inflated injury costs, policy limit caps, and a medium fraud risk assessment. The insured submitted an injury claim of $16,360 following a minor-damage collision, exceeding the typical 90th percentile of $14,484 and standing 96.2% above the benchmark median of $8,340. Additionally, under policy rules LIM-2 and LIM-3, the claim exceeds coverage sub-limits by $9,799 for vehicle actual cash value ($47,461 cap) and by $360 for medical payments ($16,000 cap), reducing the payable total to $69,641 after the $2,000 deductible (LIM-1). Furthermore, the fraud screening model evaluated the claim at medium risk with a score of 0.349, where the model's main reasons for concern included the $7,000,000 umbrella limit, customer tenure, and three witnesses. An investigator should examine detailed medical documentation to confirm the legitimacy and scope of the claimed bodily injuries before finalizing payment.",
+    "rework_agent": "none",
+    "decision": "investigate",
+    "rework_reason": "",
+    "confidence": "high",
+    "recommend_escalation": false,
+    "key_reasons": [
+     "The $16,360 injury claim is substantially elevated for a minor-damage collision, exceeding the 90th percentile benchmark ($14,484) and sitting 96.2% above the median ($8,340).",
+     "Policy sub-limits were exceeded under rules LIM-2 (vehicle actual cash value exceeded by $9,799) and LIM-3 (medical payments limit exceeded by $360), capping the adjusted payable amount at $69,641 after the $2,000 deductible (LIM-1).",
+     "The fraud model flagged the claim with a medium risk level and a score of 0.349, driven primarily by the high $7,000,000 umbrella policy limit, tenure, and witness count."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4591,
+   "cached_calls": 0,
+   "seconds": 18.45,
+   "error": null
+  },
+  {
+   "t": 1795865322.202,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865322.203,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

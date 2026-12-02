@@ -1,0 +1,649 @@
+{
+ "claim_id": "C0444",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 1,
+ "reworks": [],
+ "seconds": 182.5,
+ "config": {
+  "challenge_cap": 1,
+  "model": "gemini-3.8-flash",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 8,
+  "llm_calls": 19,
+  "tokens": 65535,
+  "cached_calls": 0,
+  "tool_calls": 11,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0444 involves a single-vehicle parked car incident with minor damage totaling $7,400. While the claim was filed within the required 30-day window under DOC-1 and complies with policy limits, the damage evaluation identified significant cost inflation. Specifically, the personal property claim of $1,480 exceeds the 90th percentile benchmark of $1,382 and is higher than all comparable matched claims, driving the total claim of $7,400 above its 90th percentile threshold of $7,229. Although the overall fraud risk is evaluated as low with a score of 0.052, policy DEC-1 mandates an investigation when claim amounts appear inflated. We recommend assigning an adjuster to verify physical damage estimates and obtain itemized documentation for the personal property before applying the $2,000 deductible under LIM-1.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "value": "unknown",
+     "reason": "For a Parked Car incident type, no collision type is applicable or expected.",
+     "classification": "expected",
+     "field": "collision_type"
+    },
+    {
+     "value": "unknown",
+     "field": "police_report_available",
+     "reason": "Per reference data, 29.9% of parked car claims record police report availability as unknown; a report is not mandatory under DOC-2 (theft) or DOC-3 (injury claims > $15,000, whereas this claim is $740) and no authorities were contacted.",
+     "classification": "expected"
+    },
+    {
+     "field": "auto_year",
+     "classification": "data_error",
+     "reason": "The Dodge Neon was discontinued after 2005, so a 2014 Dodge Neon represents an implausible make/model/year combination, classified as a data error per DEF-4.",
+     "value": "2014"
+    },
+    {
+     "reason": "Policy bind date of 1993-10-31 (256 months prior) conflicts with months_as_customer (144 months / 12 years) and implies the 36-year-old insured bound the policy at age 14-15; this is a recording error that does not affect coverage.",
+     "value": "1993-10-31",
+     "field": "policy_bind_date",
+     "classification": "data_error"
+    }
+   ],
+   "red_flags": [],
+   "summary": "Claim C0444 was filed on 13 March 2015 for a minor damage parked car incident occurring in Arlington, NC on 18 February 2015. The insured claims $7,400 in total ($5,180 vehicle, $1,480 property, $740 injury) with a $2,000 deductible under a 500/1000 policy. The claim was reported 23 days after the incident, satisfying the 30-day requirement under DOC-1, with zero third-party injuries (DEF-2) and no authorities contacted.",
+   "status": "complete"
+  },
+  "reports": {
+   "damage": {
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "inflated_components": [
+     "property_claim",
+     "total_claim_amount"
+    ],
+    "notes": "Re-checked damage benchmarks in light of Policy and Fraud agent findings. Policy Agent verified coverage limits and deadlines (LIM-1 to LIM-5, DOC-1), while Fraud Agent assessed fraud risk. Neither addresses whether the claimed amounts are inflated relative to physical damage in a minor parked car incident. Because property_claim and total_claim_amount remain above the 90th percentile and exceed all matched claims, the concern verdict is held as compatible with the other agents' findings.",
+    "evidence": [
+     "typical_range_deviation (Parked Car / Minor Damage, n=34): property_claim of $1,480 exceeds the 90th percentile of $1,382 (+97.3% above median of $750).",
+     "typical_range_deviation: total_claim_amount of $7,400 exceeds the 90th percentile of $7,229 (+41.0% above median of $5,250).",
+     "typical_range_deviation: injury_claim ($740, p10-p90: $378-$1,221) and vehicle_claim ($5,180, p10-p90: $1,716-$5,288) fall within typical ranges.",
+     "find_similar_claims (5 similar 1-vehicle minor parked car incidents): median property claim is $670 and maximum is $1,120 (C0013); claimed property amount of $1,480 exceeds all matched claims.",
+     "find_similar_claims: median total claim is $3,600; claimed total of $7,400 exceeds all matched claims (highest was C0013 at $7,280)."
+    ]
+   },
+   "fraud": {
+    "confidence": "high",
+    "key_factors": [
+     "low fraud classifier score (0.052)",
+     "absence of intake red flags",
+     "timely claim filing (23 days, DOC-1)"
+    ],
+    "evidence": [
+     "Fraud score is 0.052, placing the claim in the 'low' risk band (well below the uncertain band [0.24, 0.8] and decision threshold of 0.599).",
+     "No red flags forwarded by Intake.",
+     "Claim filed 23 days post-incident, satisfying the 30-day reporting window under policy rule DOC-1."
+    ],
+    "notes": "Re-examined the fraud assessment following the Damage Agent's concern regarding property claim amount ($1,480) and total claim amount ($7,400) exceeding 90th percentiles. The Damage Agent's findings address potential repair/property cost inflation, whereas the Fraud Agent assesses overall fraud risk. A low fraud likelihood (score 0.052) is fully compatible with a claim needing routine damage/estimate adjustment. Held verdict as 'ok' under held_compatible.",
+    "fraud_score": 0.052,
+    "verdict": "ok",
+    "challenge_response": "held_compatible",
+    "risk_level": "low"
+   },
+   "policy": {
+    "payable_amount": 5400,
+    "evidence": [
+     "Claim filed 23 days post-incident, complying with the 30-day filing window under DOC-1.",
+     "Vehicle claim of $5,180 is well within the vehicle ACV limit of $91,200 (LIM-2).",
+     "Injury claim of $740 complies with the $20,000 medical payments sub-limit (LIM-3) and does not exceed the $15,000 threshold requiring a police report under DOC-3.",
+     "Per DEF-2, property_claim of $1,480 with property_damage = NO is valid for insured personal property damage.",
+     "Total exposure of $7,400 is well within policy liability and umbrella limits of $7,000,000 (LIM-4, LIM-5).",
+     "Deductible of $2,000 applies per LIM-1, yielding a payable amount of $5,400 with no independent appraisal required."
+    ],
+    "notes": "Re-checked policy terms and limits following Damage Agent's concern regarding statistical property and total claim amount inflation. From a policy perspective, the claim complies with all written coverage provisions, filing deadlines (DOC-1), documentation rules (DOC-3, DEF-2), and policy limits (LIM-1 through LIM-5). The Damage Agent's verdict addresses empirical cost benchmarking while the Policy verdict addresses contract coverage and limits; thus both conclusions are held compatible.",
+    "verdict": "ok",
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ]
+   }
+  },
+  "supervisor": {
+   "rework_agent": "none",
+   "explanation": "Claim C0444 involves a single-vehicle parked car incident with minor damage totaling $7,400. While the claim was filed within the required 30-day window under DOC-1 and complies with policy limits, the damage evaluation identified significant cost inflation. Specifically, the personal property claim of $1,480 exceeds the 90th percentile benchmark of $1,382 and is higher than all comparable matched claims, driving the total claim of $7,400 above its 90th percentile threshold of $7,229. Although the overall fraud risk is evaluated as low with a score of 0.052, policy DEC-1 mandates an investigation when claim amounts appear inflated. We recommend assigning an adjuster to verify physical damage estimates and obtain itemized documentation for the personal property before applying the $2,000 deductible under LIM-1.",
+   "confidence": "high",
+   "key_reasons": [
+    "Personal property claim of $1,480 exceeds the 90th percentile benchmark of $1,382 and all similar matched claims.",
+    "Total claim amount of $7,400 exceeds the 90th percentile benchmark of $7,229 for minor damage parked car incidents.",
+    "Per policy DEC-1, claims exhibiting potential amount inflation require further investigation and itemized estimate verification prior to payment."
+   ],
+   "escalation_reason": "",
+   "decision": "investigate",
+   "recommend_escalation": false,
+   "rework_reason": ""
+  },
+  "challenge_log": [
+   {
+    "round": 1,
+    "pair": [
+     "policy",
+     "damage"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "policy": "ok",
+     "damage": "concern"
+    },
+    "verdicts_after": {
+     "policy": "ok",
+     "damage": "concern"
+    },
+    "responses": {
+     "policy": "held_compatible",
+     "damage": "held_compatible"
+    }
+   },
+   {
+    "round": 1,
+    "pair": [
+     "damage",
+     "fraud"
+    ],
+    "outcome": "compatible",
+    "verdicts_before": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "verdicts_after": {
+     "damage": "concern",
+     "fraud": "ok"
+    },
+    "responses": {
+     "damage": "held_compatible",
+     "fraud": "held_compatible"
+    }
+   }
+  ],
+  "compatible_pairs": [
+   [
+    "policy",
+    "damage"
+   ],
+   [
+    "damage",
+    "fraud"
+   ]
+  ]
+ },
+ "events": [
+  {
+   "t": 1795865883.152,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "value": "unknown",
+      "reason": "For a Parked Car incident type, no collision type is applicable or expected.",
+      "classification": "expected",
+      "field": "collision_type"
+     },
+     {
+      "value": "unknown",
+      "field": "police_report_available",
+      "reason": "Per reference data, 29.9% of parked car claims record police report availability as unknown; a report is not mandatory under DOC-2 (theft) or DOC-3 (injury claims > $15,000, whereas this claim is $740) and no authorities were contacted.",
+      "classification": "expected"
+     },
+     {
+      "field": "auto_year",
+      "classification": "data_error",
+      "reason": "The Dodge Neon was discontinued after 2005, so a 2014 Dodge Neon represents an implausible make/model/year combination, classified as a data error per DEF-4.",
+      "value": "2014"
+     },
+     {
+      "reason": "Policy bind date of 1993-10-31 (256 months prior) conflicts with months_as_customer (144 months / 12 years) and implies the 36-year-old insured bound the policy at age 14-15; this is a recording error that does not affect coverage.",
+      "value": "1993-10-31",
+      "field": "policy_bind_date",
+      "classification": "data_error"
+     }
+    ],
+    "red_flags": [],
+    "summary": "Claim C0444 was filed on 13 March 2015 for a minor damage parked car incident occurring in Arlington, NC on 18 February 2015. The insured claims $7,400 in total ($5,180 vehicle, $1,480 property, $740 injury) with a $2,000 deductible under a 500/1000 policy. The claim was reported 23 days after the incident, satisfying the 30-day requirement under DOC-1, with zero third-party injuries (DEF-2) and no authorities contacted.",
+    "status": "complete"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Parked Car"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "filed_date"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 18163,
+   "cached_calls": 0,
+   "seconds": 76.78,
+   "error": null
+  },
+  {
+   "t": 1795865883.152,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795865903.741,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "notes": "Property claim and total claim amounts are above the 90th percentile for minor parked car incidents and exceed all 5 benchmarked similar claims, warranting review for potential inflation.",
+    "evidence": [
+     "typical_range_deviation (Parked Car / Minor Damage, n=34): property_claim of $1,480 exceeds the 90th percentile of $1,382 (+97.3% above median of $750).",
+     "typical_range_deviation: total_claim_amount of $7,400 exceeds the 90th percentile of $7,229 (+41.0% above median of $5,250).",
+     "typical_range_deviation: injury_claim ($740, p10-p90: $378-$1,221) and vehicle_claim ($5,180, p10-p90: $1,716-$5,288) fall within typical ranges.",
+     "find_similar_claims (5 similar 1-vehicle minor parked car incidents): median property claim is $670 and maximum is $1,120 (C0013); claimed property amount of $1,480 exceeds all matched claims.",
+     "find_similar_claims: median total claim is $3,600; claimed total of $7,400 exceeds all matched claims (highest was C0013 at $7,280)."
+    ],
+    "inflated_components": [
+     "property_claim",
+     "total_claim_amount"
+    ],
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_claims",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8076,
+   "cached_calls": 0,
+   "seconds": 20.59,
+   "error": null
+  },
+  {
+   "t": 1795865893.388,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "risk_level": "low",
+    "key_factors": [
+     "Low fraud score of 0.052 (low band)",
+     "No red flags identified by Intake",
+     "Longstanding customer tenure of 144 months (policy bound in 1993)"
+    ],
+    "verdict": "ok",
+    "notes": "Claim C0444 demonstrates very low fraud risk based on the model score and absence of intake red flags. No further fraud investigation is required.",
+    "evidence": [
+     "Fraud score is 0.052, classified in the 'low' risk band (well below the uncertain band of [0.24, 0.8] and decision threshold of 0.599).",
+     "No red flags forwarded by Intake.",
+     "Claim reported within 23 days of incident, complying with policy reporting requirements (DOC-1)."
+    ],
+    "confidence": "high",
+    "fraud_score": 0.052
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4562,
+   "cached_calls": 0,
+   "seconds": 10.23,
+   "error": null
+  },
+  {
+   "t": 1795865909.983,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All policy checks passed without concerns or appraisal requirements.",
+    "evidence": [
+     "Claim filed 23 days after incident, satisfying the 30-day filing deadline under DOC-1.",
+     "Vehicle claim of $5,180 is within the vehicle ACV limit of $91,200 (LIM-2).",
+     "Injury claim of $740 is within the $20,000 medical payments sub-limit (LIM-3) and below the $15,000 threshold requiring a police report (DOC-3).",
+     "Total exposure of $7,400 is within policy liability and umbrella limits of $7,000,000 (LIM-4, LIM-5).",
+     "Policy deductible of $2,000 applies per LIM-1, leaving a payable amount of $5,400."
+    ],
+    "documentation_required": [],
+    "payable_amount": 5400,
+    "verdict": "ok",
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "documentation required police report minor damage parked car"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8348,
+   "cached_calls": 0,
+   "seconds": 26.82,
+   "error": null
+  },
+  {
+   "t": 1795865909.984,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "challenge",
+   "reasons": [
+    "open conflict: policy vs damage",
+    "open conflict: damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795865928.025,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "payable_amount": 5400,
+    "evidence": [
+     "Claim filed 23 days post-incident, complying with the 30-day filing window under DOC-1.",
+     "Vehicle claim of $5,180 is well within the vehicle ACV limit of $91,200 (LIM-2).",
+     "Injury claim of $740 complies with the $20,000 medical payments sub-limit (LIM-3) and does not exceed the $15,000 threshold requiring a police report under DOC-3.",
+     "Per DEF-2, property_claim of $1,480 with property_damage = NO is valid for insured personal property damage.",
+     "Total exposure of $7,400 is well within policy liability and umbrella limits of $7,000,000 (LIM-4, LIM-5).",
+     "Deductible of $2,000 applies per LIM-1, yielding a payable amount of $5,400 with no independent appraisal required."
+    ],
+    "notes": "Re-checked policy terms and limits following Damage Agent's concern regarding statistical property and total claim amount inflation. From a policy perspective, the claim complies with all written coverage provisions, filing deadlines (DOC-1), documentation rules (DOC-3, DEF-2), and policy limits (LIM-1 through LIM-5). The Damage Agent's verdict addresses empirical cost benchmarking while the Policy verdict addresses contract coverage and limits; thus both conclusions are held compatible.",
+    "verdict": "ok",
+    "confidence": "high",
+    "challenge_response": "held_compatible",
+    "documentation_required": [],
+    "rules_cited": [
+     "DOC-1",
+     "DOC-3",
+     "DEF-2",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5"
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "property damage personal property documentation review appraisal"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 10709,
+   "cached_calls": 0,
+   "seconds": 18.04,
+   "error": null
+  },
+  {
+   "t": 1795865943.557,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "challenge_response": "held_compatible",
+    "confidence": "high",
+    "inflated_components": [
+     "property_claim",
+     "total_claim_amount"
+    ],
+    "notes": "Re-checked damage benchmarks in light of Policy and Fraud agent findings. Policy Agent verified coverage limits and deadlines (LIM-1 to LIM-5, DOC-1), while Fraud Agent assessed fraud risk. Neither addresses whether the claimed amounts are inflated relative to physical damage in a minor parked car incident. Because property_claim and total_claim_amount remain above the 90th percentile and exceed all matched claims, the concern verdict is held as compatible with the other agents' findings.",
+    "evidence": [
+     "typical_range_deviation (Parked Car / Minor Damage, n=34): property_claim of $1,480 exceeds the 90th percentile of $1,382 (+97.3% above median of $750).",
+     "typical_range_deviation: total_claim_amount of $7,400 exceeds the 90th percentile of $7,229 (+41.0% above median of $5,250).",
+     "typical_range_deviation: injury_claim ($740, p10-p90: $378-$1,221) and vehicle_claim ($5,180, p10-p90: $1,716-$5,288) fall within typical ranges.",
+     "find_similar_claims (5 similar 1-vehicle minor parked car incidents): median property claim is $670 and maximum is $1,120 (C0013); claimed property amount of $1,480 exceeds all matched claims.",
+     "find_similar_claims: median total claim is $3,600; claimed total of $7,400 exceeds all matched claims (highest was C0013 at $7,280)."
+    ]
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4355,
+   "cached_calls": 0,
+   "seconds": 15.53,
+   "error": null
+  },
+  {
+   "t": 1795865975.409,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "challenge-1",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "key_factors": [
+     "low fraud classifier score (0.052)",
+     "absence of intake red flags",
+     "timely claim filing (23 days, DOC-1)"
+    ],
+    "evidence": [
+     "Fraud score is 0.052, placing the claim in the 'low' risk band (well below the uncertain band [0.24, 0.8] and decision threshold of 0.599).",
+     "No red flags forwarded by Intake.",
+     "Claim filed 23 days post-incident, satisfying the 30-day reporting window under policy rule DOC-1."
+    ],
+    "notes": "Re-examined the fraud assessment following the Damage Agent's concern regarding property claim amount ($1,480) and total claim amount ($7,400) exceeding 90th percentiles. The Damage Agent's findings address potential repair/property cost inflation, whereas the Fraud Agent assesses overall fraud risk. A low fraud likelihood (score 0.052) is fully compatible with a claim needing routine damage/estimate adjustment. Held verdict as 'ok' under held_compatible.",
+    "fraud_score": 0.052,
+    "verdict": "ok",
+    "challenge_response": "held_compatible",
+    "risk_level": "low"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0444"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 6945,
+   "cached_calls": 0,
+   "seconds": 31.85,
+   "error": null
+  },
+  {
+   "t": 1795865975.409,
+   "type": "challenge_round",
+   "round": 1,
+   "pairs": [
+    {
+     "round": 1,
+     "pair": [
+      "policy",
+      "damage"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "policy": "ok",
+      "damage": "concern"
+     },
+     "verdicts_after": {
+      "policy": "ok",
+      "damage": "concern"
+     },
+     "responses": {
+      "policy": "held_compatible",
+      "damage": "held_compatible"
+     }
+    },
+    {
+     "round": 1,
+     "pair": [
+      "damage",
+      "fraud"
+     ],
+     "outcome": "compatible",
+     "verdicts_before": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "verdicts_after": {
+      "damage": "concern",
+      "fraud": "ok"
+     },
+     "responses": {
+      "damage": "held_compatible",
+      "fraud": "held_compatible"
+     }
+    }
+   ]
+  },
+  {
+   "t": 1795865975.412,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "no open conflicts"
+   ]
+  },
+  {
+   "t": 1795865988.842,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_agent": "none",
+    "explanation": "Claim C0444 involves a single-vehicle parked car incident with minor damage totaling $7,400. While the claim was filed within the required 30-day window under DOC-1 and complies with policy limits, the damage evaluation identified significant cost inflation. Specifically, the personal property claim of $1,480 exceeds the 90th percentile benchmark of $1,382 and is higher than all comparable matched claims, driving the total claim of $7,400 above its 90th percentile threshold of $7,229. Although the overall fraud risk is evaluated as low with a score of 0.052, policy DEC-1 mandates an investigation when claim amounts appear inflated. We recommend assigning an adjuster to verify physical damage estimates and obtain itemized documentation for the personal property before applying the $2,000 deductible under LIM-1.",
+    "confidence": "high",
+    "key_reasons": [
+     "Personal property claim of $1,480 exceeds the 90th percentile benchmark of $1,382 and all similar matched claims.",
+     "Total claim amount of $7,400 exceeds the 90th percentile benchmark of $7,229 for minor damage parked car incidents.",
+     "Per policy DEC-1, claims exhibiting potential amount inflation require further investigation and itemized estimate verification prior to payment."
+    ],
+    "escalation_reason": "",
+    "decision": "investigate",
+    "recommend_escalation": false,
+    "rework_reason": ""
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4377,
+   "cached_calls": 0,
+   "seconds": 13.43,
+   "error": null
+  },
+  {
+   "t": 1795865988.843,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795865988.845,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

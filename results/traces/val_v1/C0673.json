@@ -1,0 +1,512 @@
+{
+ "claim_id": "C0673",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [
+  {
+   "agent": "intake",
+   "reason": "The intake report failed to generate due to an error; the intake agent must re-run to verify initial claim intake details, documentation completeness, and policyholder statements.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  }
+ ],
+ "seconds": 1393.7,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 7,
+  "llm_calls": 18,
+  "tokens": 55192,
+  "cached_calls": 0,
+  "tool_calls": 13,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 1
+ },
+ "explanation": "Claim C0673 is recommended for further investigation rather than immediate approval or rejection. Under policy rule COV-3, the collision occurred 46 days after policy binding, triggering mandatory enhanced review and pre-loss inception verification for losses within 60 days. In addition, the fraud assessment identified a medium risk with a score of 0.778, where the fraud model's main reasons were the major incident severity, annual premium amount, and driver age. The intake details also reflect a vehicle discrepancy involving an alleged 2011 Dodge Neon despite manufacture concluding in 2005, occurring during an early-morning single-vehicle collision at 3:00 AM. While the claimed total of $33,480 ($32,480 net after the $1,000 deductible under LIM-1) is within policy limits and not inflated, these policy and risk rules require formal review before payment.",
+ "state": {
+  "intake": {
+   "anomalies": [
+    {
+     "reason": "Police report documentation is not required under DOC-2 (theft only) or DOC-3 (injury claims over $15,000; here injury claim is $3,720), and 35.0% of single vehicle collision claims have an unknown police report status.",
+     "classification": "expected",
+     "field": "police_report_available",
+     "value": "unknown"
+    },
+    {
+     "value": "unknown",
+     "field": "property_damage",
+     "classification": "data_error",
+     "reason": "Third-party property damage status (DEF-2) was not captured during intake, representing an intake recording omission without bearing on coverage."
+    },
+    {
+     "value": "2011",
+     "reason": "Dodge Neon manufacturing concluded in 2005, making a 2011 model year an implausible make/model/year combination classified as a data error per DEF-4.",
+     "field": "auto_year",
+     "classification": "data_error"
+    }
+   ],
+   "summary": "Claim C0673 was submitted on January 20, 2015, for a single-vehicle collision occurring at 03:00 the same day in Northbend, SC, causing major damage to a 2011 Dodge Neon. The insured claims $33,480 in total ($26,040 vehicle damage, $3,720 personal property damage, and $3,720 injury claim) under an active policy bound on December 5, 2014. Police were contacted with one witness present, no third-party bodily injuries were reported, and all itemized claim amounts sum correctly to the total claim.",
+   "status": "complete",
+   "red_flags": []
+  },
+  "reports": {
+   "damage": {
+    "notes": "Claimed amounts are very conservative and well below typical percentiles for major damage single-vehicle incidents. No inflation detected.",
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation comparison against 91 Single Vehicle Collision / Major Damage claims shows no component is above the typical range (10th-90th percentile).",
+     "Injury claim of $3,720 is below the typical range of $4,650 - $14,940 (median $8,080).",
+     "Property claim of $3,720 is below the typical range of $5,160 - $17,180 (median $8,960).",
+     "Vehicle claim of $26,040 is below the typical range of $32,550 - $66,570 (median $48,440).",
+     "Total claim amount of $33,480 is below the typical range of $45,540 - $92,730 (median $64,200)."
+    ]
+   },
+   "fraud": {
+    "notes": "Score is elevated (0.778) but lies in the uncertain band, and similar past cases show a moderate fraud rate of 40% (2 of 5). Evidence is not overwhelming for rejection, but warrants further investigation.",
+    "risk_level": "medium",
+    "evidence": [
+     "Classifier score_fraud returned fraud_score = 0.778, which falls in the uncertain band [0.24, 0.80] above the decision threshold of 0.599.",
+     "SHAP analysis via explain_fraud_score shows the primary risk driver is incident_severity = 'Major Damage' (+2.547 SHAP), followed by policy_annual_premium of $1740.57 (+0.446 SHAP) and age 28 (+0.355 SHAP).",
+     "Mitigating SHAP factors include claim_to_premium_ratio of 19.24 (-0.520 SHAP) and insured_hobbies = 'golf' (-0.491 SHAP).",
+     "Historical comparison via find_similar_fraud_cases found 2 of 5 (40%) similar past claims resulted in fraud, moderately exceeding the 25% base rate.",
+     "Per policy DEF-2, bodily_injuries = 0 refers to third parties and is not contradictory to the first-party injury claim of $3,720."
+    ],
+    "verdict": "concern",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "policy_annual_premium = 1740.57 (+0.446 SHAP)",
+     "age = 28 (+0.355 SHAP)",
+     "claim_to_premium_ratio = 19.24 (-0.520 SHAP)",
+     "insured_hobbies = golf (-0.491 SHAP)"
+    ],
+    "fraud_score": 0.778
+   },
+   "policy": {
+    "verdict": "concern",
+    "payable_amount": 32480,
+    "documentation_required": [
+     "Enhanced review / pre-loss policy inception verification under COV-3"
+    ],
+    "notes": "Claim is covered and within policy limits, but subject to enhanced review prior to payment due to COV-3.",
+    "rules_cited": [
+     "COV-2",
+     "COV-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under Collision coverage (COV-2).",
+     "The incident occurred on 2015-01-20, 46 days after the policy bind date of 2014-12-05, triggering mandatory enhanced review under COV-3 (losses within 60 days of policy binding).",
+     "Vehicle claim of $26,040 is within the ACV limit of $80,688 (LIM-2), and injury claim of $3,720 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "After applying the $1,000 policy deductible (LIM-1), the net payable amount is $32,480."
+    ]
+   }
+  },
+  "supervisor": {
+   "recommend_escalation": false,
+   "explanation": "Claim C0673 is recommended for further investigation rather than immediate approval or rejection. Under policy rule COV-3, the collision occurred 46 days after policy binding, triggering mandatory enhanced review and pre-loss inception verification for losses within 60 days. In addition, the fraud assessment identified a medium risk with a score of 0.778, where the fraud model's main reasons were the major incident severity, annual premium amount, and driver age. The intake details also reflect a vehicle discrepancy involving an alleged 2011 Dodge Neon despite manufacture concluding in 2005, occurring during an early-morning single-vehicle collision at 3:00 AM. While the claimed total of $33,480 ($32,480 net after the $1,000 deductible under LIM-1) is within policy limits and not inflated, these policy and risk rules require formal review before payment.",
+   "rework_agent": "none",
+   "escalation_reason": "",
+   "rework_reason": "",
+   "key_reasons": [
+    "Mandatory enhanced review is required under rule COV-3 because the loss occurred 46 days after policy binding (within the 60-day window).",
+    "The fraud assessment indicates medium risk with an elevated fraud score of 0.778, primarily driven by incident severity, premium amount, and insured age.",
+    "An intake discrepancy exists regarding an implausible vehicle year (2011 Dodge Neon, discontinued in 2005) in a single-vehicle collision at 3:00 AM."
+   ],
+   "confidence": "high",
+   "decision": "investigate"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795878154.614,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": false,
+   "output": null,
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "auto_model"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 6435,
+   "cached_calls": 0,
+   "seconds": 1260.44,
+   "error": "LLM call failed: ReadTimeout: The read operation timed out"
+  },
+  {
+   "t": 1795878154.615,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake failed; continuing without it"
+   ]
+  },
+  {
+   "t": 1795878165.377,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Claimed amounts are very conservative and well below typical percentiles for major damage single-vehicle incidents. No inflation detected.",
+    "verdict": "ok",
+    "inflated_components": [],
+    "confidence": "high",
+    "evidence": [
+     "typical_range_deviation comparison against 91 Single Vehicle Collision / Major Damage claims shows no component is above the typical range (10th-90th percentile).",
+     "Injury claim of $3,720 is below the typical range of $4,650 - $14,940 (median $8,080).",
+     "Property claim of $3,720 is below the typical range of $5,160 - $17,180 (median $8,960).",
+     "Vehicle claim of $26,040 is below the typical range of $32,550 - $66,570 (median $48,440).",
+     "Total claim amount of $33,480 is below the typical range of $45,540 - $92,730 (median $64,200)."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4287,
+   "cached_calls": 0,
+   "seconds": 10.76,
+   "error": null
+  },
+  {
+   "t": 1795878177.216,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "Score is elevated (0.778) but lies in the uncertain band, and similar past cases show a moderate fraud rate of 40% (2 of 5). Evidence is not overwhelming for rejection, but warrants further investigation.",
+    "risk_level": "medium",
+    "evidence": [
+     "Classifier score_fraud returned fraud_score = 0.778, which falls in the uncertain band [0.24, 0.80] above the decision threshold of 0.599.",
+     "SHAP analysis via explain_fraud_score shows the primary risk driver is incident_severity = 'Major Damage' (+2.547 SHAP), followed by policy_annual_premium of $1740.57 (+0.446 SHAP) and age 28 (+0.355 SHAP).",
+     "Mitigating SHAP factors include claim_to_premium_ratio of 19.24 (-0.520 SHAP) and insured_hobbies = 'golf' (-0.491 SHAP).",
+     "Historical comparison via find_similar_fraud_cases found 2 of 5 (40%) similar past claims resulted in fraud, moderately exceeding the 25% base rate.",
+     "Per policy DEF-2, bodily_injuries = 0 refers to third parties and is not contradictory to the first-party injury claim of $3,720."
+    ],
+    "verdict": "concern",
+    "confidence": "medium",
+    "key_factors": [
+     "incident_severity = Major Damage (+2.547 SHAP)",
+     "policy_annual_premium = 1740.57 (+0.446 SHAP)",
+     "age = 28 (+0.355 SHAP)",
+     "claim_to_premium_ratio = 19.24 (-0.520 SHAP)",
+     "insured_hobbies = golf (-0.491 SHAP)"
+    ],
+    "fraud_score": 0.778
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 8335,
+   "cached_calls": 0,
+   "seconds": 22.59,
+   "error": null
+  },
+  {
+   "t": 1795878177.878,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "verdict": "concern",
+    "payable_amount": 32480,
+    "documentation_required": [
+     "Enhanced review / pre-loss policy inception verification under COV-3"
+    ],
+    "notes": "Claim is covered and within policy limits, but subject to enhanced review prior to payment due to COV-3.",
+    "rules_cited": [
+     "COV-2",
+     "COV-3",
+     "LIM-1",
+     "LIM-2",
+     "LIM-3"
+    ],
+    "confidence": "high",
+    "evidence": [
+     "Incident type Single Vehicle Collision is covered under Collision coverage (COV-2).",
+     "The incident occurred on 2015-01-20, 46 days after the policy bind date of 2014-12-05, triggering mandatory enhanced review under COV-3 (losses within 60 days of policy binding).",
+     "Vehicle claim of $26,040 is within the ACV limit of $80,688 (LIM-2), and injury claim of $3,720 is within the $20,000 medical payments sub-limit (LIM-3).",
+     "After applying the $1,000 policy deductible (LIM-1), the net payable amount is $32,480."
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report major damage single vehicle collision documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "property claim documentation filing deadline review"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 10960,
+   "cached_calls": 0,
+   "seconds": 23.25,
+   "error": null
+  },
+  {
+   "t": 1795878177.88,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs damage, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795878238.991,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "key_reasons": [
+     "Mandatory enhanced review under COV-3 triggered by loss occurring 46 days after policy binding (within 60-day window)",
+     "Fraud risk score is elevated at 0.778 in the medium risk band with a 40% historical fraud rate among similar cases",
+     "Intake report is unavailable due to an error and must be regenerated",
+     "Documentation is incomplete with police report availability and third-party property damage status unknown"
+    ],
+    "rework_reason": "The intake report failed to generate due to an error; the intake agent must re-run to verify initial claim intake details, documentation completeness, and policyholder statements.",
+    "rework_agent": "intake",
+    "confidence": "medium",
+    "recommend_escalation": false,
+    "explanation": "The claim must be referred for investigation, and the intake report sent back for rework. Under rule COV-3, the incident occurred on January 20, 2015, 46 days after policy inception on December 5, 2014, which mandates enhanced review and pre-loss inception verification for claims within 60 days of binding. Furthermore, the fraud model assigned an elevated score of 0.778 (medium risk) driven by the major incident severity, with similar historical claims reflecting a 40% fraud rate. Key documentation is also incomplete, including unconfirmed police report status, and the intake report failed to generate. While claimed losses of $33,480 are within policy limits under LIM-2 and LIM-3, the net claim of $32,480 cannot be approved until the intake report is completed and the COV-3 review is resolved.",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 9306,
+   "cached_calls": 0,
+   "seconds": 61.11,
+   "error": null
+  },
+  {
+   "t": 1795878238.992,
+   "type": "route",
+   "from": "supervisor",
+   "to": "rework",
+   "reasons": [
+    "supervisor asked intake to re-check: The intake report failed to generate due to an error; the intake agent must re-run to verify initial claim intake details, documentation completeness, and policyholder statements."
+   ]
+  },
+  {
+   "t": 1795878271.403,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "rework",
+   "valid": true,
+   "output": {
+    "anomalies": [
+     {
+      "reason": "Police report documentation is not required under DOC-2 (theft only) or DOC-3 (injury claims over $15,000; here injury claim is $3,720), and 35.0% of single vehicle collision claims have an unknown police report status.",
+      "classification": "expected",
+      "field": "police_report_available",
+      "value": "unknown"
+     },
+     {
+      "value": "unknown",
+      "field": "property_damage",
+      "classification": "data_error",
+      "reason": "Third-party property damage status (DEF-2) was not captured during intake, representing an intake recording omission without bearing on coverage."
+     },
+     {
+      "value": "2011",
+      "reason": "Dodge Neon manufacturing concluded in 2005, making a 2011 model year an implausible make/model/year combination classified as a data error per DEF-4.",
+      "field": "auto_year",
+      "classification": "data_error"
+     }
+    ],
+    "summary": "Claim C0673 was submitted on January 20, 2015, for a single-vehicle collision occurring at 03:00 the same day in Northbend, SC, causing major damage to a 2011 Dodge Neon. The insured claims $33,480 in total ($26,040 vehicle damage, $3,720 personal property damage, and $3,720 injury claim) under an active policy bound on December 5, 2014. Police were contacted with one witness present, no third-party bodily injuries were reported, and all itemized claim amounts sum correctly to the total claim.",
+    "status": "complete",
+    "red_flags": []
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0673"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "incident_type": "Single Vehicle Collision",
+      "field": "collision_type"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 11253,
+   "cached_calls": 0,
+   "seconds": 32.41,
+   "error": null
+  },
+  {
+   "t": 1795878271.403,
+   "type": "rework",
+   "agent": "intake",
+   "reason": "The intake report failed to generate due to an error; the intake agent must re-run to verify initial claim intake details, documentation completeness, and policyholder statements.",
+   "verdict_before": null,
+   "verdict_after": "complete",
+   "valid": true
+  },
+  {
+   "t": 1795878287.886,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "recommend_escalation": false,
+    "explanation": "Claim C0673 is recommended for further investigation rather than immediate approval or rejection. Under policy rule COV-3, the collision occurred 46 days after policy binding, triggering mandatory enhanced review and pre-loss inception verification for losses within 60 days. In addition, the fraud assessment identified a medium risk with a score of 0.778, where the fraud model's main reasons were the major incident severity, annual premium amount, and driver age. The intake details also reflect a vehicle discrepancy involving an alleged 2011 Dodge Neon despite manufacture concluding in 2005, occurring during an early-morning single-vehicle collision at 3:00 AM. While the claimed total of $33,480 ($32,480 net after the $1,000 deductible under LIM-1) is within policy limits and not inflated, these policy and risk rules require formal review before payment.",
+    "rework_agent": "none",
+    "escalation_reason": "",
+    "rework_reason": "",
+    "key_reasons": [
+     "Mandatory enhanced review is required under rule COV-3 because the loss occurred 46 days after policy binding (within the 60-day window).",
+     "The fraud assessment indicates medium risk with an elevated fraud score of 0.778, primarily driven by incident severity, premium amount, and insured age.",
+     "An intake discrepancy exists regarding an implausible vehicle year (2011 Dodge Neon, discontinued in 2005) in a single-vehicle collision at 3:00 AM."
+    ],
+    "confidence": "high",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4616,
+   "cached_calls": 0,
+   "seconds": 16.48,
+   "error": null
+  },
+  {
+   "t": 1795878287.887,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795878287.888,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}

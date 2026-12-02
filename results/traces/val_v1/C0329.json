@@ -1,0 +1,422 @@
+{
+ "claim_id": "C0329",
+ "outcome": "final",
+ "final_decision": "investigate",
+ "supervisor_recommendation": "investigate",
+ "escalation_reasons": [],
+ "challenge_rounds": 0,
+ "reworks": [],
+ "seconds": 88.5,
+ "config": {
+  "challenge_cap": 0,
+  "model": "gemini-3.8-flash",
+  "system_version": "v1",
+  "parallel": "1"
+ },
+ "totals": {
+  "agent_runs": 5,
+  "llm_calls": 14,
+  "tokens": 44184,
+  "cached_calls": 0,
+  "tool_calls": 10,
+  "failed_tool_calls": 0,
+  "invalid_agent_outputs": 0
+ },
+ "explanation": "Claim C0329 involves a single-vehicle collision totaling $55,660 ($40,480 vehicle, $10,120 property, and $5,060 injury) with no independent witnesses and no police report available. While all claimed amounts fall within policy coverage limits (LIM-1 through LIM-5) and comply with reporting deadlines under DOC-1, the statistical fraud screening model assigned a score of 0.807, placing the claim in the high-risk band. The fraud model's main reasons were the major severity of the damage alongside demographic and policy characteristics. Under review rule DEC-1, claims exhibiting high fraud risk must be referred for investigation rather than cleared for immediate payment. An investigator should confirm the incident circumstances with the alternative authorities contacted, inspect the vehicle damage, and verify the third-party injury.",
+ "state": {
+  "intake": {
+   "red_flags": [
+    "Major damage collision claiming $55,660 occurred with no witnesses, no police report, and was filed after a 23-day delay."
+   ],
+   "summary": "Claim C0329 is a single-vehicle front collision claim for a 2009 Honda CRV that occurred on February 3, 2015 in Springfield, WV, resulting in major damage and 1 third-party bodily injury. The total claim is $55,660, broken down into $40,480 for vehicle damage, $10,120 for property, and $5,060 for injuries, under a policy bound on January 25, 1999 with 250/500 limits and a $1,000 deductible. The incident was reported 23 days later on February 26, 2015, with 'Other' authorities contacted and no police report on file.",
+   "status": "complete",
+   "anomalies": [
+    {
+     "field": "months_as_customer",
+     "classification": "data_error",
+     "reason": "Reported as 78 months (~6.5 years), which conflicts with policy_bind_date of 1999-01-25 (192 months / 16 years prior to incident date 2015-02-03), and would imply the 31-year-old insured bound the policy at age 15.",
+     "value": "78"
+    },
+    {
+     "value": "NO",
+     "classification": "expected",
+     "reason": "Per policy DOC-3, a police report is only required for theft (DOC-2) or injury claims exceeding $15,000; the injury claim is $5,060, so absence of a police report is acceptable and occurs in 34.3% of single-vehicle collisions.",
+     "field": "police_report_available"
+    },
+    {
+     "value": "NO",
+     "classification": "expected",
+     "field": "property_damage",
+     "reason": "Per policy DEF-2, property_damage describes third-party property, so a value of NO alongside a first-party property claim of $10,120 is not a contradiction."
+    }
+   ]
+  },
+  "reports": {
+   "damage": {
+    "notes": "All claimed amounts fall squarely within the typical 10th-90th percentile ranges for incidents of this type and severity. No components appear inflated.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claimed total of $55,660 is within the typical range ($45,540 - $92,730, median $64,200, -13.3% deviation) for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Vehicle claim of $40,480 is within the typical range ($32,550 - $66,570, median $48,440, -16.4% deviation).",
+     "Property claim of $10,120 is within the typical range ($5,160 - $17,180, median $8,960, +12.9% deviation).",
+     "Injury claim of $5,060 is within the typical range ($4,650 - $14,940, median $8,080, -37.4% deviation)."
+    ],
+    "confidence": "high"
+   },
+   "fraud": {
+    "key_factors": [
+     "Fraud score 0.807 in high band",
+     "Major Damage severity (SHAP +2.547)",
+     "23-day reporting delay with no police report and 0 witnesses",
+     "Historical similar cases show 1 in 5 (20%) fraud rate"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.807, placing claim C0329 in the 'high' risk band above the decision threshold of 0.599 (uncertain band: [0.24, 0.8]).",
+     "explain_fraud_score identified incident_severity = 'Major Damage' as the strongest risk-elevating factor (SHAP +2.547), along with insured_education_level = 'PhD' (SHAP +0.390). Risk-lowering factors include property_damage = 'NO' (SHAP -0.526), insured_relationship = 'own-child' (SHAP -0.329), and witnesses = 0 (SHAP -0.296).",
+     "find_similar_fraud_cases found 1 of 5 (20%) similar historical claims were fraud (C0713 was fraud at distance 2.671; C0866, C0605, C0299, and C0730 were not fraud), which is below the 25% baseline rate.",
+     "Intake red flags noted a $55,660 claim ($40,480 vehicle, $10,120 property, $5,060 injury) with 0 witnesses, no police report, 'Other' authorities contacted, and a 23-day filing delay (incident 2015-02-03, filed 2015-02-26). Per DEF-2, bodily_injuries (1) and property_damage ('NO') describe third parties."
+    ],
+    "risk_level": "high",
+    "notes": "Claim C0329 has a high fraud score (0.807) driven by major damage severity, compounded by intake red flags including a 23-day reporting delay, lack of police report, and zero witnesses. However, similar past claims show only a 20% fraud rate, so evidence does not meet the threshold for outright rejection. An investigation is warranted.",
+    "fraud_score": 0.807,
+    "confidence": "medium",
+    "verdict": "concern"
+   },
+   "policy": {
+    "confidence": "high",
+    "verdict": "ok",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "evidence": [
+     "Claim reported 23 days after the incident, meeting the 30-day reporting deadline under DOC-1.",
+     "Injury claim of $5,060 is below the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $40,480 is within the actual cash value limit of $74,362 under LIM-2, with no independent appraisal required.",
+     "Injury claim of $5,060 is within the medical payments sub-limit of $16,000 under LIM-3.",
+     "Total claim of $55,660 is within liability limits of 250/500 plus umbrella limit of $4,000,000 under LIM-4/LIM-5.",
+     "Policy deductible of $1,000 applies under LIM-1, resulting in a net payable amount of $54,660.",
+     "Per DEF-2, claiming $10,120 for property with third-party property_damage = NO is standard for insured property damage and not a policy conflict."
+    ],
+    "payable_amount": 54660,
+    "notes": "All amounts are within policy limits and deductible applied. No policy documentation rules are violated; police report is not mandatory for injury claims under $15,000."
+   }
+  },
+  "supervisor": {
+   "rework_reason": "",
+   "recommend_escalation": false,
+   "rework_agent": "none",
+   "key_reasons": [
+    "Fraud risk score of 0.807 places the claim in the high-risk band.",
+    "Single-vehicle collision with $55,660 in claimed damages occurred with zero witnesses and no police report on file.",
+    "Review rule DEC-1 requires investigation for claims with medium or high fraud risk before claim settlement."
+   ],
+   "explanation": "Claim C0329 involves a single-vehicle collision totaling $55,660 ($40,480 vehicle, $10,120 property, and $5,060 injury) with no independent witnesses and no police report available. While all claimed amounts fall within policy coverage limits (LIM-1 through LIM-5) and comply with reporting deadlines under DOC-1, the statistical fraud screening model assigned a score of 0.807, placing the claim in the high-risk band. The fraud model's main reasons were the major severity of the damage alongside demographic and policy characteristics. Under review rule DEC-1, claims exhibiting high fraud risk must be referred for investigation rather than cleared for immediate payment. An investigator should confirm the incident circumstances with the alternative authorities contacted, inspect the vehicle damage, and verify the third-party injury.",
+   "confidence": "high",
+   "decision": "investigate"
+  },
+  "challenge_log": [],
+  "compatible_pairs": []
+ },
+ "events": [
+  {
+   "t": 1795876273.969,
+   "type": "agent_run",
+   "agent": "intake",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "red_flags": [
+     "Major damage collision claiming $55,660 occurred with no witnesses, no police report, and was filed after a 23-day delay."
+    ],
+    "summary": "Claim C0329 is a single-vehicle front collision claim for a 2009 Honda CRV that occurred on February 3, 2015 in Springfield, WV, resulting in major damage and 1 third-party bodily injury. The total claim is $55,660, broken down into $40,480 for vehicle damage, $10,120 for property, and $5,060 for injuries, under a policy bound on January 25, 1999 with 250/500 limits and a $1,000 deductible. The incident was reported 23 days later on February 26, 2015, with 'Other' authorities contacted and no police report on file.",
+    "status": "complete",
+    "anomalies": [
+     {
+      "field": "months_as_customer",
+      "classification": "data_error",
+      "reason": "Reported as 78 months (~6.5 years), which conflicts with policy_bind_date of 1999-01-25 (192 months / 16 years prior to incident date 2015-02-03), and would imply the 31-year-old insured bound the policy at age 15.",
+      "value": "78"
+     },
+     {
+      "value": "NO",
+      "classification": "expected",
+      "reason": "Per policy DOC-3, a police report is only required for theft (DOC-2) or injury claims exceeding $15,000; the injury claim is $5,060, so absence of a police report is acceptable and occurs in 34.3% of single-vehicle collisions.",
+      "field": "police_report_available"
+     },
+     {
+      "value": "NO",
+      "classification": "expected",
+      "field": "property_damage",
+      "reason": "Per policy DEF-2, property_damage describes third-party property, so a value of NO alongside a first-party property claim of $10,120 is not a contradiction."
+     }
+    ]
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "validate_fields",
+     "args": {
+      "claim_id": "C0329"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "authorities_contacted",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "lookup_reference",
+     "args": {
+      "field": "police_report_available",
+      "incident_type": "Single Vehicle Collision"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12606,
+   "cached_calls": 0,
+   "seconds": 43.41,
+   "error": null
+  },
+  {
+   "t": 1795876273.969,
+   "type": "route",
+   "from": "intake",
+   "to": "specialists",
+   "reasons": [
+    "intake complete"
+   ]
+  },
+  {
+   "t": 1795876284.917,
+   "type": "agent_run",
+   "agent": "damage",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "notes": "All claimed amounts fall squarely within the typical 10th-90th percentile ranges for incidents of this type and severity. No components appear inflated.",
+    "inflated_components": [],
+    "verdict": "ok",
+    "evidence": [
+     "Claimed total of $55,660 is within the typical range ($45,540 - $92,730, median $64,200, -13.3% deviation) for Single Vehicle Collision with Major Damage (n=91 reference claims).",
+     "Vehicle claim of $40,480 is within the typical range ($32,550 - $66,570, median $48,440, -16.4% deviation).",
+     "Property claim of $10,120 is within the typical range ($5,160 - $17,180, median $8,960, +12.9% deviation).",
+     "Injury claim of $5,060 is within the typical range ($4,650 - $14,940, median $8,080, -37.4% deviation)."
+    ],
+    "confidence": "high"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "typical_range_deviation",
+     "args": {
+      "claim_id": "C0329"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 2,
+   "tokens": 4695,
+   "cached_calls": 0,
+   "seconds": 10.94,
+   "error": null
+  },
+  {
+   "t": 1795876303.873,
+   "type": "agent_run",
+   "agent": "fraud",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "key_factors": [
+     "Fraud score 0.807 in high band",
+     "Major Damage severity (SHAP +2.547)",
+     "23-day reporting delay with no police report and 0 witnesses",
+     "Historical similar cases show 1 in 5 (20%) fraud rate"
+    ],
+    "evidence": [
+     "score_fraud returned a fraud score of 0.807, placing claim C0329 in the 'high' risk band above the decision threshold of 0.599 (uncertain band: [0.24, 0.8]).",
+     "explain_fraud_score identified incident_severity = 'Major Damage' as the strongest risk-elevating factor (SHAP +2.547), along with insured_education_level = 'PhD' (SHAP +0.390). Risk-lowering factors include property_damage = 'NO' (SHAP -0.526), insured_relationship = 'own-child' (SHAP -0.329), and witnesses = 0 (SHAP -0.296).",
+     "find_similar_fraud_cases found 1 of 5 (20%) similar historical claims were fraud (C0713 was fraud at distance 2.671; C0866, C0605, C0299, and C0730 were not fraud), which is below the 25% baseline rate.",
+     "Intake red flags noted a $55,660 claim ($40,480 vehicle, $10,120 property, $5,060 injury) with 0 witnesses, no police report, 'Other' authorities contacted, and a 23-day filing delay (incident 2015-02-03, filed 2015-02-26). Per DEF-2, bodily_injuries (1) and property_damage ('NO') describe third parties."
+    ],
+    "risk_level": "high",
+    "notes": "Claim C0329 has a high fraud score (0.807) driven by major damage severity, compounded by intake red flags including a 23-day reporting delay, lack of police report, and zero witnesses. However, similar past claims show only a 20% fraud rate, so evidence does not meet the threshold for outright rejection. An investigation is warranted.",
+    "fraud_score": 0.807,
+    "confidence": "medium",
+    "verdict": "concern"
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "score_fraud",
+     "args": {
+      "claim_id": "C0329"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "explain_fraud_score",
+     "args": {
+      "top_k": 5,
+      "claim_id": "C0329"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "find_similar_fraud_cases",
+     "args": {
+      "claim_id": "C0329",
+      "k": 5
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 3,
+   "tokens": 9933,
+   "cached_calls": 0,
+   "seconds": 29.89,
+   "error": null
+  },
+  {
+   "t": 1795876301.548,
+   "type": "agent_run",
+   "agent": "policy",
+   "phase": "initial",
+   "valid": true,
+   "output": {
+    "confidence": "high",
+    "verdict": "ok",
+    "documentation_required": [],
+    "rules_cited": [
+     "LIM-1",
+     "LIM-2",
+     "LIM-3",
+     "LIM-4",
+     "LIM-5",
+     "DOC-1",
+     "DOC-3",
+     "DEF-2"
+    ],
+    "evidence": [
+     "Claim reported 23 days after the incident, meeting the 30-day reporting deadline under DOC-1.",
+     "Injury claim of $5,060 is below the $15,000 threshold that mandates a police report under DOC-3.",
+     "Vehicle claim of $40,480 is within the actual cash value limit of $74,362 under LIM-2, with no independent appraisal required.",
+     "Injury claim of $5,060 is within the medical payments sub-limit of $16,000 under LIM-3.",
+     "Total claim of $55,660 is within liability limits of 250/500 plus umbrella limit of $4,000,000 under LIM-4/LIM-5.",
+     "Policy deductible of $1,000 applies under LIM-1, resulting in a net payable amount of $54,660.",
+     "Per DEF-2, claiming $10,120 for property with third-party property_damage = NO is standard for insured property damage and not a policy conflict."
+    ],
+    "payable_amount": 54660,
+    "notes": "All amounts are within policy limits and deductible applied. No policy documentation rules are violated; police report is not mandatory for injury claims under $15,000."
+   },
+   "tool_calls": [
+    {
+     "step": 0,
+     "tool": "check_limits",
+     "args": {
+      "claim_id": "C0329"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 1,
+     "tool": "search_policy",
+     "args": {
+      "query": "police report required bodily injury major damage documentation"
+     },
+     "ok": true,
+     "error": null
+    },
+    {
+     "step": 2,
+     "tool": "search_policy",
+     "args": {
+      "query": "filing deadline documentation review single vehicle major damage"
+     },
+     "ok": true,
+     "error": null
+    }
+   ],
+   "llm_calls": 4,
+   "tokens": 12270,
+   "cached_calls": 0,
+   "seconds": 27.56,
+   "error": null
+  },
+  {
+   "t": 1795876303.876,
+   "type": "route",
+   "from": "check_conflicts",
+   "to": "supervisor",
+   "reasons": [
+    "challenge cap (0) reached with open conflicts: policy vs fraud, damage vs fraud"
+   ]
+  },
+  {
+   "t": 1795876319.019,
+   "type": "agent_run",
+   "agent": "supervisor",
+   "phase": "decision",
+   "valid": true,
+   "output": {
+    "rework_reason": "",
+    "recommend_escalation": false,
+    "rework_agent": "none",
+    "key_reasons": [
+     "Fraud risk score of 0.807 places the claim in the high-risk band.",
+     "Single-vehicle collision with $55,660 in claimed damages occurred with zero witnesses and no police report on file.",
+     "Review rule DEC-1 requires investigation for claims with medium or high fraud risk before claim settlement."
+    ],
+    "explanation": "Claim C0329 involves a single-vehicle collision totaling $55,660 ($40,480 vehicle, $10,120 property, and $5,060 injury) with no independent witnesses and no police report available. While all claimed amounts fall within policy coverage limits (LIM-1 through LIM-5) and comply with reporting deadlines under DOC-1, the statistical fraud screening model assigned a score of 0.807, placing the claim in the high-risk band. The fraud model's main reasons were the major severity of the damage alongside demographic and policy characteristics. Under review rule DEC-1, claims exhibiting high fraud risk must be referred for investigation rather than cleared for immediate payment. An investigator should confirm the incident circumstances with the alternative authorities contacted, inspect the vehicle damage, and verify the third-party injury.",
+    "confidence": "high",
+    "decision": "investigate"
+   },
+   "tool_calls": [],
+   "llm_calls": 1,
+   "tokens": 4680,
+   "cached_calls": 0,
+   "seconds": 15.14,
+   "error": null
+  },
+  {
+   "t": 1795876319.019,
+   "type": "route",
+   "from": "supervisor",
+   "to": "final",
+   "reasons": []
+  },
+  {
+   "t": 1795876319.021,
+   "type": "terminal",
+   "outcome": "final",
+   "decision": "investigate"
+  }
+ ]
+}
